@@ -174,7 +174,7 @@ export default function FeaturedSectionStats() {
                   aria-hidden="true"
                 />
                 <span className="flex items-center justify-between gap-2 sm:block">
-                  <span className="flex items-center gap-2 text-[var(--text-caption)] font-semibold uppercase tracking-[var(--tracking-caps)] text-[var(--dash-muted)]">
+                  <span className="flex items-center gap-2 whitespace-nowrap text-[clamp(10.5px,1.1cqi,var(--text-caption))] font-semibold uppercase tracking-[var(--tracking-caps)] text-[var(--dash-muted)]">
                     <span
                       className="h-1.5 w-1.5 shrink-0 rounded-full"
                       style={{ backgroundColor: metric.color }}
@@ -182,7 +182,7 @@ export default function FeaturedSectionStats() {
                     />
                     {metric.label}
                   </span>
-                  <span className="text-2xl font-semibold leading-none tracking-[-0.035em] text-[var(--dash-text)] sm:mt-3 sm:block sm:text-4xl">
+                  <span className="text-2xl font-semibold leading-none tracking-[-0.035em] text-[var(--dash-text)] sm:mt-3 sm:block sm:text-[clamp(1.75rem,3cqi,2.25rem)]">
                     {metric.value}
                   </span>
                 </span>
@@ -315,7 +315,7 @@ export default function FeaturedSectionStats() {
           <div className="grid grid-cols-2 gap-x-5 gap-y-6 lg:grid-cols-4 lg:gap-x-8">
             {achievements.map((achievement) => (
               <div key={achievement.label} className="min-w-0">
-                <p className="m-0 text-2xl font-semibold leading-tight tracking-[-0.025em] text-[var(--dash-text)] sm:text-3xl">
+                <p className="m-0 whitespace-nowrap text-2xl font-semibold leading-tight tracking-[-0.025em] text-[var(--dash-text)] sm:text-[clamp(1.25rem,2.4cqi,1.875rem)]">
                   {achievement.value}
                 </p>
                 <p className="mt-1.5 mb-0 text-[var(--text-caption)] leading-[var(--leading-compact)] text-[var(--dash-muted)]">
