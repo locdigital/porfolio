@@ -190,16 +190,36 @@
 
 .macos-dock-icon-img {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 80%;
+  height: 80%;
   object-fit: cover;
   pointer-events: none;
   image-rendering: auto;
 }
 
+/* Full-bleed app icons (Netflix, Spotify): the artwork fills the rounded frame so
+   no square corners peek out; a hairline ring stands in for the old thick bezel. */
+.macos-dock-icon-img.is-full {
+  width: 100%;
+  height: 100%;
+}
+
+.macos-dock-icon-frame {
+  position: relative;
+}
+
+.macos-dock-icon-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+
 .macos-dock-icon-img.is-contain {
   object-fit: contain;
-  padding: 3px;
+  padding: 0;
 }
 
 /* Active / running dot indicator */

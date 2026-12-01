@@ -1,5 +1,5 @@
 ---
-title: "From Curiosity to Creation."
+title: "Zero to One"
 description: "A story of figuring things out, one step at a time."
 category: "Story"
 date: 2026-08-11

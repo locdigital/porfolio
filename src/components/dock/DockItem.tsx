@@ -97,7 +97,7 @@ export const DockItem = memo(function DockItem({
           <img
             src={app.icon}
             alt=""
-            className={`macos-dock-icon-img${app.iconFit === "contain" ? " is-contain" : ""}`}
+            className={`macos-dock-icon-img${app.iconFit === "contain" ? " is-contain" : ""}${app.iconBackground ? "" : " is-full"}`}
             width={64}
             height={64}
             loading="eager"
