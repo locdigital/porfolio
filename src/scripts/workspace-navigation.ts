@@ -270,7 +270,9 @@ document.addEventListener("astro:before-swap", (event) => {
         delete root.dataset.workspaceReveal;
       };
       void navigation.viewTransition.finished.then(finish, finish);
-      if (INSTANT_NAVIGATION || reducedMotion.matches) navigation.viewTransition.skipTransition();
+      // Never skipTransition(): animations are already zero-length (page-transitions.css),
+      // and aborting mid-flight throws in Safari and can leave iOS with a stuck
+      // ::view-transition overlay that swallows touch scrolling.
     }
   }
 

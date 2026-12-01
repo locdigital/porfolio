@@ -39,6 +39,9 @@ const insertAt = config.routes.findIndex(route => route.handle);
 const contentPath = "^/(?!_astro/|assets/|api/|_vercel/)[^.]*$";
 const markdownType = ".*[tT][eE][xX][tT]/[mM][aA][rR][kK][dD][oO][wW][nN].*";
 config.routes.splice(insertAt, 0,
+  // Baseline security headers for every response. SAMEORIGIN keeps the site's own
+  // ?embed=1 app windows working while blocking third-party framing.
+  { src: "^/.*$", headers: { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "SAMEORIGIN" }, continue: true },
   { src: "^/_astro/.*$", headers: { "Cache-Control": "public, max-age=31536000, immutable" }, continue: true },
   // Local delivery images (generated, stable names): cache a day, then revalidate in the background.
   { src: "^/(images/writing/(auto|inline)|images/wallpaper|assets/logos/opt)/.*\\.webp$", headers: { "Cache-Control": "public, max-age=86400, stale-while-revalidate=2592000" }, continue: true },

@@ -19,3 +19,9 @@ html,
 ::view-transition-new(*) {
   animation: none !important;
 }
+
+/* The snapshot overlay must never capture touches (iOS Safari can leave it in place
+   briefly after a navigation, which blocks scrolling). */
+::view-transition {
+  pointer-events: none;
+}
