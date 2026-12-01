@@ -336,14 +336,33 @@ const servicesSchemas = serviceItemsSchema(
 
   <!-- Pricing Plans & Retainer Structures -->
   <section class="page-section" aria-labelledby="heading-pricing">
-    <h2 id="heading-pricing" class="pricing-section-title">
-      Pricing plans & retainers
-    </h2>
+    <div class="pricing-heading-row">
+      <h2 id="heading-pricing" class="pricing-section-title">
+        Pricing plans & retainers
+      </h2>
+      <div class="capabilities-nav" aria-label="Navigate pricing plans">
+        <button class="capabilities-nav-button" type="button" data-pricing-previous aria-label="View previous plan">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m12.5 4.5-5.5 5.5 5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+        <button class="capabilities-nav-button" type="button" data-pricing-next aria-label="View next plan">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m7.5 4.5 5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
     <p class="pricing-section-desc">
       Dedicated monthly retainers for ongoing growth acceleration or fixed-scope engineering packages.
     </p>
 
-    <div class="pricing-grid">
+    <div
+      class="pricing-grid"
+      data-pricing-scroller
+      tabindex="0"
+      aria-label="Pricing plans. Scroll horizontally to view every plan."
+    >
       {pricingPlans.map((plan) => (
         <article
           class={`pricing-card ${plan.popular ? "pricing-card--recommended" : ""}`}
@@ -460,15 +479,18 @@ const servicesSchemas = serviceItemsSchema(
 <script>
   import { onPageLoad } from "../../scripts/page-lifecycle";
 
-  onPageLoad((signal) => {
-    const scroller = document.querySelector<HTMLElement>("[data-capabilities-scroller]");
-    const previous = document.querySelector<HTMLButtonElement>("[data-capabilities-previous]");
-    const next = document.querySelector<HTMLButtonElement>("[data-capabilities-next]");
-
+  /** Prev/next buttons for a horizontal snap scroller (one card per click). */
+  function wireCarousel(
+    scroller: HTMLElement | null,
+    previous: HTMLButtonElement | null,
+    next: HTMLButtonElement | null,
+    cardSelector: string,
+    signal: AbortSignal,
+  ) {
     if (!scroller || !previous || !next) return;
 
     const getScrollStep = () => {
-      const card = scroller.querySelector<HTMLElement>(".service-capability-card");
+      const card = scroller.querySelector<HTMLElement>(cardSelector);
       const gap = Number.parseFloat(getComputedStyle(scroller).columnGap || "0");
       return (card?.getBoundingClientRect().width ?? scroller.clientWidth * 0.85) + gap;
     };
@@ -490,6 +512,54 @@ const servicesSchemas = serviceItemsSchema(
     scroller.addEventListener("scroll", updateNavigation, { passive: true, signal });
     window.addEventListener("resize", updateNavigation, { passive: true, signal });
     updateNavigation();
+    return updateNavigation;
+  }
+
+  /**
+   * Let a scroller run edge to edge of the workspace pane: measure the gap between
+   * its section and the pane's inner edges (padding + centring + scrollbar gutter
+   * differ per breakpoint) and expose it as --bleed-left / --bleed-right.
+   */
+  function syncBleed(scroller: HTMLElement, onChange: (() => void) | undefined, signal: AbortSignal) {
+    const pane = scroller.closest<HTMLElement>(".workspace-main");
+    const section = scroller.parentElement;
+    if (!pane || !section) return;
+
+    const measure = () => {
+      const paneRect = pane.getBoundingClientRect();
+      const paneLeft = paneRect.left + pane.clientLeft;
+      const paneRight = paneLeft + pane.clientWidth; // excludes the scrollbar gutter
+      const sectionRect = section.getBoundingClientRect();
+      scroller.style.setProperty("--bleed-left", `${Math.max(0, sectionRect.left - paneLeft)}px`);
+      scroller.style.setProperty("--bleed-right", `${Math.max(0, paneRight - sectionRect.right)}px`);
+      onChange?.();
+    };
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(pane);
+    observer.observe(section);
+    signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+    measure();
+  }
+
+  onPageLoad((signal) => {
+    wireCarousel(
+      document.querySelector<HTMLElement>("[data-capabilities-scroller]"),
+      document.querySelector<HTMLButtonElement>("[data-capabilities-previous]"),
+      document.querySelector<HTMLButtonElement>("[data-capabilities-next]"),
+      ".service-capability-card",
+      signal,
+    );
+
+    const pricing = document.querySelector<HTMLElement>("[data-pricing-scroller]");
+    const updatePricingNav = wireCarousel(
+      pricing,
+      document.querySelector<HTMLButtonElement>("[data-pricing-previous]"),
+      document.querySelector<HTMLButtonElement>("[data-pricing-next]"),
+      ".pricing-card",
+      signal,
+    );
+    if (pricing) syncBleed(pricing, updatePricingNav, signal);
   });
 </script>
 
@@ -829,22 +899,42 @@ const servicesSchemas = serviceItemsSchema(
     text-align: left;
   }
 
-  /* Grid Layout: Desktop shared-row alignment */
+  .pricing-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  /* Edge-to-edge horizontal scroller at every breakpoint. --bleed-left/right are
+     measured in the page script so the strip reaches the workspace pane's edges
+     while the first card still lines up with the text above. */
   .pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: auto auto auto auto auto 1fr auto;
-    column-gap: 16px;
-    row-gap: 0;
+    display: flex;
+    flex-wrap: nowrap;
     align-items: stretch;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--bleed-left, 0px) * -1) calc(var(--bleed-right, 0px) * -1);
+    padding: 4px var(--bleed-right, 0px) 14px var(--bleed-left, 0px);
+    scroll-padding-inline: var(--bleed-left, 0px) var(--bleed-right, 0px);
+    scrollbar-width: none;
+  }
+
+  .pricing-grid::-webkit-scrollbar {
+    display: none;
   }
 
   /* Pricing Card (Warm Ivory #F9F8F6, 16px radius, 24px padding) */
   .pricing-card {
+    flex: 0 0 min(340px, 82vw);
     min-width: 0;
-    grid-row: 1 / 8;
-    display: grid;
-    grid-template-rows: subgrid;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
     background: var(--color-ivory);
     border: 1px solid var(--dash-card-border, rgba(10, 10, 10, 0.08));
     border-radius: var(--radius-card);
@@ -1042,92 +1132,17 @@ const servicesSchemas = serviceItemsSchema(
     color: var(--dash-link-hover);
   }
 
-  /* Responsive: Switch to horizontal swipe on mobile & tablet */
+  .pricing-features {
+    flex: 1 1 auto;
+  }
+
+  .pricing-action-wrap {
+    margin-top: auto;
+  }
+
   @media (max-width: 880px) {
-    .pricing-grid {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      overflow-y: hidden;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--mobile-page-edge, 16px);
-      gap: 16px;
-      margin-inline: calc(var(--mobile-page-edge, 16px) * -1);
-      padding-inline: var(--mobile-page-edge, 16px);
-      padding-top: 4px;
-      padding-bottom: 14px;
-      scrollbar-width: none;
-    }
-
-    .pricing-grid::-webkit-scrollbar {
-      display: none;
-    }
-
     .pricing-card {
-      grid-row: auto;
-      display: flex;
-      flex-direction: column;
-      flex: 0 0 min(350px, calc(100vw - (var(--mobile-page-edge, 16px) * 2)));
-      width: min(350px, calc(100vw - (var(--mobile-page-edge, 16px) * 2)));
-      scroll-snap-align: start;
       padding: 20px 18px;
-    }
-
-    .pricing-features {
-      margin-bottom: 20px;
-      flex: 1 1 auto;
-    }
-
-    .pricing-action-wrap {
-      margin-top: auto;
-    }
-  }
-
-  /* Tablet plans stay readable without requiring a horizontal swipe. */
-  @media (min-width: 600px) and (max-width: 1100px) {
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: auto;
-      gap: 16px;
-      margin-inline: 0;
-      padding: 0;
-      overflow: visible;
-    }
-
-    .pricing-card {
-      grid-row: auto;
-      display: flex;
-      flex-direction: column;
-      width: auto;
-    }
-
-    .pricing-features {
-      flex: 1;
-    }
-
-    .pricing-action-wrap {
-      margin-top: auto;
-    }
-  }
-
-  /* Graceful fallback for non-subgrid environments */
-  @supports not (grid-template-rows: subgrid) {
-    @media (min-width: 881px) {
-      .pricing-card {
-        display: flex;
-        flex-direction: column;
-        grid-row: auto;
-      }
-
-      .pricing-features {
-        flex: 1 1 auto;
-      }
-
-      .pricing-action-wrap {
-        margin-top: auto;
-      }
     }
   }
 

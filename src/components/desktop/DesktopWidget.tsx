@@ -4,6 +4,7 @@ import type { AppId } from "../dock/dock.config";
 import { SpotifyDesktopPlayer } from "./SpotifyDesktopPlayer";
 import { NetflixDesktopWidget } from "./NetflixDesktopWidget";
 import { PhotosDesktopWidget } from "./PhotosDesktopWidget";
+import { WorkspaceDesktopWidget } from "./WorkspaceDesktopWidget";
 import { NIKON_RECIPES } from "../../data/nikon-recipes";
 
 interface DesktopWidgetProps {
@@ -69,6 +70,7 @@ export function DesktopWidget({ id, title, zIndex, index, slot, onFocus, onUnpin
     if (id === "spotify") return <SpotifyDesktopPlayer />;
     if (id === "netflix") return <NetflixDesktopWidget onOpen={onUnpin} />;
     if (id === "photos") return <PhotosDesktopWidget onOpen={onUnpin} />;
+    if (id === "workspace") return <WorkspaceDesktopWidget onOpen={onUnpin} />;
     if (id === "photoshop") {
       const recipe = NIKON_RECIPES[itemIndex % NIKON_RECIPES.length];
       return (

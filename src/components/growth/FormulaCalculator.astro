@@ -454,8 +454,7 @@ const clientConfig = {
   }
 
   .calculator-input:focus-visible {
-    border-color: var(--dash-accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--dash-accent) 14%, transparent);
+    border-color: rgba(0, 0, 0, 0.28);
   }
 
   .calculator-form {
@@ -553,7 +552,7 @@ const clientConfig = {
   .calculator-result-value {
     margin: 4px 0 6px;
     color: var(--dash-accent);
-    font-size: clamp(1.75rem, 4vw, 2.6rem);
+    font-size: clamp(1.75rem, 4cqi, 2.6rem);
     font-weight: var(--font-weight-semibold);
     font-variant-numeric: tabular-nums;
     line-height: 1.1;

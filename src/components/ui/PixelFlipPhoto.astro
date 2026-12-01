@@ -120,8 +120,14 @@ const aspectStyle = `aspect-ratio: ${width} / ${height};`;
     touch-action: pan-y pinch-zoom;
     text-align: left;
   }
+  /* The figure is only focused as a #hash scroll target; never draw a ring for that. */
+  .pixel-photo:focus,
+  .pixel-photo:focus-visible {
+    outline: none;
+  }
+  /* Keyboard (Tab) focus on the flip control: neutral, not the blue accent. */
   .pixel-photo__control:focus-visible {
-    outline: 2px solid var(--dash-accent);
+    outline: 2px solid rgb(0 0 0 / 0.28);
     outline-offset: 6px;
     border-radius: var(--radius-card-sm);
   }

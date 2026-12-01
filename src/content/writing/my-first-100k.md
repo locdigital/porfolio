@@ -7,11 +7,10 @@ order: 0
 sample: false
 draft: false
 linkable: true
-coverImage:
-  src: "/images/writing/my-first-100k.webp"
-  alt: "Cinematic thumbnail for My First $100K featuring the Singapore skyline"
-  width: 1920
-  height: 1080
+vibe: "amber-dawn"
+thumbnail:
+  pexelsUrl: "https://www.pexels.com/photo/a-city-is-covered-in-fog-and-the-sun-is-rising-18452802/"
+  alt: "City skyline rising above a sea of fog at sunrise"
 ---
 
 Crossing your first $100K rarely happens in one dramatic breakthrough. Looking back, it felt much more like years of quiet compounding suddenly becoming visible on a spreadsheet.
@@ -27,6 +26,15 @@ My path wasn't built on a single lucky bet. It came from stacking practical skil
 - **Shipping without waiting for permission:** building pages, running tests, and fixing bottlenecks myself instead of waiting on a perfect setup.
 
 Each skill on its own is useful. Together, they turn you into someone who can own an entire outcome—from the first impression to the final conversion.
+
+<!-- grid:first-100k-stack -->
+<figure class="ag ag--bento" data-count="5" data-grid="first-100k-stack">
+<div class="ag-row"><div class="ag-item" style="flex: 1.5000 1 0%"><div class="ag-media"><img src="/images/writing/inline/my-first-100k/p235990-1200.webp" srcset="/images/writing/inline/my-first-100k/p235990-480.webp 480w, /images/writing/inline/my-first-100k/p235990-800.webp 800w, /images/writing/inline/my-first-100k/p235990-1200.webp 1200w" sizes="(min-width: 768px) 21rem, 100vw" width="1200" height="800" alt="Balanced stack of smooth stones on a pebble beach by the sea" loading="lazy" decoding="async"></div><span class="ag-label">Stacked skills</span></div></div>
+<div class="ag-row"><div class="ag-item" style="flex: 1.3274 1 0%"><div class="ag-media"><img src="/images/writing/inline/my-first-100k/p34079281-1200.webp" srcset="/images/writing/inline/my-first-100k/p34079281-480.webp 480w, /images/writing/inline/my-first-100k/p34079281-800.webp 800w, /images/writing/inline/my-first-100k/p34079281-1200.webp 1200w" sizes="(min-width: 768px) 14rem, 50vw" width="1200" height="904" alt="Open notebook filled with handwritten notes and a pen" loading="lazy" decoding="async"></div><span class="ag-label">Track real numbers</span></div><div class="ag-item" style="flex: 1.5000 1 0%"><div class="ag-media"><img src="/images/writing/inline/my-first-100k/p11660580-1200.webp" srcset="/images/writing/inline/my-first-100k/p11660580-480.webp 480w, /images/writing/inline/my-first-100k/p11660580-800.webp 800w, /images/writing/inline/my-first-100k/p11660580-1200.webp 1200w" sizes="(min-width: 768px) 14rem, 50vw" width="1200" height="800" alt="Granite staircase with a black handrail between white walls" loading="lazy" decoding="async"></div><span class="ag-label">The boring middle</span></div></div>
+<div class="ag-row"><div class="ag-item" style="flex: 1.5000 1 0%"><div class="ag-media"><img src="/images/writing/inline/my-first-100k/p8586182-1200.webp" srcset="/images/writing/inline/my-first-100k/p8586182-480.webp 480w, /images/writing/inline/my-first-100k/p8586182-800.webp 800w, /images/writing/inline/my-first-100k/p8586182-1200.webp 1200w" sizes="(min-width: 768px) 14rem, 50vw" width="1200" height="800" alt="Notebook with handwritten plans beside a laptop on a wooden desk" loading="lazy" decoding="async"></div><span class="ag-label">Protect deep work</span></div><div class="ag-item" style="flex: 1.5000 1 0%"><div class="ag-media"><img src="/images/writing/inline/my-first-100k/p9862247-1200.webp" srcset="/images/writing/inline/my-first-100k/p9862247-480.webp 480w, /images/writing/inline/my-first-100k/p9862247-800.webp 800w, /images/writing/inline/my-first-100k/p9862247-1200.webp 1200w" sizes="(min-width: 768px) 14rem, 50vw" width="1200" height="800" alt="Hourglass on a rustic wooden table" loading="lazy" decoding="async"></div><span class="ag-label">Patience compounds</span></div></div>
+<figcaption class="ag-caption">Skills stack like stones: each one only matters because of what it supports.</figcaption>
+</figure>
+<!-- /grid:first-100k-stack -->
 
 ## The discipline of the boring middle
 

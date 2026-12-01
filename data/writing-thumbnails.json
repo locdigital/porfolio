@@ -1,0 +1,541 @@
+{
+  "version": 1,
+  "thumbnails": {
+    "believe-in-yourself": {
+      "slug": "believe-in-yourself",
+      "pexelsId": 4922626,
+      "photoUrl": "https://www.pexels.com/photo/a-man-wearing-a-jacket-looking-at-the-mountains-4922626/",
+      "sourceUrl": "https://images.pexels.com/photos/4922626/pexels-photo-4922626.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "src": "/images/writing/auto/believe-in-yourself-4922626-1200.webp",
+      "width": 1200,
+      "height": 800,
+      "variants": [
+        {
+          "width": 480,
+          "height": 320,
+          "src": "/images/writing/auto/believe-in-yourself-4922626-480.webp",
+          "bytes": 20556,
+          "quality": 80
+        },
+        {
+          "width": 768,
+          "height": 512,
+          "src": "/images/writing/auto/believe-in-yourself-4922626-768.webp",
+          "bytes": 53414,
+          "quality": 80
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "src": "/images/writing/auto/believe-in-yourself-4922626-1200.webp",
+          "bytes": 140248,
+          "quality": 80
+        }
+      ],
+      "alt": "Black-and-white photo of a lone figure standing before a wide mountain range",
+      "avgColor": "#C8C8C8",
+      "objectPosition": "50% 50%",
+      "originalWidth": 2400,
+      "originalHeight": 1600,
+      "photographer": null,
+      "photographerUrl": null,
+      "photographerId": null,
+      "query": "pexelsId:4922626",
+      "queries": [
+        "solitary figure in vast landscape",
+        "sketchbook on desk natural light",
+        "cinematic street at dusk",
+        "artist studio window light"
+      ],
+      "score": 100,
+      "generatedAt": "2026-11-30T13:26:37.852Z",
+      "locked": false
+    },
+    "bullshit-jobs": {
+      "slug": "bullshit-jobs",
+      "pexelsId": 12526862,
+      "photoUrl": "https://www.pexels.com/photo/empty-modern-interior-of-an-office-12526862/",
+      "sourceUrl": "https://images.pexels.com/photos/12526862/pexels-photo-12526862.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "src": "/images/writing/auto/bullshit-jobs-12526862-1200.webp",
+      "width": 1200,
+      "height": 792,
+      "variants": [
+        {
+          "width": 480,
+          "height": 317,
+          "src": "/images/writing/auto/bullshit-jobs-12526862-480.webp",
+          "bytes": 10162,
+          "quality": 80
+        },
+        {
+          "width": 768,
+          "height": 507,
+          "src": "/images/writing/auto/bullshit-jobs-12526862-768.webp",
+          "bytes": 18788,
+          "quality": 80
+        },
+        {
+          "width": 1200,
+          "height": 792,
+          "src": "/images/writing/auto/bullshit-jobs-12526862-1200.webp",
+          "bytes": 34038,
+          "quality": 80
+        }
+      ],
+      "alt": "Empty open-plan office with cubicles and idle desks in cool light",
+      "avgColor": "#283838",
+      "objectPosition": "50% 50%",
+      "originalWidth": 2400,
+      "originalHeight": 1583,
+      "photographer": null,
+      "photographerUrl": null,
+      "photographerId": null,
+      "query": "pexelsId:12526862",
+      "queries": [
+        "empty corridor natural light",
+        "minimal workspace window light"
+      ],
+      "score": 100,
+      "generatedAt": "2026-11-30T13:26:38.195Z",
+      "locked": false
+    },
+    "fake-it-till-you-make-it": {
+      "slug": "fake-it-till-you-make-it",
+      "pexelsId": 19658083,
+      "photoUrl": "https://www.pexels.com/photo/illuminated-stage-of-an-empty-theater-19658083/",
+      "sourceUrl": "https://images.pexels.com/photos/19658083/pexels-photo-19658083.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "src": "/images/writing/auto/fake-it-till-you-make-it-19658083-1200.webp",
+      "width": 1200,
+      "height": 799,
+      "variants": [
+        {
+          "width": 480,
+          "height": 320,
+          "src": "/images/writing/auto/fake-it-till-you-make-it-19658083-480.webp",
+          "bytes": 14300,
+          "quality": 80
+        },
+        {
+          "width": 768,
+          "height": 511,
+          "src": "/images/writing/auto/fake-it-till-you-make-it-19658083-768.webp",
+          "bytes": 29786,
+          "quality": 80
+        },
+        {
+          "width": 1200,
+          "height": 799,
+          "src": "/images/writing/auto/fake-it-till-you-make-it-19658083-1200.webp",
+          "bytes": 57456,
+          "quality": 80
+        }
+      ],
+      "alt": "View from a lit stage out over the rows of an empty theater",
+      "avgColor": "#180808",
+      "objectPosition": "50% 50%",
+      "originalWidth": 2400,
+      "originalHeight": 1597,
+      "photographer": null,
+      "photographerUrl": null,
+      "photographerId": null,
+      "query": "pexelsId:19658083",
+      "queries": [
+        "empty theater stage spotlight",
+        "dramatic light empty hall"
+      ],
+      "score": 100,
+      "generatedAt": "2026-11-30T13:26:38.593Z",
+      "locked": false
+    },
+    "from-curiosity-to-creation": {
+      "slug": "from-curiosity-to-creation",
+      "pexelsId": 36598106,
+      "photoUrl": "https://www.pexels.com/photo/open-notebook-with-blue-pen-in-natural-light-36598106/",
+      "sourceUrl": "https://images.pexels.com/photos/36598106/pexels-photo-36598106.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "src": "/images/writing/auto/from-curiosity-to-creation-36598106-1200.webp",
+      "width": 1200,
+      "height": 925,
+      "variants": [
+        {
+          "width": 480,
+          "height": 370,
+          "src": "/images/writing/auto/from-curiosity-to-creation-36598106-480.webp",
+          "bytes": 9784,
+          "quality": 80
+        },
+        {
+          "width": 768,
+          "height": 592,
+          "src": "/images/writing/auto/from-curiosity-to-creation-36598106-768.webp",
+          "bytes": 18542,
+          "quality": 80
+        },
+        {
+          "width": 1200,
+          "height": 925,
+          "src": "/images/writing/auto/from-curiosity-to-creation-36598106-1200.webp",
+          "bytes": 36116,
+          "quality": 80
+        }
+      ],
+      "alt": "Open notebook and blue pen crossed by bands of natural light",
+      "avgColor": "#F8F8F8",
+      "objectPosition": "50% 50%",
+      "originalWidth": 2400,
+      "originalHeight": 1850,
+      "photographer": "Taiye Salawu",
+      "photographerUrl": null,
+      "photographerId": null,
+      "query": "pexelsId:36598106",
+      "queries": [
+        "sketchbook on desk natural light",
+        "artist studio window light"
+      ],
+      "score": 100,
+      "generatedAt": "2026-11-30T13:26:39.166Z",
+      "locked": false
+    },
+    "just-keep-buying": {
+      "slug": "just-keep-buying",
+      "pexelsId": 434645,
+      "photoUrl": "https://www.pexels.com/photo/white-stairs-wallpaper-434645/",
+      "sourceUrl": "https://images.pexels.com/photos/434645/pexels-photo-434645.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "src": "/images/writing/auto/just-keep-buying-434645-1200.webp",
+      "width": 1200,
+      "height": 900,
+      "variants": [
+        {
+          "width": 480,
+          "height": 360,
+          "src": "/images/writing/auto/just-keep-buying-434645-480.webp",
+          "bytes": 7380,
+          "quality": 80
+        },
+        {
+          "width": 768,
+          "height": 576,
+          "src": "/images/writing/auto/just-keep-buying-434645-768.webp",
+          "bytes": 13466,
+          "quality": 80
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/images/writing/auto/just-keep-buying-434645-1200.webp",
+          "bytes": 24724,
+          "quality": 80
+        }
+      ],
+      "alt": "Minimal white staircase climbing steadily along a bare wall",
+      "avgColor": "#D8D8D8",
+      "objectPosition": "50% 50%",
+      "originalWidth": 2400,
+      "originalHeight": 1800,
+      "photographer": null,
+      "photographerUrl": null,
+      "photographerId": null,
+      "query": "pexelsId:434645",
+      "queries": [
+        "long staircase minimal architecture",
+        "city skyline at dawn mist"
+      ],
+      "score": 100,
+      "generatedAt": "2026-11-30T13:26:39.461Z",
+      "locked": false
+    },
+    "my-first-100k": {
+      "slug": "my-first-100k",
+      "pexelsId": 18452802,
+      "photoUrl": "https://www.pexels.com/photo/a-city-is-covered-in-fog-and-the-sun-is-rising-18452802/",
+      "sourceUrl": "https://images.pexels.com/photos/18452802/pexels-photo-18452802.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "src": "/images/writing/auto/my-first-100k-18452802-1200.webp",
+      "width": 1200,
+      "height": 799,
+      "variants": [
+        {
+          "width": 480,
+          "height": 320,
+          "src": "/images/writing/auto/my-first-100k-18452802-480.webp",
+          "bytes": 16792,
+          "quality": 80
+        },
+        {
+          "width": 768,
+          "height": 511,
+          "src": "/images/writing/auto/my-first-100k-18452802-768.webp",
+          "bytes": 38184,
+          "quality": 80
+        },
+        {
+          "width": 1200,
+          "height": 799,
+          "src": "/images/writing/auto/my-first-100k-18452802-1200.webp",
+          "bytes": 83328,
+          "quality": 80
+        }
+      ],
+      "alt": "City skyline rising above a sea of fog at sunrise",
+      "avgColor": "#583818",
+      "objectPosition": "50% 50%",
+      "originalWidth": 2400,
+      "originalHeight": 1597,
+      "photographer": null,
+      "photographerUrl": null,
+      "photographerId": null,
+      "query": "pexelsId:18452802",
+      "queries": [
+        "long staircase minimal architecture",
+        "empty corridor natural light",
+        "city skyline at dawn mist",
+        "minimal workspace window light"
+      ],
+      "score": 100,
+      "generatedAt": "2026-11-30T13:26:40.270Z",
+      "locked": false
+    },
+    "phoenix": {
+      "slug": "phoenix",
+      "pexelsId": 31716802,
+      "photoUrl": "https://www.pexels.com/photo/breathtaking-mountain-sunrise-over-misty-valley-31716802/",
+      "sourceUrl": "https://images.pexels.com/photos/31716802/pexels-photo-31716802.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "src": "/images/writing/auto/phoenix-31716802-1200.webp",
+      "width": 1200,
+      "height": 800,
+      "variants": [
+        {
+          "width": 480,
+          "height": 320,
+          "src": "/images/writing/auto/phoenix-31716802-480.webp",
+          "bytes": 8378,
+          "quality": 80
+        },
+        {
+          "width": 768,
+          "height": 512,
+          "src": "/images/writing/auto/phoenix-31716802-768.webp",
+          "bytes": 15402,
+          "quality": 80
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "src": "/images/writing/auto/phoenix-31716802-1200.webp",
+          "bytes": 28394,
+          "quality": 80
+        }
+      ],
+      "alt": "Sunrise breaking through clouds over a misty mountain valley",
+      "avgColor": "#B87838",
+      "objectPosition": "50% 50%",
+      "originalWidth": 2400,
+      "originalHeight": 1600,
+      "photographer": null,
+      "photographerUrl": null,
+      "photographerId": null,
+      "query": "pexelsId:31716802",
+      "queries": [
+        "sunrise over mountains mist",
+        "light breaking through clouds"
+      ],
+      "score": 100,
+      "generatedAt": "2026-11-30T13:26:40.621Z",
+      "locked": false
+    },
+    "reasons-to-stay-alive": {
+      "slug": "reasons-to-stay-alive",
+      "pexelsId": 8353689,
+      "photoUrl": "https://www.pexels.com/photo/sunlight-shining-through-the-window-curtains-8353689/",
+      "sourceUrl": "https://images.pexels.com/photos/8353689/pexels-photo-8353689.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "src": "/images/writing/auto/reasons-to-stay-alive-8353689-1200.webp",
+      "width": 1200,
+      "height": 797,
+      "variants": [
+        {
+          "width": 480,
+          "height": 319,
+          "src": "/images/writing/auto/reasons-to-stay-alive-8353689-480.webp",
+          "bytes": 10564,
+          "quality": 80
+        },
+        {
+          "width": 768,
+          "height": 510,
+          "src": "/images/writing/auto/reasons-to-stay-alive-8353689-768.webp",
+          "bytes": 21066,
+          "quality": 80
+        },
+        {
+          "width": 1200,
+          "height": 797,
+          "src": "/images/writing/auto/reasons-to-stay-alive-8353689-1200.webp",
+          "bytes": 48886,
+          "quality": 80
+        }
+      ],
+      "alt": "Soft morning sunlight shining through window curtains in a dark room",
+      "avgColor": "#081818",
+      "objectPosition": "50% 50%",
+      "originalWidth": 2400,
+      "originalHeight": 1594,
+      "photographer": null,
+      "photographerUrl": null,
+      "photographerId": null,
+      "query": "pexelsId:8353689",
+      "queries": [
+        "soft morning light through window",
+        "solitary figure in vast landscape",
+        "quiet sunrise over calm sea",
+        "cinematic street at dusk"
+      ],
+      "score": 100,
+      "generatedAt": "2026-11-30T13:26:41.123Z",
+      "locked": false
+    },
+    "sa-pa": {
+      "slug": "sa-pa",
+      "pexelsId": 247599,
+      "photoUrl": "https://www.pexels.com/photo/scenic-view-of-rice-paddy-247599/",
+      "sourceUrl": "https://images.pexels.com/photos/247599/pexels-photo-247599.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "src": "/images/writing/auto/sa-pa-247599-1200.webp",
+      "width": 1200,
+      "height": 801,
+      "variants": [
+        {
+          "width": 480,
+          "height": 320,
+          "src": "/images/writing/auto/sa-pa-247599-480.webp",
+          "bytes": 18846,
+          "quality": 80
+        },
+        {
+          "width": 768,
+          "height": 513,
+          "src": "/images/writing/auto/sa-pa-247599-768.webp",
+          "bytes": 46560,
+          "quality": 80
+        },
+        {
+          "width": 1200,
+          "height": 801,
+          "src": "/images/writing/auto/sa-pa-247599-1200.webp",
+          "bytes": 114992,
+          "quality": 80
+        }
+      ],
+      "alt": "Terraced rice fields curving down a hillside in soft mountain light",
+      "avgColor": "#081818",
+      "objectPosition": "50% 50%",
+      "originalWidth": 2400,
+      "originalHeight": 1602,
+      "photographer": null,
+      "photographerUrl": null,
+      "photographerId": null,
+      "query": "pexelsId:247599",
+      "queries": [
+        "Sa Pa landscape",
+        "Vietnam landscape mist",
+        "mountain valley fog",
+        "winding mountain road aerial"
+      ],
+      "score": 100,
+      "generatedAt": "2026-11-30T13:26:41.637Z",
+      "locked": false
+    },
+    "work-smarter-not-harder": {
+      "slug": "work-smarter-not-harder",
+      "pexelsId": 37365487,
+      "photoUrl": "https://www.pexels.com/photo/minimalist-home-office-desk-setup-with-natural-light-37365487/",
+      "sourceUrl": "https://images.pexels.com/photos/37365487/pexels-photo-37365487.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "src": "/images/writing/auto/work-smarter-not-harder-37365487-1200.webp",
+      "width": 1200,
+      "height": 801,
+      "variants": [
+        {
+          "width": 480,
+          "height": 320,
+          "src": "/images/writing/auto/work-smarter-not-harder-37365487-480.webp",
+          "bytes": 7532,
+          "quality": 80
+        },
+        {
+          "width": 768,
+          "height": 513,
+          "src": "/images/writing/auto/work-smarter-not-harder-37365487-768.webp",
+          "bytes": 15722,
+          "quality": 80
+        },
+        {
+          "width": 1200,
+          "height": 801,
+          "src": "/images/writing/auto/work-smarter-not-harder-37365487-1200.webp",
+          "bytes": 31374,
+          "quality": 80
+        }
+      ],
+      "alt": "Minimal desk with a lamp and computer beside a sunlit window",
+      "avgColor": "#B8A898",
+      "objectPosition": "50% 50%",
+      "originalWidth": 2400,
+      "originalHeight": 1601,
+      "photographer": null,
+      "photographerUrl": null,
+      "photographerId": null,
+      "query": "pexelsId:37365487",
+      "queries": [
+        "empty corridor natural light",
+        "minimal workspace window light"
+      ],
+      "score": 100,
+      "generatedAt": "2026-11-30T13:26:41.999Z",
+      "locked": false
+    },
+    "youth-without-regrets": {
+      "slug": "youth-without-regrets",
+      "pexelsId": 4573063,
+      "photoUrl": "https://www.pexels.com/photo/photo-of-a-person-standing-on-the-edge-of-a-cliff-4573063/",
+      "sourceUrl": "https://images.pexels.com/photos/4573063/pexels-photo-4573063.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "src": "/images/writing/auto/youth-without-regrets-4573063-1200.webp",
+      "width": 1200,
+      "height": 801,
+      "variants": [
+        {
+          "width": 480,
+          "height": 320,
+          "src": "/images/writing/auto/youth-without-regrets-4573063-480.webp",
+          "bytes": 17852,
+          "quality": 80
+        },
+        {
+          "width": 768,
+          "height": 513,
+          "src": "/images/writing/auto/youth-without-regrets-4573063-768.webp",
+          "bytes": 43988,
+          "quality": 80
+        },
+        {
+          "width": 1200,
+          "height": 801,
+          "src": "/images/writing/auto/youth-without-regrets-4573063-1200.webp",
+          "bytes": 101470,
+          "quality": 80
+        }
+      ],
+      "alt": "Tiny figure standing on the edge of a rocky cliff against a pale sky",
+      "avgColor": "#E8E8E8",
+      "objectPosition": "50% 50%",
+      "originalWidth": 2400,
+      "originalHeight": 1601,
+      "photographer": null,
+      "photographerUrl": null,
+      "photographerId": null,
+      "query": "pexelsId:4573063",
+      "queries": [
+        "solitary figure in vast landscape",
+        "cinematic street at dusk"
+      ],
+      "score": 100,
+      "generatedAt": "2026-11-30T13:26:42.417Z",
+      "locked": false
+    }
+  }
+}

@@ -1,4 +1,6 @@
-/* Keep the document, wallpaper and desktop chrome outside the snapshot layer. */
+/* Page navigation is instant: no view-transition snapshots, fades or reveals.
+   The ClientRouter still swaps pages in place (no full reload), so the dock and
+   open apps keep their state. */
 :root {
   view-transition-name: none;
 }
@@ -12,129 +14,8 @@ html,
   outline: none;
 }
 
-::view-transition {
-  pointer-events: none;
-}
-
-::view-transition-group(*) {
-  pointer-events: none;
-  animation-duration: var(--motion-duration-shared);
-  animation-timing-function: var(--motion-ease-out);
-}
-
-::view-transition-group(workspace-content),
-::view-transition-group(workspace-window-out),
-::view-transition-group(workspace-window-in) {
-  animation: none;
-}
-
-::view-transition-group(workspace-content) {
-  overflow: clip;
-}
-
+::view-transition-group(*),
 ::view-transition-old(*),
 ::view-transition-new(*) {
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(workspace-content),
-::view-transition-new(workspace-content) {
-  width: 100%;
-  height: 100%;
-  object-fit: none;
-  object-position: top left;
-}
-
-::view-transition-old(workspace-content) {
-  animation: workspace-page-exit var(--motion-duration-fast) var(--motion-ease-in) both;
-}
-
-::view-transition-new(workspace-content) {
-  animation: workspace-page-enter var(--motion-duration-page) var(--motion-ease-out) both;
-}
-
-/* Group reveals supply their own opacity. The outgoing snapshot covers the handoff. */
-html[data-workspace-reveal="groups"]::view-transition-new(workspace-content) {
-  animation: none;
-}
-
-html[data-workspace-reveal="groups"]::view-transition-old(workspace-content) {
-  z-index: 1;
-}
-
-::view-transition-old(workspace-window-out) {
-  animation: workspace-window-exit var(--motion-duration-window-exit) var(--motion-ease-in) both;
-}
-
-::view-transition-new(workspace-window-in) {
-  animation: workspace-window-enter var(--motion-duration-window) var(--motion-ease-out) both;
-}
-
-[data-workspace-window-enter] {
-  animation: workspace-window-enter var(--motion-duration-window) var(--motion-ease-out) backwards;
-}
-
-.page-title > [data-motion-share],
-.project-card-title-text[data-motion-share] {
-  display: inline-block;
-}
-
-::view-transition-group(.workspace-shared-image) {
-  overflow: clip;
-}
-
-::view-transition-old(.workspace-shared-image),
-::view-transition-new(.workspace-shared-image) {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-[data-workspace-reveal="groups"] [data-motion-reveal] {
-  animation: workspace-group-enter var(--motion-duration-normal) var(--motion-ease-out)
-    min(calc(var(--motion-stagger) * var(--reveal-order, 0)), var(--motion-stagger-max)) backwards;
-}
-
-[data-workspace-reveal="compact"] .workspace-doc-main > :is(.page-header, .mp-app),
-[data-workspace-reveal="compact"] .about-layout,
-[data-workspace-reveal="compact"] .writing-article-header {
-  animation: workspace-page-enter var(--motion-duration-page) var(--motion-ease-out) backwards;
-}
-
-@keyframes workspace-page-enter {
-  from {
-    opacity: 0;
-    transform: translate3d(0, var(--motion-page-distance), 0);
-  }
-}
-
-@keyframes workspace-page-exit {
-  to {
-    opacity: 0;
-    transform: translate3d(0, var(--motion-page-exit-distance), 0);
-  }
-}
-
-@keyframes workspace-group-enter {
-  from {
-    opacity: 0;
-    transform: translate3d(0, var(--motion-reveal-distance), 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*),
-  [data-workspace-window-enter],
-  [data-workspace-reveal] [data-motion-reveal],
-  [data-workspace-reveal="compact"] .workspace-doc-main > :is(.page-header, .mp-app),
-  [data-workspace-reveal="compact"] .about-layout,
-  [data-workspace-reveal="compact"] .writing-article-header {
-    animation: none !important;
-  }
-
-  ::view-transition-old(*) {
-    opacity: 0;
-  }
+  animation: none !important;
 }

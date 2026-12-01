@@ -84,3 +84,19 @@ img {
 a {
   color: inherit;
 }
+/* ------------------------------------------------------------------
+   No focus / selection rings anywhere on the site (owner preference).
+   Overrides every component's outline and Tailwind `ring` focus styles.
+   Hover, active and pressed states still show which item is selected.
+------------------------------------------------------------------ */
+*:focus,
+*:focus-visible,
+*:focus-within {
+  outline: none !important;
+}
+
+*:focus,
+*:focus-visible {
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+}

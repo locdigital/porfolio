@@ -40,6 +40,8 @@ const contentPath = "^/(?!_astro/|assets/|api/|_vercel/)[^.]*$";
 const markdownType = ".*[tT][eE][xX][tT]/[mM][aA][rR][kK][dD][oO][wW][nN].*";
 config.routes.splice(insertAt, 0,
   { src: "^/_astro/.*$", headers: { "Cache-Control": "public, max-age=31536000, immutable" }, continue: true },
+  // Local delivery images (generated, stable names): cache a day, then revalidate in the background.
+  { src: "^/(images/writing/(auto|inline)|images/wallpaper|assets/logos/opt)/.*\\.webp$", headers: { "Cache-Control": "public, max-age=86400, stale-while-revalidate=2592000" }, continue: true },
   { src: "^/api/private/.*$", headers: { "Cache-Control": "private, no-store, max-age=0", "X-Content-Type-Options": "nosniff" }, continue: true },
   { src: "^/api/(photos|photos-widget|search-index)\\.json$", headers: { "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400", "X-Content-Type-Options": "nosniff" }, continue: true },
   { src: "^/.*\\.md$", headers: { "Content-Type": "text/markdown; charset=utf-8", "X-Content-Type-Options": "nosniff" }, continue: true },

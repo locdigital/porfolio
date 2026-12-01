@@ -3,6 +3,7 @@ node_modules/
 .pnpm-store/
 
 # Build outputs and framework cache
+.cache/
 dist/
 .astro/
 .vercel/

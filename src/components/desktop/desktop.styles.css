@@ -311,7 +311,7 @@
 .desktop-widget--spotify {
   box-sizing: border-box;
   padding: 7px;
-  background: #071e35;
+  background: #202020; /* same as the player card, so the frame reads as one surface */
   border-radius: 30px;
 }
 
@@ -1569,5 +1569,212 @@ a.dw-sp-button:hover {
 
   .desktop-widget[data-pin-slot] {
     cursor: pointer;
+  }
+}
+
+/* ── Workspace widget (Pin Mode stand-in for the host window) ─────────────
+   Light frosted glass to echo the white Workspace window. The card is a size
+   container, so the launcher reflows to whatever slot height Pin Mode gives it. */
+.desktop-widget--workspace {
+  color: #1d1d1f;
+}
+
+.dw-ws {
+  container-type: size;
+  container-name: dw-ws;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  background: rgba(246, 246, 248, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+}
+
+.dw-ws-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.dw-ws-avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px #fff, 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.dw-ws-id {
+  flex: 1;
+  min-width: 0;
+}
+
+.dw-ws-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dw-ws-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #6e6e73;
+  white-space: nowrap;
+}
+
+.dw-ws-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34c759;
+  box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.18);
+}
+
+.dw-ws-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.dw-ws-tile {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 11px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  color: #1d1d1f;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.dw-ws-tile:hover {
+  background: #fafafa;
+}
+
+.dw-ws-tile:active {
+  transform: scale(0.97);
+}
+
+.dw-ws-tile[data-active="true"] {
+  background: #e8f1ff;
+  box-shadow: none;
+}
+
+.dw-ws-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #eef4ff;
+  color: #0a6cff;
+}
+
+.dw-ws-tile[data-active="true"] .dw-ws-icon {
+  background: #0a6cff;
+  color: #fff;
+}
+
+.dw-ws-label {
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dw-ws-tile[data-active="true"] .dw-ws-label {
+  color: #0a5ad6;
+}
+
+/* Roomy slots: icon beside the label, a bit more air. */
+@container dw-ws (min-width: 420px) and (min-height: 260px) {
+  .dw-ws {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .dw-ws-tile {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+}
+
+/* Short slots: one row of six icon tiles; the label becomes a tooltip. */
+@container dw-ws (max-height: 232px) {
+  .dw-ws {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .dw-ws-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .dw-ws-tile {
+    align-items: center;
+    justify-content: center;
+    padding: 8px 4px;
+  }
+
+  .dw-ws-label {
+    font-size: 11px;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+}
+
+/* Very short or narrow: icons only. */
+@container dw-ws (max-height: 200px) or (max-width: 340px) {
+  .dw-ws-label {
+    display: none;
+  }
+
+  .dw-ws-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .dw-ws-tile {
+    align-items: center;
+    justify-content: center;
+    padding: 8px 4px;
   }
 }

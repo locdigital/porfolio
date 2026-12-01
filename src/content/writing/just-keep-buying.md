@@ -7,12 +7,11 @@ order: 0
 sample: false
 draft: false
 linkable: true
+vibe: "sage"
 lang: "en"
-coverImage:
-  src: "/images/writing/just-keep-buying.webp"
-  alt: "Cinematic thumbnail for Just Keep Buying featuring limestone cliffs in Ha Long Bay"
-  width: 1920
-  height: 1080
+thumbnail:
+  pexelsUrl: "https://www.pexels.com/photo/white-stairs-wallpaper-434645/"
+  alt: "Minimal white staircase climbing steadily along a bare wall"
 ---
 
 Most people treat investing like a timing game. They wait for a pullback, read five conflicting macro threads, hesitate when the market looks "too high," and then freeze when it actually drops because the headlines suddenly feel scary.
@@ -41,6 +40,13 @@ That is why the philosophy works best as a two-part system:
 2. **Automate where the surplus goes:** move cash into productive, diversified assets on repeat before lifestyle creep or second-guessing can claim it.
 
 Done for a few months, it looks boring. Done for a decade, it looks unfair.
+
+<!-- grid:buying-flywheel -->
+<figure class="ag ag--editorial" data-count="3" data-grid="buying-flywheel">
+<div class="ag-row ag-row--editorial"><div class="ag-item ag-lead" style="flex: 446.5194 1 0%"><div class="ag-media"><img src="/images/writing/inline/just-keep-buying/p33635237-1200.webp" srcset="/images/writing/inline/just-keep-buying/p33635237-480.webp 480w, /images/writing/inline/just-keep-buying/p33635237-800.webp 800w, /images/writing/inline/just-keep-buying/p33635237-1200.webp 1200w" sizes="(min-width: 768px) 28rem, 66vw" width="1200" height="799" alt="Old wooden water wheel turning beside a stone building" loading="lazy" decoding="async"></div></div><div class="ag-stack" style="flex: 215.4806 1 0%"><div class="ag-item"><div class="ag-media"><img src="/images/writing/inline/just-keep-buying/p1002703-1200.webp" srcset="/images/writing/inline/just-keep-buying/p1002703-480.webp 480w, /images/writing/inline/just-keep-buying/p1002703-800.webp 800w, /images/writing/inline/just-keep-buying/p1002703-1200.webp 1200w" sizes="(min-width: 768px) 14rem, 33vw" width="1200" height="800" alt="Young green seedling sprouting from dark soil" loading="lazy" decoding="async"></div></div><div class="ag-item"><div class="ag-media"><img src="/images/writing/inline/just-keep-buying/p29509482-1200.webp" srcset="/images/writing/inline/just-keep-buying/p29509482-480.webp 480w, /images/writing/inline/just-keep-buying/p29509482-800.webp 800w, /images/writing/inline/just-keep-buying/p29509482-1200.webp 1200w" sizes="(min-width: 768px) 14rem, 33vw" width="1200" height="800" alt="Minimal monthly calendar page in soft grey light" loading="lazy" decoding="async"></div></div></div></div>
+<figcaption class="ag-caption">A flywheel turns slowly at first. The schedule keeps it turning; time does the rest.</figcaption>
+</figure>
+<!-- /grid:buying-flywheel -->
 
 ## Staying in the game
 

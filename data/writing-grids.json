@@ -1,0 +1,306 @@
+{
+  "$comment": "Inline image grids for Writing articles. Edit here, then run `pnpm writing:grids`. Layouts: editorial, swiss, masonry, bento, journal, immersive. Sources: pexels:<id> or a path under public/.",
+  "grids": [
+    {
+      "id": "believe-quiet-signals",
+      "slug": "believe-in-yourself",
+      "layout": "journal",
+      "after": "- **Listening without losing your compass:**",
+      "items": [
+        {
+          "source": "pexels:8482167",
+          "alt": "Hiker mid-stride on a grassy mountain slope below snowy peaks",
+          "title": "Start before you feel ready",
+          "note": "The first step rarely comes with proof. It comes with motion."
+        },
+        {
+          "source": "pexels:13527852",
+          "alt": "Bare tree standing alone in a foggy winter field",
+          "title": "Hold through slow seasons",
+          "note": "Roots grow in the months nobody photographs."
+        },
+        {
+          "source": "pexels:3203659",
+          "alt": "Black-and-white close-up of a compass resting in an open hand",
+          "title": "Keep your own compass",
+          "note": "Take the feedback. Keep the direction."
+        }
+      ]
+    },
+    {
+      "id": "bullshit-performative-signals",
+      "slug": "bullshit-jobs",
+      "layout": "swiss",
+      "after": "- **Fixing symptoms instead of causes:**",
+      "caption": "Three quiet signals that activity has replaced outcomes.",
+      "items": [
+        {
+          "source": "pexels:707582",
+          "alt": "Simple wall clock on a pale grey wall",
+          "title": "Hours logged",
+          "note": "Time spent becomes the scorecard.",
+          "position": "88% 50%"
+        },
+        {
+          "source": "pexels:7654130",
+          "alt": "Tall stack of worn paper folders",
+          "title": "Paper that protects",
+          "note": "Longer decks, thicker jargon."
+        },
+        {
+          "source": "pexels:1233340",
+          "alt": "Black-and-white rows of empty folding chairs",
+          "title": "Rituals on repeat",
+          "note": "Meetings that change no decision."
+        }
+      ]
+    },
+    {
+      "id": "fake-it-behind-the-curtain",
+      "slug": "fake-it-till-you-make-it",
+      "layout": "immersive",
+      "after": "Every time you step into a room that feels a little too big",
+      "kicker": "Behind the curtain",
+      "title": "The room only sees the performance. The reps happen when nobody is watching.",
+      "items": [
+        {
+          "source": "pexels:713149",
+          "alt": "Red theater curtain lit by stage lights above a silhouetted audience"
+        },
+        {
+          "source": "pexels:1327438",
+          "alt": "Black-and-white hands practicing on piano keys",
+          "note": "Practice turns borrowed composure into skill."
+        },
+        {
+          "source": "pexels:33940741",
+          "alt": "Man writing notes at a desk under a single lamp at night",
+          "note": "The quiet hours after the room empties."
+        }
+      ]
+    },
+    {
+      "id": "curiosity-tools-of-the-habit",
+      "slug": "from-curiosity-to-creation",
+      "layout": "masonry",
+      "after": "Lately, that curiosity has pulled me into AI tools",
+      "caption": "Different tools, same habit: look closely, try something, keep what works.",
+      "items": [
+        {
+          "source": "pexels:3953354",
+          "alt": "Film camera, film rolls and printed photographs on a wooden table",
+          "title": "Framing"
+        },
+        {
+          "source": "pexels:6614747",
+          "alt": "Design sketches, ruler and pens spread across a white desk",
+          "title": "Sketching"
+        },
+        {
+          "source": "pexels:546819",
+          "alt": "Close-up of code on a dark monitor",
+          "title": "Building"
+        },
+        {
+          "source": "pexels:4586902",
+          "alt": "Hand arranging pastel sticky notes on a white wall",
+          "title": "Testing ideas"
+        },
+        {
+          "source": "pexels:8546649",
+          "alt": "Spiral notebook with colourful logo sketches and swatches",
+          "title": "Iterating"
+        }
+      ]
+    },
+    {
+      "id": "buying-flywheel",
+      "slug": "just-keep-buying",
+      "layout": "editorial",
+      "after": "Done for a few months, it looks boring.",
+      "caption": "A flywheel turns slowly at first. The schedule keeps it turning; time does the rest.",
+      "items": [
+        {
+          "source": "pexels:33635237",
+          "alt": "Old wooden water wheel turning beside a stone building"
+        },
+        {
+          "source": "pexels:1002703",
+          "alt": "Young green seedling sprouting from dark soil"
+        },
+        {
+          "source": "pexels:29509482",
+          "alt": "Minimal monthly calendar page in soft grey light"
+        }
+      ]
+    },
+    {
+      "id": "first-100k-stack",
+      "slug": "my-first-100k",
+      "layout": "bento",
+      "after": "Each skill on its own is useful.",
+      "caption": "Skills stack like stones: each one only matters because of what it supports.",
+      "items": [
+        {
+          "source": "pexels:235990",
+          "alt": "Balanced stack of smooth stones on a pebble beach by the sea",
+          "title": "Stacked skills"
+        },
+        {
+          "source": "pexels:34079281",
+          "alt": "Open notebook filled with handwritten notes and a pen",
+          "title": "Track real numbers"
+        },
+        {
+          "source": "pexels:11660580",
+          "alt": "Granite staircase with a black handrail between white walls",
+          "title": "The boring middle"
+        },
+        {
+          "source": "pexels:8586182",
+          "alt": "Notebook with handwritten plans beside a laptop on a wooden desk",
+          "title": "Protect deep work"
+        },
+        {
+          "source": "pexels:9862247",
+          "alt": "Hourglass on a rustic wooden table",
+          "title": "Patience compounds"
+        }
+      ]
+    },
+    {
+      "id": "phoenix-after-the-fire",
+      "slug": "phoenix",
+      "layout": "editorial",
+      "after": "- **Returning sharper:**",
+      "caption": "What burns away makes room. What grows back is steadier.",
+      "items": [
+        {
+          "source": "pexels:33011264",
+          "alt": "Glowing red embers in a dark fire pit"
+        },
+        {
+          "source": "pexels:401213",
+          "alt": "Tiny sprout growing from bare ground in shallow focus"
+        },
+        {
+          "source": "pexels:35220541",
+          "alt": "Lone tree standing in thick grey fog"
+        }
+      ]
+    },
+    {
+      "id": "reasons-small-anchors",
+      "slug": "reasons-to-stay-alive",
+      "layout": "journal",
+      "after": "3. **Showing up without needing a breakthrough:**",
+      "items": [
+        {
+          "source": "pexels:17541113",
+          "alt": "Iced coffee in a plastic cup on a table beside a city street",
+          "title": "The first iced coffee",
+          "note": "A quiet street before the city wakes up."
+        },
+        {
+          "source": "pexels:261899",
+          "alt": "Stack of books on a windowsill in soft daylight",
+          "title": "Books still waiting",
+          "note": "Unfinished, in the best way."
+        },
+        {
+          "source": "pexels:11966620",
+          "alt": "City lights reflected on rain-soaked pavement at night",
+          "title": "Rain on hot pavement",
+          "note": "Small, sensory, and enough for today."
+        }
+      ]
+    },
+    {
+      "id": "sa-pa-waiting-for-light",
+      "slug": "sa-pa",
+      "layout": "masonry",
+      "after": "- **Unplanned frames:**",
+      "caption": "Sa Pa, Northern Vietnam. Photographed by Phuc Loc Nguyen.",
+      "items": [
+        {
+          "source": "/assets/photos/sa-pa/DSC_7391.webp",
+          "alt": "Red mountain tram crossing a bridge into thick fog in Sa Pa",
+          "title": "Fog rolling in"
+        },
+        {
+          "source": "/assets/photos/sa-pa/DSC_6750.webp",
+          "alt": "Waterfall tumbling over dark rocks in the forest near Sa Pa",
+          "title": "Unplanned frame"
+        },
+        {
+          "source": "/assets/photos/sa-pa/DSC_6568.webp",
+          "alt": "Clouds drifting over forested valleys seen from above",
+          "title": "Valley under cloud"
+        },
+        {
+          "source": "/assets/photos/sa-pa/DSC_6757.webp",
+          "alt": "Layered mountain ridges fading into soft cloud cover",
+          "title": "Layered horizons"
+        },
+        {
+          "source": "/assets/photos/sa-pa/DSC_6597.webp",
+          "alt": "Terraced rice fields on a hillside in golden light",
+          "title": "Terrace lines"
+        }
+      ]
+    },
+    {
+      "id": "work-smarter-levers",
+      "slug": "work-smarter-not-harder",
+      "layout": "bento",
+      "after": "Heroics make good stories.",
+      "caption": "Leverage is built, not summoned: mechanisms, checklists, protected hours and fewer, better moves.",
+      "items": [
+        {
+          "source": "pexels:221028",
+          "alt": "Black-and-white close-up of interlocking metal gears",
+          "title": "Systems"
+        },
+        {
+          "source": "pexels:33266833",
+          "alt": "Hand writing on a handwritten checklist",
+          "title": "Build once, reuse"
+        },
+        {
+          "source": "pexels:27098294",
+          "alt": "Black-and-white wooden chess pieces on a board",
+          "title": "One constraint"
+        },
+        {
+          "source": "pexels:6616845",
+          "alt": "White wall clock without hands on a warm background",
+          "title": "Best hours"
+        }
+      ]
+    },
+    {
+      "id": "youth-lived-experience",
+      "slug": "youth-without-regrets",
+      "layout": "immersive",
+      "after": "Not every bet pays off right away.",
+      "kicker": "Lived, not planned",
+      "title": "Pack the camera. Take the bus. Build the thing tonight.",
+      "items": [
+        {
+          "source": "pexels:735510",
+          "alt": "Young man taking a photo with a camera on a city street"
+        },
+        {
+          "source": "pexels:16013243",
+          "alt": "Inside a long-distance bus on the road",
+          "note": "Unfamiliar places reset how you think."
+        },
+        {
+          "source": "pexels:8037008",
+          "alt": "Laptop glowing in a dark room at night",
+          "note": "Late-night ideas, shipped instead of saved."
+        }
+      ]
+    }
+  ]
+}

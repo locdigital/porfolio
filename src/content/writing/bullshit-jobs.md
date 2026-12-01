@@ -7,12 +7,11 @@ order: 0
 sample: false
 draft: false
 linkable: true
+vibe: "teal-office"
 lang: "en"
-coverImage:
-  src: "/images/writing/bullshit-jobs.webp"
-  alt: "Cinematic thumbnail for Bullshit Jobs featuring city architecture in Kuala Lumpur"
-  width: 1920
-  height: 1080
+thumbnail:
+  pexelsUrl: "https://www.pexels.com/photo/empty-modern-interior-of-an-office-12526862/"
+  alt: "Empty open-plan office with cubicles and idle desks in cool light"
 ---
 
 There is a particular kind of exhaustion that doesn't come from doing too much hard work—it comes from spending eight hours a day on tasks you secretly suspect wouldn't matter if they vanished tomorrow.
@@ -28,6 +27,13 @@ Almost no company sets out to create pointless work. It usually grows slowly as 
 - **Measuring activity instead of outcomes:** when nobody is sure what actually drives revenue or retention, hours logged, slides produced, and quick Slack replies become the default scorecard.
 - **Protecting status over truth:** decks get longer and jargon gets thicker not because the problem is complex, but because sounding busy feels safer than admitting a campaign or feature isn't working.
 - **Fixing symptoms instead of causes:** entire roles end up dedicated to patching recurring breakdowns that could have been eliminated once at the root.
+
+<!-- grid:bullshit-performative-signals -->
+<figure class="ag ag--swiss" data-count="3" data-grid="bullshit-performative-signals">
+<div class="ag-row"><div class="ag-item" style="flex: 1.6349 1 0%"><span class="ag-index">01</span><div class="ag-media"><img src="/images/writing/inline/bullshit-jobs/p707582-1200.webp" srcset="/images/writing/inline/bullshit-jobs/p707582-480.webp 480w, /images/writing/inline/bullshit-jobs/p707582-800.webp 800w, /images/writing/inline/bullshit-jobs/p707582-1200.webp 1200w" sizes="(min-width: 768px) 14rem, 33vw" width="1200" height="734" alt="Simple wall clock on a pale grey wall" loading="lazy" decoding="async" style="object-position: 88% 50%"></div><span class="ag-title">Hours logged</span><span class="ag-note">Time spent becomes the scorecard.</span></div><div class="ag-item" style="flex: 0.6675 1 0%"><span class="ag-index">02</span><div class="ag-media"><img src="/images/writing/inline/bullshit-jobs/p7654130-1200.webp" srcset="/images/writing/inline/bullshit-jobs/p7654130-480.webp 320w, /images/writing/inline/bullshit-jobs/p7654130-800.webp 534w, /images/writing/inline/bullshit-jobs/p7654130-1200.webp 801w" sizes="(min-width: 768px) 14rem, 33vw" width="801" height="1200" alt="Tall stack of worn paper folders" loading="lazy" decoding="async"></div><span class="ag-title">Paper that protects</span><span class="ag-note">Longer decks, thicker jargon.</span></div><div class="ag-item" style="flex: 1.5000 1 0%"><span class="ag-index">03</span><div class="ag-media"><img src="/images/writing/inline/bullshit-jobs/p1233340-1200.webp" srcset="/images/writing/inline/bullshit-jobs/p1233340-480.webp 480w, /images/writing/inline/bullshit-jobs/p1233340-800.webp 800w, /images/writing/inline/bullshit-jobs/p1233340-1200.webp 1200w" sizes="(min-width: 768px) 14rem, 33vw" width="1200" height="800" alt="Black-and-white rows of empty folding chairs" loading="lazy" decoding="async"></div><span class="ag-title">Rituals on repeat</span><span class="ag-note">Meetings that change no decision.</span></div></div>
+<figcaption class="ag-caption">Three quiet signals that activity has replaced outcomes.</figcaption>
+</figure>
+<!-- /grid:bullshit-performative-signals -->
 
 The cost isn't just wasted budget. Doing work you don't believe in quietly erodes your standards, your curiosity, and your pride in craft.
 

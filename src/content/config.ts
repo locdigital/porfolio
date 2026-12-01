@@ -212,12 +212,33 @@ const writingSchema = z.object({
   relatedCaseStudies: z.array(z.string()).optional().default([]),
   relatedDestinations: z.array(z.string()).optional().default([]),
   sources: z.array(sourceRefSchema).optional().default([]),
+  tags: z.array(z.string()).optional().default([]),
+  /** Colour grade for every image in the article (src/styles/writing-vibes.css). */
+  vibe: z.enum([
+    "silver", "teal-office", "stage-red", "kodak-gold", "sage", "amber-dawn",
+    "ember", "morning-peach", "mist", "slate", "portra",
+  ]).optional(),
+  /** Manual cover: always wins and is never replaced by the Pexels pipeline. */
   coverImage: z.object({
     src: z.string(),
     alt: z.string(),
     width: z.number().positive(),
     height: z.number().positive(),
     caption: z.string().optional(),
+  }).optional(),
+  /** Hints for the automatic Pexels thumbnail (scripts/thumbnails.mjs). */
+  thumbnail: z.object({
+    query: z.string().optional(),
+    keywords: z.array(z.string()).optional().default([]),
+    pexelsId: z.number().int().positive().optional(),
+    /** Pasted pexels.com/photo/...-<id>/ link; works without an API key. */
+    pexelsUrl: z.string().url().optional(),
+    /** Credit + alt text for manual picks (the API fills these automatically). */
+    alt: z.string().optional(),
+    photographer: z.string().optional(),
+    photographerUrl: z.string().url().optional(),
+    locked: z.boolean().optional().default(false),
+    disabled: z.boolean().optional().default(false),
   }).optional(),
 });
 

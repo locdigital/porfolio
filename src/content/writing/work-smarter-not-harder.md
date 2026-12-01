@@ -7,12 +7,11 @@ order: 0
 sample: false
 draft: false
 linkable: true
+vibe: "slate"
 lang: "en"
-coverImage:
-  src: "/images/writing/work-smarter-not-harder.webp"
-  alt: "Cinematic thumbnail for Work Smarter, Not Harder featuring dusk over the river in My Tho"
-  width: 1920
-  height: 1080
+thumbnail:
+  pexelsUrl: "https://www.pexels.com/photo/minimalist-home-office-desk-setup-with-natural-light-37365487/"
+  alt: "Minimal desk with a lamp and computer beside a sunlit window"
 ---
 
 Early in your career, brute force actually works. Stay later, answer faster, touch every task yourself, and you will outpace people who are half-asleep. Because it works at first, it is easy to mistake exhaustion for progress.
@@ -45,6 +44,14 @@ In practice, working smarter usually reduces to four habits:
 4. **Measure output, not sweat:** judge a week by what shipped, what compounded, and what broke less—never by how tired you felt on Friday night.
 
 Heroics make good stories. Systems make good years.
+
+<!-- grid:work-smarter-levers -->
+<figure class="ag ag--bento" data-count="4" data-grid="work-smarter-levers">
+<div class="ag-row"><div class="ag-item" style="flex: 1.3333 1 0%"><div class="ag-media"><img src="/images/writing/inline/work-smarter-not-harder/p221028-1200.webp" srcset="/images/writing/inline/work-smarter-not-harder/p221028-480.webp 480w, /images/writing/inline/work-smarter-not-harder/p221028-800.webp 800w, /images/writing/inline/work-smarter-not-harder/p221028-1200.webp 1200w" sizes="(min-width: 768px) 21rem, 100vw" width="1200" height="900" alt="Black-and-white close-up of interlocking metal gears" loading="lazy" decoding="async"></div><span class="ag-label">Systems</span></div></div>
+<div class="ag-row"><div class="ag-item" style="flex: 1.5326 1 0%"><div class="ag-media"><img src="/images/writing/inline/work-smarter-not-harder/p33266833-1200.webp" srcset="/images/writing/inline/work-smarter-not-harder/p33266833-480.webp 480w, /images/writing/inline/work-smarter-not-harder/p33266833-800.webp 800w, /images/writing/inline/work-smarter-not-harder/p33266833-1200.webp 1200w" sizes="(min-width: 768px) 14rem, 50vw" width="1200" height="783" alt="Hand writing on a handwritten checklist" loading="lazy" decoding="async"></div><span class="ag-label">Build once, reuse</span></div><div class="ag-item" style="flex: 1.5666 1 0%"><div class="ag-media"><img src="/images/writing/inline/work-smarter-not-harder/p27098294-1200.webp" srcset="/images/writing/inline/work-smarter-not-harder/p27098294-480.webp 480w, /images/writing/inline/work-smarter-not-harder/p27098294-800.webp 800w, /images/writing/inline/work-smarter-not-harder/p27098294-1200.webp 1200w" sizes="(min-width: 768px) 14rem, 50vw" width="1200" height="766" alt="Black-and-white wooden chess pieces on a board" loading="lazy" decoding="async"></div><span class="ag-label">One constraint</span></div><div class="ag-item" style="flex: 1.5056 1 0%"><div class="ag-media"><img src="/images/writing/inline/work-smarter-not-harder/p6616845-1200.webp" srcset="/images/writing/inline/work-smarter-not-harder/p6616845-480.webp 480w, /images/writing/inline/work-smarter-not-harder/p6616845-800.webp 800w, /images/writing/inline/work-smarter-not-harder/p6616845-1200.webp 1200w" sizes="(min-width: 768px) 14rem, 50vw" width="1200" height="797" alt="White wall clock without hands on a warm background" loading="lazy" decoding="async"></div><span class="ag-label">Best hours</span></div></div>
+<figcaption class="ag-caption">Leverage is built, not summoned: mechanisms, checklists, protected hours and fewer, better moves.</figcaption>
+</figure>
+<!-- /grid:work-smarter-levers -->
 
 ## Depth beats speed when the stakes compound
 

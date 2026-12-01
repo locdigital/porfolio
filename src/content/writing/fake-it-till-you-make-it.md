@@ -7,12 +7,11 @@ order: 0
 sample: false
 draft: false
 linkable: true
+vibe: "stage-red"
 lang: "en"
-coverImage:
-  src: "/images/writing/fake-it-till-you-make-it.webp"
-  alt: "Cinematic thumbnail for Fake It Till You Make It featuring the gates of Dien Kinh Thien in Thung Ui"
-  width: 1920
-  height: 1080
+thumbnail:
+  pexelsUrl: "https://www.pexels.com/photo/illuminated-stage-of-an-empty-theater-19658083/"
+  alt: "View from a lit stage out over the rows of an empty theater"
 ---
 
 People love to misunderstand the phrase *fake it till you make it*. They hear "fake" and assume it means pretending to know things you don't, bluffing your way through rooms, or selling a story with nothing behind it.
@@ -36,6 +35,13 @@ If you wait until you feel 100% certain, you stay at the same level forever. In 
 Confidence without competence is just noise. The only reason the phrase works at all is the second half: *till you make it*.
 
 Every time you step into a room that feels a little too big, you owe yourself the quiet hours afterward—reading, testing, fixing what broke, and turning borrowed confidence into real skill. Do that enough times and something subtle happens: you stop feeling like you are acting the part, because the evidence has finally caught up with the standard you set.
+
+<!-- grid:fake-it-behind-the-curtain -->
+<figure class="ag ag--immersive" data-count="3" data-grid="fake-it-behind-the-curtain">
+<div class="ag-hero"><div class="ag-media"><img src="/images/writing/inline/fake-it-till-you-make-it/p713149-1200.webp" srcset="/images/writing/inline/fake-it-till-you-make-it/p713149-480.webp 480w, /images/writing/inline/fake-it-till-you-make-it/p713149-800.webp 800w, /images/writing/inline/fake-it-till-you-make-it/p713149-1200.webp 1200w" sizes="(min-width: 768px) 42rem, 100vw" width="1200" height="900" alt="Red theater curtain lit by stage lights above a silhouetted audience" loading="lazy" decoding="async"></div><div class="ag-hero-text"><span class="ag-kicker">Behind the curtain</span><span class="ag-headline">The room only sees the performance. The reps happen when nobody is watching.</span></div></div>
+<div class="ag-row"><div class="ag-item" style="flex: 1.5000 1 0%"><div class="ag-media"><img src="/images/writing/inline/fake-it-till-you-make-it/p1327438-1200.webp" srcset="/images/writing/inline/fake-it-till-you-make-it/p1327438-480.webp 480w, /images/writing/inline/fake-it-till-you-make-it/p1327438-800.webp 800w, /images/writing/inline/fake-it-till-you-make-it/p1327438-1200.webp 1200w" sizes="(min-width: 768px) 20rem, 50vw" width="1200" height="800" alt="Black-and-white hands practicing on piano keys" loading="lazy" decoding="async"></div><p class="ag-note">Practice turns borrowed composure into skill.</p></div><div class="ag-item" style="flex: 1.3333 1 0%"><div class="ag-media"><img src="/images/writing/inline/fake-it-till-you-make-it/p33940741-1200.webp" srcset="/images/writing/inline/fake-it-till-you-make-it/p33940741-480.webp 480w, /images/writing/inline/fake-it-till-you-make-it/p33940741-800.webp 800w, /images/writing/inline/fake-it-till-you-make-it/p33940741-1200.webp 1200w" sizes="(min-width: 768px) 20rem, 50vw" width="1200" height="900" alt="Man writing notes at a desk under a single lamp at night" loading="lazy" decoding="async"></div><p class="ag-note">The quiet hours after the room empties.</p></div></div>
+</figure>
+<!-- /grid:fake-it-behind-the-curtain -->
 
 ## When it stops being fake
 

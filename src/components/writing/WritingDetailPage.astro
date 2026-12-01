@@ -1,9 +1,12 @@
 ---
 import DashboardLayout from "../../layouts/DashboardLayout.astro";
 import ResponsiveImage from "../ui/ResponsiveImage.astro";
+import "../../styles/article-grids.css";
+import "../../styles/writing-vibes.css";
 import type { WritingEntry } from "../../lib/writing";
 import { formatDate } from "../../lib/i18n";
 import { articleSchema, canonicalUrl } from "../../lib/seo";
+import { coverStyle, resolveWritingCover } from "../../lib/writing-cover";
 
 interface Props {
   entry: WritingEntry;
@@ -19,9 +22,10 @@ const postPath = `/writing/${entry.slug}`;
 const postUrl = canonicalUrl(postPath);
 const publishedIso = entry.data.date.toISOString();
 const modifiedIso = (entry.data.updatedAt ?? entry.data.date).toISOString();
-const coverUrl = entry.data.coverImage
-  ? new URL(entry.data.coverImage.src, Astro.site || "https://loc.digital").href
-  : undefined;
+// Manual or Pexels cover; the fallback is only used on archive cards, never as the article hero/OG image.
+const resolvedCover = resolveWritingCover(entry);
+const cover = resolvedCover.kind === "fallback" ? undefined : resolvedCover;
+const coverUrl = cover ? new URL(cover.src, Astro.site || "https://loc.digital").href : undefined;
 
 const postSchema = articleSchema({
   url: postUrl,
@@ -40,7 +44,7 @@ const postSchema = articleSchema({
   pageTitle="Writing"
   description={entry.data.description}
   ogImage={coverUrl}
-  ogImageAlt={entry.data.coverImage?.alt || entry.data.title}
+  ogImageAlt={cover?.alt || entry.data.title}
   ogType="article"
   datePublished={publishedIso}
   dateModified={modifiedIso}
@@ -51,7 +55,7 @@ const postSchema = articleSchema({
   ]}
   schema={postSchema}
 >
-  <div class="writing-article-shell">
+  <div class="writing-article-shell" data-vibe={entry.data.vibe}>
     <article class:list={["writing-article", hasToc && "writing-article--with-toc"]}>
       <header class="writing-article-header">
         <h1 class="page-title">{entry.data.title}</h1>
@@ -89,23 +93,24 @@ const postSchema = articleSchema({
       )}
 
       <div class="writing-article-body">
-        {entry.data.coverImage && (
+        {cover && (
           <figure class="writing-cover">
             <div class="writing-cover-media">
               <ResponsiveImage
-                src={entry.data.coverImage.src}
-                alt={entry.data.coverImage.alt}
-                width={entry.data.coverImage.width}
-                height={entry.data.coverImage.height}
+                src={cover.src}
+                alt={cover.alt}
+                width={cover.width}
+                height={cover.height}
                 widths={[640, 750, 828, 1080, 1200, 1600]}
+                srcset={cover.srcset}
                 sizes="(min-width: 768px) 42rem, 100vw"
                 loading="eager"
                 fetchpriority="high"
                 data-motion-share={`writing-${entry.slug}`}
-                style="view-transition-class: workspace-shared-image"
+                style={coverStyle(cover, "view-transition-class: workspace-shared-image")}
               />
             </div>
-            {entry.data.coverImage.caption && <figcaption>{entry.data.coverImage.caption}</figcaption>}
+            {cover.caption && <figcaption>{cover.caption}</figcaption>}
           </figure>
         )}
 

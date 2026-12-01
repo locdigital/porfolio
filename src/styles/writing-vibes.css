@@ -1,0 +1,120 @@
+/*
+ * Per-article colour "vibes" for Writing images (non-destructive).
+ *
+ * Set `vibe: <name>` in an article's frontmatter. Every image in that article
+ * (cover, inline grids) and its archive card gets the same grade:
+ *   --vibe-filter        CSS filter on the photo (tone, saturation, contrast)
+ *   --vibe-tint          colour laid over the photo with soft-light blending
+ *   --vibe-tint-opacity  strength of that tint
+ * Source files stay untouched; change or remove the vibe in frontmatter at any time.
+ */
+
+[data-vibe="silver"] {
+  /* Cool, near-monochrome. Quiet conviction. */
+  --vibe-filter: saturate(0.35) contrast(1.08) brightness(1.02);
+  --vibe-tint: #8fa3b8;
+  --vibe-tint-opacity: 0.35;
+}
+
+[data-vibe="teal-office"] {
+  /* Fluorescent cyan, drained warmth. */
+  --vibe-filter: saturate(0.7) contrast(1.06) hue-rotate(-8deg);
+  --vibe-tint: #2f8f9d;
+  --vibe-tint-opacity: 0.4;
+}
+
+[data-vibe="stage-red"] {
+  /* Deep crimson, theatrical contrast. */
+  --vibe-filter: saturate(1.05) contrast(1.12) brightness(0.96);
+  --vibe-tint: #b3122e;
+  --vibe-tint-opacity: 0.38;
+}
+
+[data-vibe="kodak-gold"] {
+  /* Warm golden consumer film. */
+  --vibe-filter: saturate(1.08) contrast(1.04) sepia(0.18);
+  --vibe-tint: #f2a531;
+  --vibe-tint-opacity: 0.38;
+}
+
+[data-vibe="sage"] {
+  /* Muted green, patient and calm. */
+  --vibe-filter: saturate(0.75) contrast(1.03) sepia(0.12);
+  --vibe-tint: #7d9a6b;
+  --vibe-tint-opacity: 0.42;
+}
+
+[data-vibe="amber-dawn"] {
+  /* First light over a city: amber highlights. */
+  --vibe-filter: saturate(1.02) contrast(1.06) sepia(0.15);
+  --vibe-tint: #e8893a;
+  --vibe-tint-opacity: 0.36;
+}
+
+[data-vibe="ember"] {
+  /* Fire and ash: hot orange over deep shadows. */
+  --vibe-filter: saturate(1.1) contrast(1.12) brightness(0.95);
+  --vibe-tint: #ff5a1f;
+  --vibe-tint-opacity: 0.34;
+}
+
+[data-vibe="morning-peach"] {
+  /* Soft, hopeful morning light. */
+  --vibe-filter: saturate(0.92) contrast(0.98) brightness(1.04) sepia(0.1);
+  --vibe-tint: #f4a38a;
+  --vibe-tint-opacity: 0.4;
+}
+
+[data-vibe="mist"] {
+  /* Mountain fog: cool green-blue, lifted shadows. */
+  --vibe-filter: saturate(0.8) contrast(0.96) brightness(1.03);
+  --vibe-tint: #6f9e9a;
+  --vibe-tint-opacity: 0.4;
+}
+
+[data-vibe="slate"] {
+  /* Neutral cool slate, engineered and precise. */
+  --vibe-filter: saturate(0.55) contrast(1.1);
+  --vibe-tint: #5b6b82;
+  --vibe-tint-opacity: 0.4;
+}
+
+[data-vibe="portra"] {
+  /* Faded warm film, nostalgic youth. */
+  --vibe-filter: saturate(0.9) contrast(0.95) brightness(1.04) sepia(0.2);
+  --vibe-tint: #e7b98e;
+  --vibe-tint-opacity: 0.42;
+}
+
+/* ── Application ──────────────────────────────────────────────────────── */
+
+[data-vibe] :is(.writing-cover-media, .writing-featured-image, .ag-media) {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-vibe] :is(.writing-cover-media, .writing-featured-image, .ag-media) img {
+  filter: var(--vibe-filter, none);
+}
+
+[data-vibe] :is(.writing-cover-media, .writing-featured-image, .ag-media)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: var(--vibe-tint, transparent);
+  opacity: var(--vibe-tint-opacity, 0);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* Overlays that must stay above the tint (immersive gradient, bento labels). */
+[data-vibe] .ag-media::after {
+  z-index: 2;
+}
+
+[data-vibe] .ag-label,
+[data-vibe] .ag-hero-text {
+  z-index: 3;
+}

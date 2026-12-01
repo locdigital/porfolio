@@ -116,7 +116,7 @@ const windowTitle = isPhotosRoot
   <div class="workspace-canvas">
     <div class="workspace-wallpaper" aria-hidden="true">
       <picture class="workspace-wallpaper-picture">
-        <source media="(min-width: 1024px)" srcset={WORKSPACE_WALLPAPER.src} type="image/webp" />
+        <source media="(min-width: 1024px)" srcset={WORKSPACE_WALLPAPER.srcset} sizes={WORKSPACE_WALLPAPER.sizes} type="image/webp" />
         <img
           class="workspace-wallpaper-image"
           alt=""

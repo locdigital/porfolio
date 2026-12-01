@@ -118,7 +118,8 @@ export default defineConfig({
     react(),
   ],
   prefetch: {
-    prefetchAll: false,
+    // Every internal link is fetched on hover, so clicks land on a ready page.
+    prefetchAll: true,
     defaultStrategy: 'hover',
   },
   image: {

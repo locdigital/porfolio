@@ -19,6 +19,8 @@ type NavigationMotion = {
 };
 
 const root = document.documentElement;
+/** Skip every view transition so the new page appears immediately. */
+const INSTANT_NAVIGATION = true;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const compactLayout = matchMedia("(max-width: 1023px)");
 const connection = (navigator as Navigator & {
@@ -135,7 +137,8 @@ function prepareMotion(navigation: TransitionBeforePreparationEvent): Navigation
   const currentMain = mainContent();
   const nextMain = nextDoc.getElementById("main-content");
   const motion: NavigationMotion = { mode: "none", compact: compactLayout.matches, namedElements: [] };
-  if (!supportsViewTransitions || reducedMotion.matches || !currentMain || !nextMain) return motion;
+  // Page transitions are disabled site-wide: swaps are instant.
+  if (INSTANT_NAVIGATION || !supportsViewTransitions || reducedMotion.matches || !currentMain || !nextMain) return motion;
 
   // Netflix and Spotify render their own floating frame on their dedicated routes.
   if (currentMain.querySelector(".app-route-fallback") || nextMain.querySelector(".app-route-fallback")) return motion;
@@ -267,7 +270,7 @@ document.addEventListener("astro:before-swap", (event) => {
         delete root.dataset.workspaceReveal;
       };
       void navigation.viewTransition.finished.then(finish, finish);
-      if (reducedMotion.matches) navigation.viewTransition.skipTransition();
+      if (INSTANT_NAVIGATION || reducedMotion.matches) navigation.viewTransition.skipTransition();
     }
   }
 

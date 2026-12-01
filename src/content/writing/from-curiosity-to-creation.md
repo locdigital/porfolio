@@ -7,11 +7,11 @@ order: 1
 sample: false
 draft: false
 linkable: true
-coverImage:
-  src: "/images/writing/from-curiosity-to-creation.webp"
-  alt: "Cinematic thumbnail for From Curiosity to Creation featuring Phu Quy island"
-  width: 1920
-  height: 1080
+vibe: "kodak-gold"
+thumbnail:
+  pexelsUrl: "https://www.pexels.com/photo/open-notebook-with-blue-pen-in-natural-light-36598106/"
+  alt: "Open notebook and blue pen crossed by bands of natural light"
+  photographer: "Taiye Salawu"
 ---
 
 Most of the things I know how to do today did not start with a formal plan. They started with a small question: *how does this actually work, and what happens if I try making one myself?*
@@ -43,6 +43,14 @@ Every campaign, landing page, and tracking dashboard became another iteration of
 The same thread runs through the things I do outside client work. Long before I owned a camera, I used to make a rectangle with my fingers to frame whatever caught my eye. Eventually that habit pushed me to save up for my first camera, and today photography and highland trekking still give me a reason to slow down and pay attention.
 
 Lately, that curiosity has pulled me into AI tools and building websites through vibe coding. Even when the tools change, the process feels familiar: start small, stay close to the details, figure out why something feels off, and keep refining until it works cleanly.
+
+<!-- grid:curiosity-tools-of-the-habit -->
+<figure class="ag ag--masonry" data-count="5" data-grid="curiosity-tools-of-the-habit">
+<div class="ag-row"><div class="ag-item" style="flex: 0.7500 1 0%"><div class="ag-media"><img src="/images/writing/inline/from-curiosity-to-creation/p3953354-1200.webp" srcset="/images/writing/inline/from-curiosity-to-creation/p3953354-480.webp 360w, /images/writing/inline/from-curiosity-to-creation/p3953354-800.webp 600w, /images/writing/inline/from-curiosity-to-creation/p3953354-1200.webp 900w" sizes="(min-width: 768px) 21rem, 50vw" width="900" height="1200" alt="Film camera, film rolls and printed photographs on a wooden table" loading="lazy" decoding="async"></div><span class="ag-label">Framing</span></div><div class="ag-item" style="flex: 1.5000 1 0%"><div class="ag-media"><img src="/images/writing/inline/from-curiosity-to-creation/p6614747-1200.webp" srcset="/images/writing/inline/from-curiosity-to-creation/p6614747-480.webp 480w, /images/writing/inline/from-curiosity-to-creation/p6614747-800.webp 800w, /images/writing/inline/from-curiosity-to-creation/p6614747-1200.webp 1200w" sizes="(min-width: 768px) 21rem, 50vw" width="1200" height="800" alt="Design sketches, ruler and pens spread across a white desk" loading="lazy" decoding="async"></div><span class="ag-label">Sketching</span></div><div class="ag-item" style="flex: 1.5056 1 0%"><div class="ag-media"><img src="/images/writing/inline/from-curiosity-to-creation/p546819-1200.webp" srcset="/images/writing/inline/from-curiosity-to-creation/p546819-480.webp 480w, /images/writing/inline/from-curiosity-to-creation/p546819-800.webp 800w, /images/writing/inline/from-curiosity-to-creation/p546819-1200.webp 1200w" sizes="(min-width: 768px) 21rem, 50vw" width="1200" height="797" alt="Close-up of code on a dark monitor" loading="lazy" decoding="async"></div><span class="ag-label">Building</span></div></div>
+<div class="ag-row"><div class="ag-item" style="flex: 1.5000 1 0%"><div class="ag-media"><img src="/images/writing/inline/from-curiosity-to-creation/p4586902-1200.webp" srcset="/images/writing/inline/from-curiosity-to-creation/p4586902-480.webp 480w, /images/writing/inline/from-curiosity-to-creation/p4586902-800.webp 800w, /images/writing/inline/from-curiosity-to-creation/p4586902-1200.webp 1200w" sizes="(min-width: 768px) 21rem, 50vw" width="1200" height="800" alt="Hand arranging pastel sticky notes on a white wall" loading="lazy" decoding="async"></div><span class="ag-label">Testing ideas</span></div><div class="ag-item" style="flex: 1.5000 1 0%"><div class="ag-media"><img src="/images/writing/inline/from-curiosity-to-creation/p8546649-1200.webp" srcset="/images/writing/inline/from-curiosity-to-creation/p8546649-480.webp 480w, /images/writing/inline/from-curiosity-to-creation/p8546649-800.webp 800w, /images/writing/inline/from-curiosity-to-creation/p8546649-1200.webp 1200w" sizes="(min-width: 768px) 21rem, 50vw" width="1200" height="800" alt="Spiral notebook with colourful logo sketches and swatches" loading="lazy" decoding="async"></div><span class="ag-label">Iterating</span></div></div>
+<figcaption class="ag-caption">Different tools, same habit: look closely, try something, keep what works.</figcaption>
+</figure>
+<!-- /grid:curiosity-tools-of-the-habit -->
 
 > You rarely have everything figured out at the beginning. Most meaningful work is just curiosity, stayed with long enough to become something real.
 

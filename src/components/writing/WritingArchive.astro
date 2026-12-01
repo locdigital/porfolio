@@ -2,9 +2,11 @@
 import DashboardLayout from "../../layouts/DashboardLayout.astro";
 import { ArrowRight } from "../icons/phosphor";
 import ResponsiveImage from "../ui/ResponsiveImage.astro";
+import "../../styles/writing-vibes.css";
 import { getWritingEntries, writingCategorySlug } from "../../lib/writing";
 import { formatDate } from "../../lib/i18n";
 import { canonicalUrl, collectionPageSchema } from "../../lib/seo";
+import { coverStyle, resolveWritingCover } from "../../lib/writing-cover";
 
 interface Props {
   category?: string;
@@ -52,7 +54,10 @@ const writingSchema = collectionPageSchema({
     name: entry.data.title,
     url: `${basePath}/${entry.slug}`,
     description: entry.data.description,
-    image: entry.data.coverImage?.src,
+    image: (() => {
+      const cover = resolveWritingCover(entry);
+      return cover.kind === "fallback" ? undefined : cover.src;
+    })(),
   })),
   breadcrumbId: `${pageUrl}#breadcrumbs`,
 });
@@ -90,9 +95,12 @@ const writingSchema = collectionPageSchema({
       <section class="writing-featured" aria-label="Featured articles">
         {featuredEntries.map((entry, index) => {
           const isLinkable = entry.data.linkable !== false;
-          const cover = entry.data.coverImage ?? featuredFallbacks[index];
+          const resolved = resolveWritingCover(entry);
+          // Articles with no manual or Pexels cover keep the existing curated fallbacks.
+          const cover = resolved.kind === "fallback" ? { ...resolved, ...(featuredFallbacks[index] ?? {}) } : resolved;
+          const sharesMotion = isLinkable && resolved.kind !== "fallback";
           return (
-            <article class="writing-featured-card">
+            <article class="writing-featured-card" data-vibe={resolved.kind === "fallback" ? undefined : entry.data.vibe}>
               <div class="writing-card-hover" aria-hidden="true"></div>
               <div class="writing-featured-image">
                 <ResponsiveImage
@@ -101,11 +109,12 @@ const writingSchema = collectionPageSchema({
                   width={720}
                   height={405}
                   widths={[320, 480, 720, 960]}
+                  srcset={cover.srcset}
                   sizes="(max-width: 720px) calc(100vw - 32px), 50vw"
                   loading={index === 0 ? "eager" : "lazy"}
                   fetchpriority={index === 0 ? "high" : "auto"}
-                  data-motion-share={isLinkable && entry.data.coverImage ? `writing-${entry.slug}` : undefined}
-                  style={isLinkable && entry.data.coverImage ? "view-transition-class: workspace-shared-image" : undefined}
+                  data-motion-share={sharesMotion ? `writing-${entry.slug}` : undefined}
+                  style={coverStyle(cover, sharesMotion ? "view-transition-class: workspace-shared-image" : undefined)}
                 />
               </div>
               <h2>

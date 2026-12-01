@@ -142,7 +142,7 @@ const cfWebAnalyticsToken = (import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN || ""
 <link rel="manifest" href="/site.webmanifest" />
 
 <link rel="preload" href={interLatinFont} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={WORKSPACE_WALLPAPER.src} as="image" type="image/webp" media="(min-width: 1024px)" fetchpriority="high" />
+<link rel="preload" href={WORKSPACE_WALLPAPER.src} imagesrcset={WORKSPACE_WALLPAPER.srcset} imagesizes={WORKSPACE_WALLPAPER.sizes} as="image" type="image/webp" media="(min-width: 1024px)" fetchpriority="high" />
 
 <slot />
 {!noindex && jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd}></script>}
