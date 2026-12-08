@@ -70,8 +70,6 @@ const contentClass =
 const mobileLabel = pageTitle || breadcrumbs?.[breadcrumbs.length - 1]?.label || copy.nav.overview;
 const appLabel = 'workspace';
 const windowTitle = copy.workspaceTitle;
-const resumeHref = '/resume';
-const privacyHref = '/privacy';
 ---
 
 <!DOCTYPE html>
@@ -218,11 +216,6 @@ const privacyHref = '/privacy';
 
             {!fullBleed && (
               <footer class="workspace-doc-footer" aria-label={copy.footerAriaLabel}>
-                <nav class="workspace-doc-footer-links" aria-label={copy.footerAriaLabel}>
-                  <a href={resumeHref} class="dash-link" data-astro-prefetch>{copy.footerResumeLink}</a>
-                  <span aria-hidden="true">·</span>
-                  <a href={privacyHref} class="dash-link" data-astro-prefetch>{copy.footerPrivacyLink}</a>
-                </nav>
                 <p class="workspace-doc-footer-meta">{copy.footerCopyright(new Date().getFullYear())}</p>
               </footer>
             )}
@@ -355,12 +348,6 @@ const privacyHref = '/privacy';
     font-size: var(--text-body-sm);
     line-height: var(--leading-compact);
     color: var(--dash-muted);
-  }
-
-  .workspace-doc-footer-links {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
   }
 
   .workspace-doc-footer-meta {

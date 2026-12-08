@@ -41,13 +41,6 @@ That is why the philosophy works best as a two-part system:
 
 Done for a few months, it looks boring. Done for a decade, it looks unfair.
 
-<!-- grid:buying-flywheel -->
-<figure class="ag ag--editorial" data-count="3" data-grid="buying-flywheel">
-<div class="ag-row ag-row--editorial"><div class="ag-item ag-lead" style="flex: 446.5194 1 0%"><div class="ag-media"><img src="/images/writing/inline/just-keep-buying/p33635237-1200.webp" srcset="/images/writing/inline/just-keep-buying/p33635237-480.webp 480w, /images/writing/inline/just-keep-buying/p33635237-800.webp 800w, /images/writing/inline/just-keep-buying/p33635237-1200.webp 1200w" sizes="(min-width: 768px) 28rem, 66vw" width="1200" height="799" alt="Old wooden water wheel turning beside a stone building" loading="lazy" decoding="async"></div></div><div class="ag-stack" style="flex: 215.4806 1 0%"><div class="ag-item"><div class="ag-media"><img src="/images/writing/inline/just-keep-buying/p1002703-1200.webp" srcset="/images/writing/inline/just-keep-buying/p1002703-480.webp 480w, /images/writing/inline/just-keep-buying/p1002703-800.webp 800w, /images/writing/inline/just-keep-buying/p1002703-1200.webp 1200w" sizes="(min-width: 768px) 14rem, 33vw" width="1200" height="800" alt="Young green seedling sprouting from dark soil" loading="lazy" decoding="async"></div></div><div class="ag-item"><div class="ag-media"><img src="/images/writing/inline/just-keep-buying/p29509482-1200.webp" srcset="/images/writing/inline/just-keep-buying/p29509482-480.webp 480w, /images/writing/inline/just-keep-buying/p29509482-800.webp 800w, /images/writing/inline/just-keep-buying/p29509482-1200.webp 1200w" sizes="(min-width: 768px) 14rem, 33vw" width="1200" height="800" alt="Minimal monthly calendar page in soft grey light" loading="lazy" decoding="async"></div></div></div></div>
-<figcaption class="ag-caption">A flywheel turns slowly at first. The schedule keeps it turning; time does the rest.</figcaption>
-</figure>
-<!-- /grid:buying-flywheel -->
-
 ## Staying in the game
 
 The hardest part of *just keep buying* isn't understanding the math—it's surviving the stretches where everything is red and the smartest-sounding voices online insist that this time is different.

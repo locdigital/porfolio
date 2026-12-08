@@ -42,16 +42,6 @@ The real anchors are much smaller and much closer to the ground:
 2. **Things left unfinished in the best way:** books still sitting on your desk, songs you haven't heard for the first time yet, roads you haven't ridden, and photographs you haven't framed.
 3. **Showing up without needing a breakthrough:** letting a day count simply because you took a walk, answered a friend, ate a proper meal, and gave tomorrow another chance.
 
-<!-- grid:reasons-small-anchors -->
-<figure class="ag ag--journal" data-count="3" data-grid="reasons-small-anchors">
-<div class="ag-items">
-<div class="ag-item"><div class="ag-media"><img src="/images/writing/inline/reasons-to-stay-alive/p17541113-1200.webp" srcset="/images/writing/inline/reasons-to-stay-alive/p17541113-480.webp 480w, /images/writing/inline/reasons-to-stay-alive/p17541113-800.webp 800w, /images/writing/inline/reasons-to-stay-alive/p17541113-1200.webp 1200w" sizes="(min-width: 768px) 12rem, 40vw" width="1200" height="800" alt="Iced coffee in a plastic cup on a table beside a city street" loading="lazy" decoding="async"></div><div class="ag-text"><span class="ag-index">No. 01</span><span class="ag-title">The first iced coffee</span><span class="ag-note">A quiet street before the city wakes up.</span></div></div>
-<div class="ag-item"><div class="ag-media"><img src="/images/writing/inline/reasons-to-stay-alive/p261899-1200.webp" srcset="/images/writing/inline/reasons-to-stay-alive/p261899-480.webp 480w, /images/writing/inline/reasons-to-stay-alive/p261899-800.webp 800w, /images/writing/inline/reasons-to-stay-alive/p261899-1200.webp 1200w" sizes="(min-width: 768px) 12rem, 40vw" width="1200" height="801" alt="Stack of books on a windowsill in soft daylight" loading="lazy" decoding="async"></div><div class="ag-text"><span class="ag-index">No. 02</span><span class="ag-title">Books still waiting</span><span class="ag-note">Unfinished, in the best way.</span></div></div>
-<div class="ag-item"><div class="ag-media"><img src="/images/writing/inline/reasons-to-stay-alive/p11966620-1200.webp" srcset="/images/writing/inline/reasons-to-stay-alive/p11966620-480.webp 480w, /images/writing/inline/reasons-to-stay-alive/p11966620-800.webp 800w, /images/writing/inline/reasons-to-stay-alive/p11966620-1200.webp 1200w" sizes="(min-width: 768px) 12rem, 40vw" width="1200" height="800" alt="City lights reflected on rain-soaked pavement at night" loading="lazy" decoding="async"></div><div class="ag-text"><span class="ag-index">No. 03</span><span class="ag-title">Rain on hot pavement</span><span class="ag-note">Small, sensory, and enough for today.</span></div></div>
-</div>
-</figure>
-<!-- /grid:reasons-small-anchors -->
-
 None of those moments look impressive from a distance. Up close, they are what remind you that being alive isn't a performance you have to win—it is something you are allowed to experience at human speed.
 
 ## Staying for the versions of you that haven't arrived yet
