@@ -9,6 +9,7 @@ import {
   type SpotifyPlaylist,
 } from "../../data/spotify";
 import {
+  getSpotifyTitle,
   getSpotifyUrl,
   parseSpotifyUrl,
   type SpotifyHomeCategory,
@@ -27,7 +28,7 @@ import type { SpotifyTrack } from "../../data/spotify";
 
 interface SpotifyAppProps {
   initialUrl?: string;
-  onUrlChange?: (url: string) => void;
+  onUrlChange?: (url: string, title?: string) => void;
 }
 
 export function SpotifyApp({ initialUrl, onUrlChange }: SpotifyAppProps = {}) {
@@ -75,7 +76,7 @@ export function SpotifyApp({ initialUrl, onUrlChange }: SpotifyAppProps = {}) {
 
   useEffect(() => {
     const nextUrl = getSpotifyUrl(currentView, homeCategory);
-    onUrlChangeRef.current?.(nextUrl);
+    onUrlChangeRef.current?.(nextUrl, getSpotifyTitle(currentView));
   }, [currentView, homeCategory]);
 
   const playSelectedTrack = (track: SpotifyTrack) => {

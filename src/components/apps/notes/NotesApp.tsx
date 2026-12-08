@@ -8,13 +8,13 @@ import {
   getNoteTitle,
   type NoteEntry,
 } from "../../../data/notes";
-import { getNotesUrl, parseNotesUrl } from "../../../lib/app-routes";
+import { getNotesUrl, NOTES_DEFAULT_TITLE, parseNotesUrl } from "../../../lib/app-routes";
 import { NoteBody } from "./note-body";
 import { formatFullDate, formatListDate, getDateGroup } from "./note-dates";
 
 interface NotesAppProps {
   initialUrl?: string;
-  onUrlChange?: (url: string) => void;
+  onUrlChange?: (url: string, title?: string) => void;
 }
 
 type Scope = { kind: "all" } | { kind: "folder"; name: string } | { kind: "tag"; name: string };
@@ -219,7 +219,11 @@ export function NotesApp({ initialUrl, onUrlChange }: NotesAppProps = {}) {
   useEffect(() => {
     // Until the notes arrive, keep whatever URL the window opened with.
     if (!data) return;
-    onUrlChangeRef.current?.(getNotesUrl(showsNote ? selected?.note.id : null));
+    const openNote = showsNote ? selected?.note ?? null : null;
+    onUrlChangeRef.current?.(
+      getNotesUrl(openNote?.id),
+      openNote ? `${getNoteTitle(openNote)} — Notes` : NOTES_DEFAULT_TITLE,
+    );
   }, [data, showsNote, selected]);
 
   const setViewMode = (mode: ViewMode) => {

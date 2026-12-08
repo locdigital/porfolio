@@ -6,7 +6,7 @@ interface EmbeddedRouteAppProps {
   defaultRoute: string;
   title: string;
   initialUrl?: string;
-  onUrlChange?: (url: string) => void;
+  onUrlChange?: (url: string, title?: string) => void;
   onFocus?: () => void;
 }
 
@@ -68,7 +68,7 @@ export function EmbeddedRouteApp({
       if (!cleanUrl) return;
       if (appId === "photos" && !cleanUrl.startsWith("/photos")) return;
       if (appId === "workspace" && cleanUrl.startsWith("/photos")) return;
-      onUrlChangeRef.current?.(cleanUrl);
+      onUrlChangeRef.current?.(cleanUrl, doc.title || undefined);
     };
 
     const handleFocus = () => {

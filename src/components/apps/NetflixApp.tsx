@@ -22,7 +22,7 @@ import {
   NETFLIX_MOVIES,
   type NetflixMovie,
 } from "../../data/netflix";
-import { getNetflixUrl, parseNetflixUrl } from "../../lib/app-routes";
+import { getNetflixTitle, getNetflixUrl, parseNetflixUrl } from "../../lib/app-routes";
 import { MediaEmptyState } from "./MediaAppControls";
 
 const GENRE_THEMES: Record<string, { gradient: string; subtitle: string; coverSlug?: string }> = {
@@ -199,7 +199,7 @@ function PosterCard({
 
 interface NetflixAppProps {
   initialUrl?: string;
-  onUrlChange?: (url: string) => void;
+  onUrlChange?: (url: string, title?: string) => void;
 }
 
 export function NetflixApp({ initialUrl, onUrlChange }: NetflixAppProps = {}) {
@@ -231,7 +231,11 @@ export function NetflixApp({ initialUrl, onUrlChange }: NetflixAppProps = {}) {
       genre: selectedGenre,
       movieSlug: selectedMovie?.slug ?? null,
     });
-    onUrlChangeRef.current?.(nextUrl);
+    const nextTitle = getNetflixTitle({
+      genre: selectedGenre,
+      movieSlug: selectedMovie?.slug ?? null,
+    });
+    onUrlChangeRef.current?.(nextUrl, nextTitle);
   }, [selectedGenre, selectedMovie]);
 
   const heroMovies = useMemo(() => {

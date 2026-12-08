@@ -140,6 +140,16 @@ export function parseNetflixUrl(rawUrl: string): {
   return { genre: "All", movieSlug: null };
 }
 
+export const NETFLIX_DEFAULT_TITLE = "Netflix — Personal Library";
+
+/** Browser-tab title for a Netflix view; matches the prerendered route titles. */
+export function getNetflixTitle(state: { genre?: string; movieSlug?: string | null }): string {
+  const movie = state.movieSlug ? NETFLIX_MOVIE_BY_SLUG.get(state.movieSlug.toLowerCase()) : undefined;
+  if (movie) return `${movie.title} (${movie.year}) — Netflix`;
+  if (state.genre && state.genre !== "All") return `${state.genre} — Netflix Personal Library`;
+  return NETFLIX_DEFAULT_TITLE;
+}
+
 export function getNetflixStaticRouteEntries(): Array<{
   slug: string;
   title: string;
@@ -147,12 +157,12 @@ export function getNetflixStaticRouteEntries(): Array<{
 }> {
   const movieEntries = NETFLIX_MOVIES.map((movie) => ({
     slug: movie.slug,
-    title: `${movie.title} (${movie.year}) — Netflix`,
+    title: getNetflixTitle({ movieSlug: movie.slug }),
     description: movie.synopsis,
   }));
   const genreEntries = NETFLIX_GENRES.filter((genre) => genre !== "All").map((genre) => ({
     slug: `genre/${getNetflixGenreSlug(genre)}`,
-    title: `${genre} — Netflix Personal Library`,
+    title: getNetflixTitle({ genre }),
     description: `${genre} picks in Phuc Loc Nguyen's personal Netflix library.`,
   }));
   return [...movieEntries, ...genreEntries];
@@ -252,36 +262,56 @@ export function parseSpotifyUrl(rawUrl: string): {
   return { view: { kind: "home" }, homeCategory: "All" };
 }
 
+const SPOTIFY_SECTION_LABELS: Record<SpotifySectionKind, string> = {
+  search: "Search",
+  browse: "Browse Playlists",
+  radio: "Radio & Mixes",
+  "made-for-you": "Made for You",
+  "recently-played": "Recently Played",
+  "liked-songs": "Liked Songs",
+  albums: "Albums",
+};
+
+export const SPOTIFY_DEFAULT_TITLE = "Spotify — My Music";
+
+/** Browser-tab title for a Spotify view; matches the prerendered route titles. */
+export function getSpotifyTitle(view: SpotifyView): string {
+  switch (view.kind) {
+    case "home":
+      return SPOTIFY_DEFAULT_TITLE;
+    case "playlist": {
+      const collection = ALL_SPOTIFY_COLLECTIONS.find((col) => col.id === view.playlistId);
+      return collection ? `${collection.title} — Spotify` : SPOTIFY_DEFAULT_TITLE;
+    }
+    case "album": {
+      const track = SPOTIFY_UNIQUE_ALBUMS.find((t) => t.album === view.albumName);
+      return track ? `${track.album} by ${track.artist} — Spotify` : SPOTIFY_DEFAULT_TITLE;
+    }
+    default:
+      return `${SPOTIFY_SECTION_LABELS[view.kind]} — Spotify`;
+  }
+}
+
 export function getSpotifyStaticRouteEntries(): Array<{
   slug: string;
   title: string;
   description: string;
 }> {
-  const sectionLabels: Record<SpotifySectionKind, string> = {
-    search: "Search",
-    browse: "Browse Playlists",
-    radio: "Radio & Mixes",
-    "made-for-you": "Made for You",
-    "recently-played": "Recently Played",
-    "liked-songs": "Liked Songs",
-    albums: "Albums",
-  };
-
   const sectionEntries = SPOTIFY_SECTION_KINDS.map((kind) => ({
     slug: kind,
-    title: `${sectionLabels[kind]} — Spotify`,
-    description: `${sectionLabels[kind]} in Phuc Loc Nguyen's personal Spotify library.`,
+    title: getSpotifyTitle({ kind }),
+    description: `${SPOTIFY_SECTION_LABELS[kind]} in Phuc Loc Nguyen's personal Spotify library.`,
   }));
 
   const playlistEntries = ALL_SPOTIFY_COLLECTIONS.map((col) => ({
     slug: `playlist/${col.id}`,
-    title: `${col.title} — Spotify`,
+    title: getSpotifyTitle({ kind: "playlist", playlistId: col.id }),
     description: col.description,
   }));
 
   const albumEntries = SPOTIFY_UNIQUE_ALBUMS.map((track) => ({
     slug: `album/${getSpotifyAlbumSlug(track.album)}`,
-    title: `${track.album} by ${track.artist} — Spotify`,
+    title: getSpotifyTitle({ kind: "album", albumName: track.album }),
     description: `Album ${track.album} by ${track.artist} in Phuc Loc Nguyen's personal Spotify rotation.`,
   }));
 
@@ -499,6 +529,8 @@ export function parseNikonUrl(rawUrl: string): {
 }
 
 // ── Notes ──────────────────────────────────────────────────────────────────
+
+export const NOTES_DEFAULT_TITLE = "Notes";
 
 export function getNotesUrl(noteId?: string | null): string {
   return noteId ? `${NOTES_BASE_PATH}/${encodeURIComponent(noteId)}` : NOTES_BASE_PATH;

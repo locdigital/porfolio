@@ -26,7 +26,7 @@ const DesktopWidget = lazy(() => import("./DesktopWidget").then((module) => ({ d
 
 export interface FloatingAppProps {
   initialUrl?: string;
-  onUrlChange?: (url: string) => void;
+  onUrlChange?: (url: string, title?: string) => void;
 }
 
 function preloadableApp<P extends object>(load: () => Promise<{ default: ComponentType<P> }>) {
@@ -223,18 +223,35 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
   );
   const hostPathnameRef = useRef(hostPathname);
   hostPathnameRef.current = hostPathname;
+  // Browser-tab titles: the host page's own <title>, and the latest title each
+  // floating app reported alongside its URL. The tab follows the active window.
+  const hostTitleRef = useRef<string>(typeof document !== "undefined" ? document.title : "");
+  const appDocTitlesRef = useRef<Partial<Record<AppId, string>>>({});
 
-  const handleAppUrlChange = useCallback((id: AppId, nextUrl: string) => {
+  const syncDocumentTitle = useCallback((activeApp: AppId | null) => {
+    if (typeof document === "undefined") return;
+    const hostApp: AppId =
+      getDefaultAppForPath(hostPathnameRef.current) === "photos" ? "photos" : "workspace";
+    const nextTitle =
+      !activeApp || activeApp === hostApp
+        ? hostTitleRef.current
+        : appDocTitlesRef.current[activeApp] ?? appTitles[activeApp] ?? hostTitleRef.current;
+    if (nextTitle && document.title !== nextTitle) document.title = nextTitle;
+  }, [appTitles]);
+
+  const handleAppUrlChange = useCallback((id: AppId, nextUrl: string, title?: string) => {
     if (!nextUrl) return;
     appUrlsRef.current[id] = nextUrl;
+    if (title) appDocTitlesRef.current[id] = title;
     if (typeof window === "undefined") return;
     if (stateRef.current.activeApp === id) {
       const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
       if (nextUrl !== currentUrl) {
         window.history.replaceState(window.history.state, "", nextUrl);
       }
+      syncDocumentTitle(id);
     }
-  }, []);
+  }, [syncDocumentTitle]);
 
   useEffect(() => {
     const handlePageLoad = () => {
@@ -243,6 +260,7 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
       const routeApp = getDefaultAppForPath(nextPathname);
       setHostPathname(nextPathname);
       hostPathnameRef.current = nextPathname;
+      hostTitleRef.current = document.title;
       appUrlsRef.current[routeApp] = nextFullUrl;
       if (routeApp === "workspace") {
         workspaceUrlRef.current = nextFullUrl;
@@ -320,7 +338,8 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
     if (targetUrl && targetUrl !== currentUrl) {
       window.history.replaceState(window.history.state, "", targetUrl);
     }
-  }, [state.activeApp, hostPathname]);
+    syncDocumentTitle(state.activeApp);
+  }, [state.activeApp, hostPathname, syncDocumentTitle]);
 
   const hostWindowApp: AppId = getDefaultAppForPath(hostPathname) === "photos" ? "photos" : "workspace";
 
@@ -784,7 +803,7 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
   const renderAppContent = (id: AppId) => {
     const props: FloatingAppProps = {
       initialUrl: appUrlsRef.current[id],
-      onUrlChange: (url) => handleAppUrlChange(id, url),
+      onUrlChange: (url, title) => handleAppUrlChange(id, url, title),
     };
     switch (id) {
       case "netflix":
