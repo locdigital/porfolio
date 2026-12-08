@@ -5,6 +5,7 @@ import { SpotifyDesktopPlayer } from "./SpotifyDesktopPlayer";
 import { NetflixDesktopWidget } from "./NetflixDesktopWidget";
 import { PhotosDesktopWidget } from "./PhotosDesktopWidget";
 import { WorkspaceDesktopWidget } from "./WorkspaceDesktopWidget";
+import { NotesDesktopWidget } from "./NotesDesktopWidget";
 import { NIKON_RECIPES } from "../../data/nikon-recipes";
 
 interface DesktopWidgetProps {
@@ -16,6 +17,8 @@ interface DesktopWidgetProps {
   slot?: number;
   onFocus: () => void;
   onUnpin: () => void;
+  /** Open the app at a specific URL (e.g. one note) instead of where it was. */
+  onOpenUrl?: (url: string) => void;
   onClose: () => void;
 }
 
@@ -47,15 +50,48 @@ function getWidgetSlotPos(id: AppId, index: number, measuredWidth?: number, slot
   };
 }
 
-export function DesktopWidget({ id, title, zIndex, index, slot, onFocus, onUnpin }: DesktopWidgetProps) {
-  const [pos, setPos] = useState(() => getWidgetSlotPos(id, index, undefined, slot));
+const DRAG_THRESHOLD = 4;
+const EDGE = 8;
+const posKey = (id: AppId) => `desktop-widget-pos-v1:${id}`;
+
+function readSavedPos(id: AppId): { x: number; y: number } | null {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(posKey(id)) ?? "null");
+    if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) return saved;
+  } catch {}
+  return null;
+}
+
+/** Keeps a dragged widget fully on screen. */
+function clampPos(pos: { x: number; y: number }, el: HTMLElement | null) {
+  const rect = el?.getBoundingClientRect();
+  const w = rect?.width ?? 316;
+  const h = rect?.height ?? 316;
+  return {
+    x: Math.min(Math.max(EDGE, pos.x), Math.max(EDGE, window.innerWidth - w - EDGE)),
+    y: Math.min(Math.max(EDGE, pos.y), Math.max(EDGE, window.innerHeight - h - EDGE)),
+  };
+}
+
+export function DesktopWidget({ id, title, zIndex, index, slot, onFocus, onUnpin, onOpenUrl }: DesktopWidgetProps) {
+  // Free widgets (not in a Pin Mode slot) can be dragged; their spot is kept for the session.
+  const isDraggable = slot === undefined;
+  const draggedPosRef = useRef<{ x: number; y: number } | null>(
+    typeof window !== "undefined" && isDraggable ? readSavedPos(id) : null,
+  );
+  const [pos, setPos] = useState(() => draggedPosRef.current ?? getWidgetSlotPos(id, index, undefined, slot));
+  const [isDragging, setIsDragging] = useState(false);
   const [itemIndex, setItemIndex] = useState(0);
   const widgetRef = useRef<HTMLElement>(null);
 
   const computePos = useCallback(() => {
+    if (isDraggable && draggedPosRef.current) {
+      setPos(clampPos(draggedPosRef.current, widgetRef.current));
+      return;
+    }
     const measuredWidth = widgetRef.current?.getBoundingClientRect().width;
     setPos(getWidgetSlotPos(id, index, measuredWidth, slot));
-  }, [id, index, slot]);
+  }, [id, index, isDraggable, slot]);
 
   useEffect(() => {
     computePos();
@@ -63,14 +99,60 @@ export function DesktopWidget({ id, title, zIndex, index, slot, onFocus, onUnpin
     return () => window.removeEventListener("resize", computePos);
   }, [computePos]);
 
-  const handlePointerDown = () => {
+  const handlePointerDown = (event: React.PointerEvent<HTMLElement>) => {
     onFocus();
+    if (!isDraggable || event.button !== 0 || !event.isPrimary) return;
+    const target = event.target as HTMLElement;
+    // Leave controls that use the pointer themselves alone.
+    if (target.closest("input, textarea, select, [role='slider'], [data-widget-scroll]")) return;
+
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const origin = { ...pos };
+    let dragging = false;
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerId !== event.pointerId) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!dragging) {
+        if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+        dragging = true;
+        setIsDragging(true);
+      }
+      e.preventDefault();
+      const next = clampPos({ x: origin.x + dx, y: origin.y + dy }, widgetRef.current);
+      draggedPosRef.current = next;
+      setPos(next);
+    };
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerId !== event.pointerId) return;
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+      if (!dragging) return;
+      setIsDragging(false);
+      try {
+        sessionStorage.setItem(posKey(id), JSON.stringify(draggedPosRef.current));
+      } catch {}
+      // A drag that ends over a note/button must not also open it.
+      const swallowClick = (clickEvent: MouseEvent) => {
+        clickEvent.stopPropagation();
+        clickEvent.preventDefault();
+      };
+      window.addEventListener("click", swallowClick, { capture: true, once: true });
+      window.setTimeout(() => window.removeEventListener("click", swallowClick, { capture: true }), 0);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
   };
   const renderBody = () => {
     if (id === "spotify") return <SpotifyDesktopPlayer />;
     if (id === "netflix") return <NetflixDesktopWidget onOpen={onUnpin} />;
     if (id === "photos") return <PhotosDesktopWidget onOpen={onUnpin} />;
     if (id === "workspace") return <WorkspaceDesktopWidget onOpen={onUnpin} />;
+    if (id === "notes") return <NotesDesktopWidget onOpen={onUnpin} onOpenUrl={onOpenUrl} />;
     if (id === "photoshop") {
       const recipe = NIKON_RECIPES[itemIndex % NIKON_RECIPES.length];
       return (
@@ -85,7 +167,7 @@ export function DesktopWidget({ id, title, zIndex, index, slot, onFocus, onUnpin
   };
 
   return (
-    <aside ref={widgetRef} className={`desktop-widget desktop-widget--${id}`} style={{ zIndex, transform: `translate3d(${pos.x}px, ${pos.y}px, 0)` }} onPointerDown={handlePointerDown} onFocus={onFocus} onClick={slot !== undefined ? e => { if (!(e.target as HTMLElement).closest("button, a, input, [data-widget-scroll]")) onUnpin(); } : undefined} onDoubleClick={slot === undefined ? e => { if (!(e.target as HTMLElement).closest("button, a, [data-widget-scroll]")) onUnpin(); } : undefined} data-pin-slot={slot} aria-label={`${title} widget`}>
+    <aside ref={widgetRef} className={`desktop-widget desktop-widget--${id}${isDraggable ? " is-draggable" : ""}${isDragging ? " is-dragging" : ""}`} style={{ zIndex, transform: `translate3d(${pos.x}px, ${pos.y}px, 0)` }} onPointerDown={handlePointerDown} onFocus={onFocus} onClick={slot !== undefined ? e => { if (!(e.target as HTMLElement).closest("button, a, input, [data-widget-scroll]")) onUnpin(); } : undefined} onDoubleClick={slot === undefined ? e => { if (!(e.target as HTMLElement).closest("button, a, [data-widget-scroll]")) onUnpin(); } : undefined} data-pin-slot={slot} aria-label={`${title} widget`}>
       <div
         className="dw-widget-motion"
         style={{ animationDelay: `${index * 45}ms` }}

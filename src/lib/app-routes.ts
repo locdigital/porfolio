@@ -7,6 +7,7 @@ export const NETFLIX_BASE_PATH = "/entertainment/netflix";
 export const SPOTIFY_BASE_PATH = "/music/spotify";
 export const PHOTOS_BASE_PATH = "/photos";
 export const NIKON_BASE_PATH = "/color-lab/nikon-recipes";
+export const NOTES_BASE_PATH = "/notes";
 
 export const SPOTIFY_SECTION_KINDS = [
   "search",
@@ -495,4 +496,26 @@ export function parseNikonUrl(rawUrl: string): {
   }
 
   return { recipeId: defaultId, tag: "All" };
+}
+
+// ── Notes ──────────────────────────────────────────────────────────────────
+
+export function getNotesUrl(noteId?: string | null): string {
+  return noteId ? `${NOTES_BASE_PATH}/${encodeURIComponent(noteId)}` : NOTES_BASE_PATH;
+}
+
+/**
+ * The note id named by /notes/<id> (or #<id>), or null. Notes load at runtime,
+ * so the app checks the id exists once they arrive.
+ */
+export function parseNotesUrl(rawUrl: string): { noteId: string | null } {
+  const { pathname, hash } = splitUrlParts(rawUrl);
+  let segments: string[] = [];
+  if (pathname.startsWith(`${NOTES_BASE_PATH}/`)) {
+    segments = decodeSegments(pathname.slice(NOTES_BASE_PATH.length));
+  }
+  if (segments.length === 0 && hash) {
+    segments = decodeSegments(hash);
+  }
+  return { noteId: segments[0]?.toLowerCase() || null };
 }

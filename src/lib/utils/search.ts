@@ -16,7 +16,7 @@ export interface CommandSearchItem {
   href: string;
   group: SearchItemGroup;
   keywords?: string;
-  appId?: "netflix" | "spotify" | "photos" | "workspace" | "photoshop";
+  appId?: "netflix" | "spotify" | "photos" | "notes" | "workspace" | "photoshop";
 }
 
 /**

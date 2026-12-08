@@ -345,8 +345,8 @@
 .spotify-main::-webkit-scrollbar,
 .spotify-popover::-webkit-scrollbar {
   -webkit-appearance: none;
-  width: 4px;
-  height: 4px;
+  width: 2px;
+  height: 2px;
 }
 
 .spotify-lib-list::-webkit-scrollbar-track,

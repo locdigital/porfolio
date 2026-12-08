@@ -79,14 +79,17 @@ export type WindowAction =
   | { type: "SYNC_ROUTE"; pathname: string }
   | { type: "RESTORE_STATE"; state: WindowManagerState };
 
-const ALL_APP_IDS: AppId[] = ["netflix", "spotify", "photos", "workspace", "photoshop"];
+const ALL_APP_IDS: AppId[] = ["netflix", "spotify", "photos", "notes", "workspace", "photoshop"];
 
+// Every window opens centred in the viewport; closing one forgets where it was dragged.
+const CENTERED = { x: 0, y: 0 } as const;
 const DEFAULT_OFFSETS: Record<AppId, { x: number; y: number }> = {
-  workspace: { x: 0, y: 0 },
-  netflix: { x: -32, y: -20 },
-  spotify: { x: 32, y: 18 },
-  photos: { x: -18, y: 24 },
-  photoshop: { x: 44, y: -16 },
+  workspace: CENTERED,
+  netflix: CENTERED,
+  spotify: CENTERED,
+  photos: CENTERED,
+  notes: CENTERED,
+  photoshop: CENTERED,
 };
 
 export function getDefaultAppForPath(pathname: string): AppId {
@@ -96,6 +99,9 @@ export function getDefaultAppForPath(pathname: string): AppId {
   }
   if (pathname === "/music/spotify" || pathname.startsWith("/music/spotify/")) {
     return "spotify";
+  }
+  if (pathname === "/notes" || pathname.startsWith("/notes/")) {
+    return "notes";
   }
   if (pathname === "/color-lab/nikon-recipes" || pathname.startsWith("/color-lab/nikon-recipes/")) {
     return "photoshop";
@@ -258,6 +264,11 @@ function reduceWindowState(
           ...state.windows,
           [action.id]: {
             ...current,
+            // A window that was closed opens centred again (even from a saved
+            // session that predates centring); one already open keeps its place.
+            ...(current.isOpen
+              ? {}
+              : { offsetX: DEFAULT_OFFSETS[action.id].x, offsetY: DEFAULT_OFFSETS[action.id].y, tile: null }),
             isOpen: true,
             isMinimized: false,
             isPinned: false,

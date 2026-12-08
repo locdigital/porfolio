@@ -13,21 +13,22 @@ import { NETFLIX_MOVIES } from "../../data/netflix";
 import { SPOTIFY_TRACKS, formatDurationMs } from "../../data/spotify";
 import { NIKON_RECIPES } from "../../data/nikon-recipes";
 
-describe("Five-App Dock configuration", () => {
-  it("contains strictly 5 apps in the exact required order", () => {
-    expect(DEFAULT_DOCK_APPS).toHaveLength(5);
+describe("Dock configuration", () => {
+  it("contains the six apps in the exact required order", () => {
+    expect(DEFAULT_DOCK_APPS).toHaveLength(6);
     expect(DEFAULT_DOCK_APPS.map((a) => a.id)).toEqual([
       "netflix",
       "spotify",
       "photos",
+      "notes",
       "workspace",
       "photoshop",
     ]);
   });
 
-  it("uses the exact repository favicon for Workspace and official local assets for all apps", () => {
+  it("uses the memoji cut from the site icon for Workspace and local assets for all apps", () => {
     const workspace = DEFAULT_DOCK_APPS.find((a) => a.id === "workspace");
-    expect(workspace?.icon).toBe("/apple-touch-icon.png");
+    expect(workspace?.icon).toBe("/assets/dock/workspace-memoji.png");
     expect(workspace?.iconFit).toBe("contain");
 
     const photoshop = DEFAULT_DOCK_APPS.find((a) => a.id === "photoshop");
@@ -39,6 +40,7 @@ describe("Five-App Dock configuration", () => {
     expect(getAppRoute("netflix")).toBe("/entertainment/netflix");
     expect(getAppRoute("spotify")).toBe("/music/spotify");
     expect(getAppRoute("photos")).toBe("/photos");
+    expect(getAppRoute("notes")).toBe("/notes");
     expect(getAppRoute("workspace")).toBe("/");
     expect(getAppRoute("photoshop")).toBe("/color-lab/nikon-recipes");
   });
@@ -135,6 +137,8 @@ describe("WindowManager state transitions", () => {
     expect(getDefaultAppForPath("/music/spotify")).toBe("spotify");
     expect(getDefaultAppForPath("/music/spotify/playlist/late-night")).toBe("spotify");
     expect(getDefaultAppForPath("/music/spotify/liked-songs")).toBe("spotify");
+    expect(getDefaultAppForPath("/notes")).toBe("notes");
+    expect(getDefaultAppForPath("/notes/weekly-review")).toBe("notes");
     expect(getDefaultAppForPath("/color-lab/nikon-recipes")).toBe("photoshop");
     expect(getDefaultAppForPath("/color-lab/nikon-recipes/at-dusk-noise-woo")).toBe("photoshop");
     expect(getDefaultAppForPath("/photos")).toBe("photos");
@@ -394,5 +398,21 @@ describe("Curated mini-app datasets", () => {
     for (const recipe of NIKON_RECIPES) {
       expect(recipe.officialUrl).toContain("imagingcloud.nikon.com");
     }
+  });
+});
+
+describe("Window placement", () => {
+  it("opens every window centred, and re-centres one that was moved then closed", () => {
+    let state = createInitialWindowState("/");
+    state = windowManagerReducer(state, { type: "OPEN_APP", id: "notes" });
+    expect(state.windows.notes).toMatchObject({ offsetX: 0, offsetY: 0 });
+
+    state = windowManagerReducer(state, { type: "MOVE_WINDOW", id: "notes", offsetX: 120, offsetY: -60 });
+    state = windowManagerReducer(state, { type: "OPEN_APP", id: "notes" });
+    expect(state.windows.notes).toMatchObject({ offsetX: 120, offsetY: -60 });
+
+    state = windowManagerReducer(state, { type: "CLOSE_APP", id: "notes" });
+    state = windowManagerReducer(state, { type: "OPEN_APP", id: "notes" });
+    expect(state.windows.notes).toMatchObject({ offsetX: 0, offsetY: 0 });
   });
 });

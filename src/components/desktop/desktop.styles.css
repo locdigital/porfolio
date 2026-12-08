@@ -108,6 +108,34 @@
   display: none;
 }
 
+/* Notes draws its own unified toolbar, as macOS Notes does: the title bar
+   becomes a transparent strip over the sidebar header holding the traffic
+   lights. Its width (set by NotesApp) stops short of the toolbar buttons. */
+@media (min-width: 1024px) {
+  .desktop-app-window[data-app="notes"] .desktop-app-titlebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 6;
+    width: var(--notes-drag-width, 80px);
+    height: 52px;
+    padding: 0;
+    background: transparent;
+    border-bottom: 0;
+  }
+
+  /* Shrink to the three dots: the shared 100px box would cover the sidebar
+     toggle that sits beside them when the Notes sidebar is hidden. */
+  .desktop-app-window[data-app="notes"] .desktop-app-titlebar .mac-traffic-lights {
+    left: 18px;
+    width: auto;
+  }
+
+  .desktop-app-window[data-app="notes"] .desktop-titlebar-title {
+    display: none;
+  }
+}
+
 /* Desktop widgets: edge-to-edge artwork and softly tinted glass. */
 .desktop-widget {
   position: fixed;
@@ -1777,4 +1805,160 @@ a.dw-sp-button:hover {
     justify-content: center;
     padding: 8px 4px;
   }
+}
+
+/* ── Notes widget ─────────────────────────────────────────────────────────
+   Paper-white card echoing the Notes app: yellow accent, hairline-separated list. */
+.desktop-widget--notes {
+  color: #1d1d1f;
+}
+
+.dw-notes {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  padding: 14px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 253, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+}
+
+.dw-notes button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dw-notes-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 2px;
+}
+
+.dw-notes-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: linear-gradient(#f9d33f 0 32%, #fff 32% 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.dw-notes-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #d9a400;
+}
+
+.dw-notes-count {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(60, 60, 67, 0.55);
+}
+
+.dw-notes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dw-notes-list li + li {
+  border-top: 1px solid rgba(60, 60, 67, 0.13);
+}
+
+/* Doubled class beats the `.dw-notes button` reset. */
+.dw-notes .dw-notes-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: calc(100% + 12px);
+  margin: 0 -6px;
+  padding: 8px 6px;
+  border-radius: 8px;
+}
+
+.dw-notes-item:hover,
+.dw-notes-item:focus-visible {
+  background: rgba(249, 211, 63, 0.18);
+  outline: none;
+}
+
+.dw-notes-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dw-notes-title svg {
+  flex: none;
+  color: #d9a400;
+}
+
+.dw-notes-meta {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.dw-notes-date {
+  flex: none;
+  font-weight: 500;
+  color: rgba(60, 60, 67, 0.85);
+}
+
+.dw-notes-preview {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(60, 60, 67, 0.6);
+}
+
+.dw-notes-empty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: rgba(60, 60, 67, 0.6);
+}
+
+/* Free widgets can be dragged anywhere on the desktop. */
+.desktop-widget.is-draggable {
+  cursor: grab;
+}
+
+.desktop-widget.is-dragging,
+.desktop-widget.is-dragging * {
+  cursor: grabbing;
+}
+
+.desktop-widget.is-dragging {
+  box-shadow: 0 18px 40px #14200d40, 0 4px 12px #14200d2e;
+}
+
+.desktop-widget.is-dragging .dw-notes-item {
+  pointer-events: none;
 }

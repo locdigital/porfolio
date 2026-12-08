@@ -14,8 +14,6 @@ export interface UiCopy {
   breadcrumbsAriaLabel: string;
   footerAriaLabel: string;
   footerCopyright: (year: number) => string;
-  footerPrivacyLink: string;
-  footerResumeLink: string;
   openApp: (appLabel: string) => string;
   windowControls: {
     titleBarAria: string;
@@ -114,6 +112,7 @@ export interface UiCopy {
       netflix: string;
       spotify: string;
       photos: string;
+      notes: string;
       workspace: string;
       photoshop: string;
     };
@@ -252,8 +251,6 @@ export const UI_COPY: UiCopy = {
   breadcrumbsAriaLabel: "Breadcrumbs",
   footerAriaLabel: "Footer",
   footerCopyright: (year) => `© ${year} Phuc Loc Nguyen.`,
-  footerPrivacyLink: "Privacy",
-  footerResumeLink: "Resume",
   openApp: (appLabel) => `Open ${appLabel}`,
   windowControls: {
     titleBarAria: "Application Window Title Bar",
@@ -361,6 +358,7 @@ export const UI_COPY: UiCopy = {
       netflix: "Netflix — Personal Library",
       spotify: "Spotify — My Music",
       photos: "Photos — Photography",
+      notes: "Notes",
       workspace: "Phuc Loc Nguyen — Workspace",
       photoshop: "Color Lab — Nikon Imaging Recipes",
     },

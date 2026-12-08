@@ -508,6 +508,52 @@ html.window-closed .mac-window-container,
   contain: layout style;
 }
 
+/* Site-wide default: every scrollable area gets the thin 2px scrollbar.
+   :where() keeps specificity at zero, so the rules below (and any
+   component that hides or restyles its scrollbar) still win. The standard
+   scrollbar-width/-color are Firefox-only here, because Chrome ignores
+   ::-webkit-scrollbar on elements that set them. */
+:where(*)::-webkit-scrollbar {
+  -webkit-appearance: none;
+  width: 2px;
+  height: 2px;
+}
+
+:where(*)::-webkit-scrollbar-track,
+:where(*)::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+:where(*)::-webkit-scrollbar-thumb {
+  -webkit-appearance: none;
+  background-color: rgba(0, 0, 0, 0.22);
+  border-radius: 9999px;
+}
+
+:where(*)::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.38);
+}
+
+/* Dark apps: a light thumb so it stays visible. */
+:where(.desktop-app-window[data-app="spotify"], .desktop-app-window[data-app="netflix"]) :where(*)::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+:where(.desktop-app-window[data-app="spotify"], .desktop-app-window[data-app="netflix"]) :where(*)::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.42);
+}
+
+@supports (-moz-appearance: none) {
+  :where(*) {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.22) transparent;
+  }
+
+  :where(.desktop-app-window[data-app="spotify"], .desktop-app-window[data-app="netflix"]) :where(*) {
+    scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+  }
+}
+
 /* Shared Thin Light Scrollbar */
 :is(.workspace-main, .workspace-sidebar-inner, .mp-sidebar, .mp-canvas, .mp-menu-scroll, .formula-toc-aside)::-webkit-scrollbar {
   -webkit-appearance: none;

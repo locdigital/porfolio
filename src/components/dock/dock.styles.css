@@ -6,19 +6,25 @@
     rgba(255, 255, 255, 0.22) 100%
   );
   --dock-blur: 28px;
-  --dock-radius: 8px;
+  --dock-radius: 10.8px;
   --dock-padding-x: 5px;
   --dock-padding-y: 5px;
 
   --dock-icon-size: 20px;
   --dock-icon-gap: 5px;
 
+  /* App-icon squircle: Apple-style continuous corners (radius 22.37%, 60% corner
+     smoothing, as Figma models iOS icons) - straight edges ease into the curve with
+     no visible tangent break, unlike a plain border-radius. */
+  --dock-squircle-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M64.208 0c12.528 0 18.793 0 23.578 2.438a22.37 22.37 0 0 1 9.776 9.776c2.438 4.785 2.438 11.049 2.438 23.578L100 64.208c0 12.528 0 18.793 -2.438 23.578a22.37 22.37 0 0 1 -9.776 9.776c-4.785 2.438 -11.049 2.438 -23.578 2.438L35.792 100c-12.528 0 -18.793 0 -23.578 -2.438a22.37 22.37 0 0 1 -9.776 -9.776c-2.438 -4.785 -2.438 -11.049 -2.438 -23.578L0 35.792c0 -12.528 0 -18.793 2.438 -23.578a22.37 22.37 0 0 1 9.776 -9.776c4.785 -2.438 11.049 -2.438 23.578 -2.438Z'/%3E%3C/svg%3E");
+  --dock-squircle-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M64.208 0c12.528 0 18.793 0 23.578 2.438a22.37 22.37 0 0 1 9.776 9.776c2.438 4.785 2.438 11.049 2.438 23.578L100 64.208c0 12.528 0 18.793 -2.438 23.578a22.37 22.37 0 0 1 -9.776 9.776c-4.785 2.438 -11.049 2.438 -23.578 2.438L35.792 100c-12.528 0 -18.793 0 -23.578 -2.438a22.37 22.37 0 0 1 -9.776 -9.776c-2.438 -4.785 -2.438 -11.049 -2.438 -23.578L0 35.792c0 -12.528 0 -18.793 2.438 -23.578a22.37 22.37 0 0 1 9.776 -9.776c4.785 -2.438 11.049 -2.438 23.578 -2.438Z' fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+
   --dock-border: rgba(255, 255, 255, 0.42);
   --dock-shadow:
     0 12px 32px rgba(0, 0, 0, 0.18),
     0 2px 8px rgba(0, 0, 0, 0.1),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.32),
-    inset 0 1px 1px rgba(255, 255, 255, 0.42);
+    inset 0 0 0 0.3px rgba(255, 255, 255, 0.32),
+    inset 0 0.6px 0.6px rgba(255, 255, 255, 0.42);
 }
 
 .macos-dock-anchor {
@@ -71,7 +77,8 @@
   padding: var(--dock-padding-y) var(--dock-padding-x);
   border-radius: var(--dock-radius);
   background: var(--dock-bg);
-  border: 1px solid var(--dock-border);
+  /* Rim 40% thinner than the original 1px. */
+  border: 0.6px solid var(--dock-border);
   box-shadow: var(--dock-shadow);
   backdrop-filter: blur(var(--dock-blur)) saturate(210%) brightness(1.06);
   -webkit-backdrop-filter: blur(var(--dock-blur)) saturate(210%) brightness(1.06);
@@ -183,9 +190,16 @@
   height: 100%;
   border-radius: 22.5%;
   overflow: hidden;
-  box-shadow:
-    0 4px 10px rgba(0, 0, 0, 0.16),
-    0 1px 2px rgba(0, 0, 0, 0.1);
+  -webkit-mask: var(--dock-squircle-mask) center / 100% 100% no-repeat;
+  mask: var(--dock-squircle-mask) center / 100% 100% no-repeat;
+}
+
+/* Shadow lives on the parent: a mask would clip a box-shadow on the frame itself,
+   and drop-shadow follows the squircle outline instead of a rounded rect. */
+.macos-dock-item {
+  filter:
+    drop-shadow(0 4px 5px rgba(0, 0, 0, 0.16))
+    drop-shadow(0 1px 1px rgba(0, 0, 0, 0.1));
 }
 
 .macos-dock-icon-img {
@@ -197,7 +211,7 @@
   image-rendering: auto;
 }
 
-/* Full-bleed app icons (Netflix, Spotify): the artwork fills the rounded frame so
+/* Full-bleed app icons (no iconBackground set): the artwork fills the rounded frame so
    no square corners peek out; a hairline ring stands in for the old thick bezel. */
 .macos-dock-icon-img.is-full {
   width: 100%;
@@ -212,8 +226,8 @@
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.28);
+  /* Hairline traced along the squircle; the frame's mask trims the outer half. */
+  background: var(--dock-squircle-ring) center / 100% 100% no-repeat;
   pointer-events: none;
 }
 
@@ -311,7 +325,7 @@
     --dock-icon-gap: 6px;
     --dock-padding-x: 7px;
     --dock-padding-y: 7px;
-    --dock-radius: 10px;
+    --dock-radius: 13.5px;
   }
 
   .macos-dock-anchor--left {
@@ -337,11 +351,11 @@
     gap: 8px;
     border-radius: 20px;
     background: rgba(246, 246, 249, 0.88);
-    border: 1px solid rgba(15, 23, 42, 0.1);
+    border: 0.6px solid rgba(15, 23, 42, 0.1);
     box-shadow:
       0 12px 32px rgba(15, 23, 42, 0.14),
       0 2px 8px rgba(15, 23, 42, 0.07),
-      inset 0 1px 0 rgba(255, 255, 255, 0.86);
+      inset 0 0.6px 0 rgba(255, 255, 255, 0.86);
   }
 
   .macos-dock--left .macos-dock-slot,

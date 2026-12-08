@@ -1,0 +1,35 @@
+---
+import DashboardLayout from "../../layouts/DashboardLayout.astro";
+import { NOTES_BASE_PATH } from "../../lib/app-routes";
+import { getAllNotes } from "../../lib/notes/load-notes";
+import { getNotePreview, getNoteTitle } from "../../data/notes";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  return (await getAllNotes()).map((note) => ({
+    params: { slug: note.id },
+    props: {
+      title: `${getNoteTitle(note)} — Notes`,
+      description: getNotePreview(note) || "A note in Phuc Loc Nguyen's workspace.",
+    },
+  }));
+}
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { slug } = Astro.params;
+const { title, description } = Astro.props;
+---
+
+<DashboardLayout
+  title={title}
+  description={description}
+  currentPath={`${NOTES_BASE_PATH}/${slug}`}
+  noindex={true}
+>
+  <div class="app-route-fallback" aria-hidden="true"></div>
+</DashboardLayout>

@@ -20,7 +20,7 @@ import {
 import { readHostWindowState } from "../../lib/host-window-state";
 import { getUiCopy } from "../../i18n/ui";
 import { loadStylesheet } from "../../lib/load-stylesheet";
-import { NETFLIX_STYLES_URL, SPOTIFY_STYLES_URL } from "../apps/app-styles";
+import { NETFLIX_STYLES_URL, NOTES_STYLES_URL, SPOTIFY_STYLES_URL } from "../apps/app-styles";
 
 const DesktopWidget = lazy(() => import("./DesktopWidget").then((module) => ({ default: module.DesktopWidget })));
 
@@ -59,6 +59,13 @@ const { App: SpotifyApp, preload: loadSpotify } = preloadableApp<FloatingAppProp
     })),
 );
 
+const { App: NotesApp, preload: loadNotes } = preloadableApp<FloatingAppProps>(
+  () =>
+    Promise.all([import("../apps/notes/NotesApp"), loadStylesheet(NOTES_STYLES_URL)]).then(([module]) => ({
+      default: module.NotesApp,
+    })),
+);
+
 const NikonRecipesApp = lazy(() => import("../apps/NikonRecipesApp").then((module) => ({ default: module.NikonRecipesApp })));
 
 interface DesktopShellProps {
@@ -67,9 +74,22 @@ interface DesktopShellProps {
 
 // Any app other than the current host page can open as a floating window
 // (and pin as a desktop widget) alongside the host window.
-const floatingAppIds: AppId[] = ["netflix", "spotify", "photos", "workspace", "photoshop"];
+const floatingAppIds: AppId[] = ["netflix", "spotify", "photos", "notes", "workspace", "photoshop"];
 
 const WINDOW_STATE_STORAGE_KEY = "desktop-window-manager-state-v1";
+// Last Workspace page, so a reload on another app's URL (e.g. /notes/… while
+// Notes is pinned) can refill the host frame instead of leaving it blank.
+const WORKSPACE_URL_STORAGE_KEY = "desktop-workspace-url-v1";
+
+function readSavedWorkspaceUrl(): string {
+  try {
+    const saved = sessionStorage.getItem(WORKSPACE_URL_STORAGE_KEY);
+    if (saved && saved.startsWith("/") && !saved.startsWith("//") && getDefaultAppForPath(new URL(saved, window.location.origin).pathname) === "workspace") {
+      return saved;
+    }
+  } catch {}
+  return "/";
+}
 
 export function DesktopShell(props: DesktopShellProps) {
   const isEmbedded =
@@ -116,10 +136,28 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
           parsed.windows.netflix &&
           parsed.windows.spotify &&
           parsed.windows.photos &&
+          parsed.windows.notes &&
           parsed.windows.photoshop
         ) {
           dispatch({ type: "RESTORE_STATE", state: parsed });
           const urlApp = getDefaultAppForPath(window.location.pathname);
+          // The URL belongs to a floating app (its route only renders an empty
+          // fallback), but the Workspace window is still open: refill it with the
+          // last Workspace page and keep the floating app in front.
+          if (
+            urlApp !== "workspace" &&
+            parsed.windows.workspace.isOpen &&
+            document.querySelector(".mac-window-container .app-route-fallback")
+          ) {
+            const appUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+            const previousActive: AppId | null = parsed.activeApp ?? null;
+            void navigate(readSavedWorkspaceUrl(), { history: "replace" }).then(() => {
+              appUrlsRef.current[urlApp] = appUrl;
+              if (previousActive && previousActive !== "workspace") {
+                dispatch({ type: "FOCUS_APP", id: previousActive });
+              }
+            });
+          }
           // Pin Mode may have a non-host app in the centre; don't unpin it on reload.
           const restoredPinMode = Array.isArray(parsed.pinLayout) && parsed.windows[urlApp]?.isPinned;
           if (!parsed.windows[urlApp]?.isOpen || (parsed.activeApp !== urlApp && !restoredPinMode)) {
@@ -150,6 +188,7 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
       persistTimerRef.current = null;
       try {
         sessionStorage.setItem(WINDOW_STATE_STORAGE_KEY, JSON.stringify(state));
+        sessionStorage.setItem(WORKSPACE_URL_STORAGE_KEY, workspaceUrlRef.current);
       } catch {}
     }, 120);
     return () => {
@@ -228,12 +267,12 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
     const prepareFloatingRoute = (event: Event) => {
       const navigation = event as TransitionBeforePreparationEvent;
       const app = getDefaultAppForPath(navigation.to.pathname);
-      if (app !== "netflix" && app !== "spotify") return;
+      const loadApp = app === "netflix" ? loadNetflix : app === "spotify" ? loadSpotify : app === "notes" ? loadNotes : null;
+      if (!loadApp) return;
       const load = navigation.loader;
       // Have the incoming window ready for its first frame. Fetch its module
       // alongside the route HTML while the current Workspace remains visible.
       navigation.loader = async () => {
-        const loadApp = app === "netflix" ? loadNetflix : loadSpotify;
         await Promise.all([load(), loadApp().catch(() => undefined)]);
       };
     };
@@ -477,7 +516,7 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
       // If user landed directly on an empty floating-app fallback route (e.g. /entertainment/netflix)
       // and clicks the visible Workspace host frame, restore Workspace home content too.
       if (appId === "workspace" && document.querySelector(".mac-window-container .app-route-fallback")) {
-        void navigate("/");
+        void navigate(readSavedWorkspaceUrl());
       }
       if (!hostWin.isOpen || hostWin.isMinimized) {
         dispatch({ type: "OPEN_APP", id: appId });
@@ -632,6 +671,7 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
     delete appUrlsRef.current.netflix;
     delete appUrlsRef.current.spotify;
     delete appUrlsRef.current.photos;
+    delete appUrlsRef.current.notes;
     delete appUrlsRef.current.photoshop;
     window.dispatchEvent(
       new CustomEvent("desktop:host-command", { detail: { action: "close" } }),
@@ -773,6 +813,8 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
             onFocus={windowHandlers.workspace.onFocus}
           />
         );
+      case "notes":
+        return <NotesApp {...props} />;
       case "photoshop":
         return <NikonRecipesApp {...props} />;
       default:
@@ -886,6 +928,10 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
                 slot={pinSlot > 0 ? pinSlot - 1 : undefined}
                 onFocus={handlers.onFocus}
                 onUnpin={handleWidgetOpen}
+                onOpenUrl={(url) => {
+                  appUrlsRef.current[id] = url;
+                  handleWidgetOpen();
+                }}
                 onClose={handlers.onClose}
               />
             </Suspense>
@@ -897,7 +943,7 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
               windowState={win}
               title={appTitles[id]}
               isActive={state.activeApp === id}
-              isFullBleed={id === "spotify" || id === "photos" || id === "workspace"}
+              isFullBleed={id === "spotify" || id === "photos" || id === "notes" || id === "workspace"}
               isPinCenter={isPinCenter}
               onFocus={handlers.onFocus}
               onClose={handlers.onClose}
