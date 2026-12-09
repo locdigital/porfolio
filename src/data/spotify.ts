@@ -37,7 +37,7 @@ export const SPOTIFY_MOOD_FILTERS = [
 ] as const;
 
 export const SPOTIFY_CURATED_NOTE =
-  "Curated rotation of 17 full-length tracks with integrated playback and direct Spotify links.";
+  "Curated rotation of 19 full-length tracks with integrated playback and direct Spotify links.";
 
 export const SPOTIFY_TRACKS: SpotifyTrack[] = [
   {
@@ -295,6 +295,36 @@ export const SPOTIFY_TRACKS: SpotifyTrack[] = [
     moodTags: ["Synthwave", "Ambient"],
     order: 17,
   },
+  {
+    id: "coldplay-viva-la-vida",
+    title: "Viva La Vida",
+    artist: "Coldplay",
+    album: "Viva La Vida or Death and All His Friends",
+    coverSrc: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e21cc1db05580b6f2d2a3b6e",
+    youtubeVideoId: "dvgZkm1xWPE",
+    previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a3/30/8e/a3308eed-d8b7-e0b3-f09d-5e1b0f4d660a/mzaf_8517946447501075134.plus.aac.p.m4a",
+    accentColor: "#B45309",
+    spotifyTrackId: "1mea3bSkSGXuIRvnydlB5b",
+    spotifyUrl: "https://open.spotify.com/track/1mea3bSkSGXuIRvnydlB5b",
+    durationMs: 242373,
+    moodTags: ["Warm", "Indie"],
+    order: 18,
+  },
+  {
+    id: "shane-filan-beautiful-in-white",
+    title: "Beautiful In White",
+    artist: "Shane Filan",
+    album: "Love Always",
+    coverSrc: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027a99659e2d0345eabe8c4fbb",
+    youtubeVideoId: "06-XXOTP3Gc",
+    previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a2/79/da/a279dab8-fbad-b922-ebf9-bcf991f15429/mzaf_3924117387545244853.plus.aac.p.m4a",
+    accentColor: "#A1A1AA",
+    spotifyTrackId: "43wROOsAEK0F3Fu46Vjn7W",
+    spotifyUrl: "https://open.spotify.com/track/43wROOsAEK0F3Fu46Vjn7W",
+    durationMs: 232040,
+    moodTags: ["Warm", "Late Night"],
+    order: 19,
+  },
 ];
 
 export const SPOTIFY_RECOMMENDATIONS: SpotifyPlaylist[] = [
@@ -372,7 +402,7 @@ export const SPOTIFY_PLAYLISTS: SpotifyPlaylist[] = [
   {
     id: "from-a-to-a",
     title: "From A to A",
-    description: "The complete 17-track personal rotation from start to finish.",
+    description: "The complete 19-track personal rotation from start to finish.",
     category: "playlist",
     accentColor: "#18181B",
     coverSrc: SPOTIFY_TRACKS[0].coverSrc,
