@@ -1,10 +1,7 @@
 ---
 import DashboardLayout from "../../layouts/DashboardLayout.astro";
-import { getPhotoLocations } from "../../lib/content";
 import { PERSON_ID, canonicalUrl, pageSchema } from "../../lib/seo";
 
-const publishedLocations = await getPhotoLocations();
-const galleryCount = publishedLocations.length;
 const homeUrl = canonicalUrl("/");
 
 const homeSchema = pageSchema({
@@ -56,33 +53,6 @@ const experienceHighlights = [
     role: "SEO Executive",
     period: "2022 — 2023",
     focus: "Technical SEO roadmap scaling organic traffic to 2.5M MAU across regional platforms.",
-  },
-];
-
-const servicesPreview = [
-  {
-    title: "Performance Ads & Attribution",
-    summary: "Meta, Google PMax & TikTok Ads backed by Server-Side CAPI and GA4 audit.",
-  },
-  {
-    title: "Organic Seeding & Advocacy",
-    summary: "High-trust community discussions, sentiment management, and authentic creator advocacy.",
-  },
-  {
-    title: "Strategic Brand Positioning",
-    summary: "Market positioning, messaging architecture, and visual identity guidelines.",
-  },
-  {
-    title: "DTC Storefront Optimization",
-    summary: "Conversion rate optimization, catalog feeds, and lifecycle retention funnels.",
-  },
-  {
-    title: "Headless Web Engineering",
-    summary: "Ultra-fast Astro & React builds targeting strict Core Web Vitals and technical SEO.",
-  },
-  {
-    title: "AI Funnels & Automation",
-    summary: "Make/Zapier CRM integrations, automated lead routing, and programmatic content engines.",
   },
 ];
 ---
@@ -144,59 +114,6 @@ const servicesPreview = [
           </div>
         </div>
       ))}
-    </div>
-  </section>
-
-  <section class="page-section" aria-labelledby="heading-capabilities" data-motion-reveal>
-    <div class="section-header-row">
-      <h2 id="heading-capabilities" class="section-title" style="margin: 0;">
-        Services & capabilities
-      </h2>
-    </div>
-
-    <div class="capabilities-grid capabilities-grid--scroll">
-      {servicesPreview.map((svc) => (
-        <div class="dash-card capability-card">
-          <h3 class="capability-title">
-            {svc.title}
-          </h3>
-          <p class="capability-desc">
-            {svc.summary}
-          </p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="page-section" aria-labelledby="heading-pillars" data-motion-reveal>
-    <div class="section-header-row">
-      <h2 id="heading-pillars" class="section-title" style="margin: 0;">
-        Knowledge & archives
-      </h2>
-    </div>
-
-    <div class="capabilities-grid">
-      <article class="dash-card capability-card">
-        <h3 class="capability-title">
-          <a href="/growth" class="dash-link" data-astro-prefetch>
-            Growth & Performance Marketing
-          </a>
-        </h3>
-        <p class="capability-desc">
-          Experience-backed paid media playbooks, unit economics formulas (ROAS, MER, CAC, Break-even ROAS), and campaign case studies across TikTok Shop, Meta, Google, and SEO.
-        </p>
-      </article>
-
-      <article class="dash-card capability-card">
-        <h3 class="capability-title">
-          <a href="/photos" class="dash-link" data-astro-prefetch>
-            Travel & Photography
-          </a>
-        </h3>
-        <p class="capability-desc">
-          {`First-hand field journals, shooting notes, and ${galleryCount} destination galleries across Vietnam and Southeast Asia—from Hà Giang and Tràng An to Mỹ Tho and Bù Gia Mập.`}
-        </p>
-      </article>
     </div>
   </section>
 </DashboardLayout>
@@ -302,80 +219,6 @@ const servicesPreview = [
       flex-basis: 38px;
       width: 38px;
       height: 38px;
-    }
-  }
-
-  .capabilities-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-    gap: 16px;
-  }
-
-  .capability-card {
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .capability-title {
-    font-size: calc(var(--text-body) + 3px);
-    line-height: var(--leading-snug);
-    font-weight: var(--font-weight-semibold);
-    letter-spacing: var(--tracking-subheading);
-    color: var(--dash-text);
-    margin: 0 0 6px;
-  }
-
-  .capability-desc {
-    font-size: var(--text-body-sm);
-    line-height: var(--leading-body);
-    color: var(--dash-muted);
-    margin: 0;
-  }
-
-  @media (max-width: 860px) {
-    .capabilities-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-  }
-
-  @media (max-width: 768px) {
-    .capabilities-grid--scroll {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      overflow-y: hidden;
-      overscroll-behavior-x: contain;
-      touch-action: pan-x pan-y;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--mobile-page-edge, 16px);
-      gap: 12px;
-      margin-inline: calc(var(--mobile-page-edge, 16px) * -1);
-      padding-inline: var(--mobile-page-edge, 16px);
-      padding-block: 2px 6px;
-      scrollbar-width: none;
-    }
-
-    .capabilities-grid--scroll::-webkit-scrollbar {
-      display: none;
-    }
-
-    .capabilities-grid--scroll .capability-card {
-      flex: 0 0 min(78vw, 280px);
-      scroll-snap-align: start;
-      padding: 16px 18px;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .capabilities-grid {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .capability-card {
-      padding: 14px 16px;
     }
   }
 </style>

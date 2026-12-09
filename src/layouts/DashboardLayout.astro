@@ -213,12 +213,6 @@ const windowTitle = copy.workspaceTitle;
               <!-- Page Content Slot -->
               <slot />
             </div>
-
-            {!fullBleed && (
-              <footer class="workspace-doc-footer" aria-label={copy.footerAriaLabel}>
-                <p class="workspace-doc-footer-meta">{copy.footerCopyright(new Date().getFullYear())}</p>
-              </footer>
-            )}
           </div>
         </main>
 
@@ -333,31 +327,5 @@ const windowTitle = copy.workspaceTitle;
     flex: 1 0 auto;
     min-width: 0;
     padding-bottom: var(--space-16);
-  }
-
-  .workspace-doc-footer {
-    margin-top: 0;
-    padding-top: var(--space-8);
-    padding-bottom: var(--space-2);
-    border-top: var(--dash-border-width, 0.9px) solid var(--dash-border);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 24px;
-    font-size: var(--text-body-sm);
-    line-height: var(--leading-compact);
-    color: var(--dash-muted);
-  }
-
-  .workspace-doc-footer-meta {
-    margin: 0;
-  }
-
-  @media (max-width: 640px) {
-    .workspace-doc-footer {
-      justify-content: center;
-      text-align: center;
-    }
   }
 </style>

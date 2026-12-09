@@ -193,7 +193,6 @@ const windowTitle = isPhotosRoot
 
             <footer class="photos-detail-footer" aria-label={copy.footerAriaLabel}>
               <a href={photosHomeHref} class="dash-link">{copy.mobileBackToPhotos}</a>
-              <p class="photos-detail-footer-meta">{copy.footerCopyright(new Date().getFullYear())}</p>
             </footer>
           </div>
         )}
@@ -286,11 +285,6 @@ const windowTitle = isPhotosRoot
     gap: 12px 24px;
     font-size: var(--text-body-sm);
     color: var(--dash-muted);
-  }
-
-  .photos-detail-footer-meta {
-    margin: 0;
-    font-size: var(--text-body-sm);
   }
 
   @media (max-width: 1023px) {
