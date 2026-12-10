@@ -91,7 +91,7 @@ export const DEFAULT_DOCK_APPS: DockApplication[] = [
     // of the frame: 30% larger than the 55% it had inside the circle.
     icon: "/assets/dock/workspace-memoji.png",
     enabled: true,
-    iconBackground: "#121214",
+    iconBackground: "#D97757",
     iconFit: "contain",
     iconScale: 0.72,
   },

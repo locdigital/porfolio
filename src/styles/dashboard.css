@@ -40,7 +40,7 @@
   /* Responsive Fluid Type Scale */
   --text-display-xl: clamp(2.5rem, 5vw, 4.5rem);
   --text-display: clamp(2.25rem, 4.1vw, 3.625rem);
-  --text-h1: clamp(1.8125rem, 3.1vw, 2.6875rem);
+  --text-h1: 2rem; /* 32px */
   --text-h2: clamp(1.4375rem, 2.15vw, 1.8125rem);
   --text-h3: clamp(1.375rem, calc(1.45vw + 3px), 1.5625rem);
   --text-h4: clamp(1rem, 1.15vw, 1.125rem);
@@ -459,7 +459,7 @@ html.window-closed .mac-window-container,
 .workspace-body {
   --text-display-xl: clamp(2.125rem, 6.5cqi, 4.5rem);
   --text-display: clamp(1.875rem, 5.2cqi, 3.625rem);
-  --text-h1: clamp(1.625rem, 3.85cqi, 2.6875rem);
+  --text-h1: 2rem; /* 32px, fixed */
   --text-h2: clamp(1.3125rem, 2.6cqi, 1.8125rem);
   --text-h3: clamp(1.1875rem, calc(1.95cqi + 3px), 1.5625rem);
   --text-h4: clamp(1rem, 1.1cqi, 1.125rem);
