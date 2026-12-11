@@ -323,14 +323,23 @@ const servicesSchemas = serviceItemsSchema(
     </div>
 
     <div class="service-partner-grid" role="list" aria-labelledby="service-partner-heading-title">
-      {partnerLogos.map((partner) => (
-        <div class="service-partner-item" role="listitem">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-            <path d={partner.path}></path>
-          </svg>
-          <span>{partner.name}</span>
-        </div>
-      ))}
+      <div class="service-partner-track">
+        {[0, 1].map((groupIndex) =>
+          partnerLogos.map((partner) => (
+            <div
+              class="service-partner-item"
+              role={groupIndex === 0 ? "listitem" : undefined}
+              aria-hidden={groupIndex === 1 ? "true" : undefined}
+              data-marquee-copy={groupIndex === 1 ? "" : undefined}
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+                <path d={partner.path}></path>
+              </svg>
+              <span>{partner.name}</span>
+            </div>
+          ))
+        )}
+      </div>
     </div>
   </section>
 
@@ -802,6 +811,15 @@ const servicesSchemas = serviceItemsSchema(
     background: var(--dash-border);
   }
 
+  /* Desktop: the track is transparent to the grid; the duplicate set only feeds the mobile marquee. */
+  .service-partner-track {
+    display: contents;
+  }
+
+  .service-partner-item[data-marquee-copy] {
+    display: none;
+  }
+
   .service-partner-item {
     min-width: 0;
     min-height: 108px;
@@ -858,15 +876,36 @@ const servicesSchemas = serviceItemsSchema(
       width: min(350px, calc(100vw - (var(--mobile-page-edge, 16px) * 2)));
     }
 
+    /* Mobile: one row of logos looping horizontally. */
     .service-partner-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: block;
       margin-top: var(--space-5);
+      background: var(--dash-surface);
+      mask-image: linear-gradient(to right, transparent 0%, black 24px, black calc(100% - 24px), transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 24px, black calc(100% - 24px), transparent 100%);
     }
 
-    .service-partner-item {
-      min-height: 88px;
+    .service-partner-track {
+      display: flex;
+      flex-wrap: nowrap;
+      width: max-content;
+      animation: partners-scroll 32s linear infinite;
+      will-change: transform;
+    }
+
+    .service-partner-grid:hover .service-partner-track {
+      animation-play-state: paused;
+    }
+
+    .service-partner-item,
+    .service-partner-item[data-marquee-copy] {
+      display: flex;
+      flex: 0 0 auto;
+      min-width: 140px;
+      min-height: 72px;
       gap: 9px;
-      padding: 20px 10px;
+      padding: 16px 20px;
+      border-right: var(--dash-border-width, 0.9px) solid var(--dash-border);
     }
 
     .service-partner-item span {
@@ -1250,6 +1289,10 @@ const servicesSchemas = serviceItemsSchema(
   @media (prefers-reduced-motion: reduce) {
     .partners-marquee-track {
       animation-duration: 90s;
+    }
+
+    .service-partner-track {
+      animation-duration: 64s;
     }
   }
 </style>
