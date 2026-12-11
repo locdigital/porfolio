@@ -770,12 +770,12 @@ span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 36px;
-  padding: 7px 14px;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
   border: var(--dash-border-width) solid var(--dash-border);
-  border-radius: var(--radius-control);
-  font-size: var(--text-body);
+  border-radius: 8px;
+  font-size: 13px;
   line-height: var(--leading-compact);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
@@ -1261,9 +1261,12 @@ abbr {
     margin-right: -8px;
   }
 
-  .dash-nav-link,
-  .dash-button {
+  .dash-nav-link {
     min-height: 44px;
+  }
+
+  .dash-button {
+    min-height: 36px;
   }
 
   .workspace-sidebar {
