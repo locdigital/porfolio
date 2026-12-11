@@ -149,8 +149,6 @@ function getItemIcon(item: CommandSearchItem) {
       return <Camera {...iconProps} />;
     case "/gear":
       return <Monitor {...iconProps} />;
-    case "/resume":
-      return <FileText {...iconProps} />;
     case "/certificates":
       return <Award {...iconProps} />;
     case "/contact":

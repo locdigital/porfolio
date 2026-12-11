@@ -39,7 +39,6 @@ const KEY_ROUTES = [
   "/writing",
   "/growth",
   "/gear",
-  "/resume",
   "/certificates",
 ];
 

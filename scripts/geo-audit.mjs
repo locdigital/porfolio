@@ -188,7 +188,6 @@ async function runAudit() {
     "/photos",
     "/writing",
     "/gear",
-    "/resume",
     "/certificates",
     "/privacy",
   ]) {
@@ -359,7 +358,6 @@ async function runAudit() {
   // 6. Representative page-type schema & content checks
   check(pageReports.get("/")?.types.has("WebPage"), "Homepage missing WebPage schema");
   check(pageReports.get("/about")?.types.has("ProfilePage"), "/about missing ProfilePage schema");
-  check(pageReports.get("/resume")?.types.has("ProfilePage"), "/resume missing ProfilePage schema");
   check(pageReports.get("/services")?.types.has("Service"), "/services missing Service schema");
   check(pageReports.get("/work")?.types.has("CollectionPage"), "/work missing CollectionPage schema");
   check(pageReports.get("/work/playah")?.types.has("CreativeWork"), "/work/playah missing CreativeWork schema");

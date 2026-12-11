@@ -34,7 +34,6 @@ export interface UiCopy {
     writing: string;
     growth: string;
     gear: string;
-    resume: string;
     privacy: string;
     photos: string;
   };
@@ -70,7 +69,6 @@ export interface UiCopy {
       growth: string;
       metrics: string;
       gear: string;
-      resume: string;
       privacy: string;
     };
     appDescriptions: {
@@ -271,7 +269,6 @@ export const UI_COPY: UiCopy = {
     writing: "Writing",
     growth: "Growth Hub",
     gear: "Gear",
-    resume: "Resume",
     privacy: "Privacy",
     photos: "Photos",
   },
@@ -307,7 +304,6 @@ export const UI_COPY: UiCopy = {
       growth: "Playbooks, systems, and marketing formulas",
       metrics: "ROAS, MER, CAC, CVR, AOV, and contribution profit",
       gear: "Cameras, computers, and everyday tools",
-      resume: "Education, chronological experience, and skill clusters",
       privacy: "How browsing data, storage, and contact inquiries are handled",
     },
     appDescriptions: {
