@@ -310,9 +310,6 @@ document.addEventListener("astro:before-swap", (event) => {
     } else {
       currentMain.replaceWith(nextMain);
       syncSidebar(nextDoc);
-      const label = currentFrame.querySelector(".mobile-page-label");
-      const nextLabel = nextFrame.querySelector(".mobile-page-label");
-      if (label && nextLabel) label.textContent = nextLabel.textContent;
     }
     // Preserve un-executed page scripts (e.g. Astro <script> modules emitted outside #main-content)
     // so Astro's runScripts() executes them on first client-side visit to the route.

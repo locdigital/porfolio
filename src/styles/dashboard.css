@@ -1147,16 +1147,6 @@ abbr {
   background: var(--dash-hover);
 }
 
-.mobile-page-label {
-  font-size: var(--text-body);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--tracking-subheading);
-  color: var(--dash-text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .dash-drawer-backdrop {
   display: none;
   position: fixed;

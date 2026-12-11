@@ -40,7 +40,6 @@ const copy = getUiCopy();
 
 const {
   title = copy.workspaceTitle,
-  pageTitle,
   description = DEFAULT_DESCRIPTION,
   breadcrumbs,
   currentPath = Astro.url.pathname,
@@ -67,7 +66,6 @@ const contentClass =
       ? 'workspace-content workspace-content--gallery'
       : 'workspace-content';
 
-const mobileLabel = pageTitle || breadcrumbs?.[breadcrumbs.length - 1]?.label || copy.nav.overview;
 const appLabel = 'workspace';
 const windowTitle = copy.workspaceTitle;
 ---
@@ -168,7 +166,6 @@ const windowTitle = copy.workspaceTitle;
           >
             <Heroicon name="bars-3" size={20} />
           </button>
-          <span class="mobile-page-label">{mobileLabel}</span>
         </div>
       </header>
 
