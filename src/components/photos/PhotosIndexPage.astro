@@ -1,7 +1,6 @@
 ---
 import PhotosLayout from "../../layouts/PhotosLayout.astro";
 import { getPhotoLocations } from "../../lib/content";
-import GlassFolder from "../ui/GlassFolder";
 import { optimizePhotos } from "../../lib/photo-assets";
 import { canonicalUrl, collectionPageSchema } from "../../lib/seo";
 import { parsePhotoCoords, resolvePhotoCoords } from "../../lib/photo-map-coords";
@@ -9,11 +8,6 @@ import { readPhotoExifCoordinates } from "../../lib/photo-exif";
 import photoUpdates from "../../../data/photo-updates.json";
 import { PHOTO_REGION_ORDER, resolvePhotoRegion } from "@/constants/regions";
 import { getUiCopy } from "../../i18n/ui";
-
-// Finder-style blue for the album folders' back panel (the frosted front tints it lighter).
-const BLUE_FOLDER_BACK = `data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cb8f6"/><stop offset="1" stop-color="#2f8de8"/></linearGradient></defs><rect width="8" height="8" fill="url(#g)"/></svg>',
-)}`;
 
 const photosUi = getUiCopy().photosUi;
 const photosBasePath = "/photos";
@@ -619,31 +613,23 @@ const scriptI18n = {
         <!-- Albums Folder View -->
         <div id="mp-albums-view" class="mp-albums-view" hidden>
           <div id="mp-folders-grid" class="glass-folder-grid">
-            {enhancedLocations.map((loc) => {
-              const folderProps = {
-                label: loc.displayName,
-                meta: photosUi.albumMeta(loc.photoCount, loc.displayRegion),
-                // Plain blue folders: a blue back panel, no cover photo or preview files.
-                image: BLUE_FOLDER_BACK,
-                art: "none" as const,
-                files: [],
-                href: `${photosBasePath}/${loc.slug}`,
-                action: "none" as const,
-                appear: false,
-                defaultWidth: 204,
-                eager: false,
-              };
-              return (
-                <div
-                  class="glass-folder-item"
-                  data-region={loc.region}
-                  data-search={normalizeSearchServer(`${loc.displayName} ${loc.region} ${loc.displayRegion} ${loc.displayCountry} ${loc.displayHeadline} ${loc.slug}`)}
-                  data-href={`${photosBasePath}/${loc.slug}`}
-                >
-                  <GlassFolder {...folderProps} />
-                </div>
-              );
-            })}
+            {enhancedLocations.map((loc) => (
+              <a
+                class="glass-folder-item"
+                href={`${photosBasePath}/${loc.slug}`}
+                data-region={loc.region}
+                data-search={normalizeSearchServer(`${loc.displayName} ${loc.region} ${loc.displayRegion} ${loc.displayCountry} ${loc.displayHeadline} ${loc.slug}`)}
+                data-href={`${photosBasePath}/${loc.slug}`}
+              >
+                <svg class="finder-folder" viewBox="0 0 120 101" aria-hidden="true">
+                  <path class="finder-folder-back" d="M0 8Q0 0 8 0H36C41 0 43.5 1.6 47 4.6C50 7.2 52.5 9.3 57 9.3H112Q120 9.3 120 17.3V93Q120 101 112 101H8Q0 101 0 93Z" />
+                  <rect class="finder-folder-front" x="0" y="16.5" width="120" height="84.5" rx="8" />
+                  <path class="finder-folder-groove" d="M0 88.6H120M0 93H120" />
+                </svg>
+                <span class="finder-folder-name">{loc.displayName}</span>
+                <span class="finder-folder-meta">{photosUi.albumMeta(loc.photoCount, loc.displayRegion)}</span>
+              </a>
+            ))}
           </div>
         </div>
 
@@ -1558,7 +1544,7 @@ const scriptI18n = {
     opacity: 0.8;
   }
 
-  /* ── Albums GlassFolder Grid ────────────────────────────────────────────── */
+  /* ── Albums Folder Grid ────────────────────────────────────────────── */
   .mp-albums-view {
     flex: 1 0 auto;
     padding: 18px 20px 36px;
@@ -1570,14 +1556,70 @@ const scriptI18n = {
     gap: 36px 20px;
   }
 
+  /* Finder-style blue folder: darker back with the tab, lighter front, two
+     faint grooves near the bottom. */
   .glass-folder-item {
     min-width: 0;
-    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 8px 12px;
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+    text-align: center;
   }
 
-  .glass-folder-item:hover,
-  .glass-folder-item:focus-within {
-    z-index: 1;
+  .glass-folder-item[hidden] {
+    display: none;
+  }
+
+  .glass-folder-item:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  .glass-folder-item:focus-visible {
+    outline: 2px solid #0a84ff;
+    outline-offset: 2px;
+  }
+
+  .finder-folder {
+    width: 78%;
+    height: auto;
+    margin-bottom: 8px;
+    overflow: visible;
+    filter: drop-shadow(0 3px 4px rgba(0, 60, 120, 0.22));
+  }
+
+  .finder-folder-back {
+    fill: #2f97dc;
+  }
+
+  .finder-folder-front {
+    fill: #6cc6f6;
+  }
+
+  .finder-folder-groove {
+    fill: none;
+    stroke: #5ab6ec;
+    stroke-width: 1.1;
+  }
+
+  .finder-folder-name {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .finder-folder-meta {
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--dash-muted, #8a8a8e);
   }
 
   /* Hover: photos fade to black & white in place (no lift, no scale). */
@@ -3289,75 +3331,6 @@ const scriptI18n = {
       { signal },
     );
 
-    // GlassFolder interactions for Albums
-    const foldersGrid = document.getElementById("mp-folders-grid");
-    if (foldersGrid) {
-      const FOLDER_BASE_WIDTH = 340;
-      const setFolderOpen = (root: HTMLElement, open: boolean) => {
-        if (open) root.setAttribute("data-open", "true");
-        else root.removeAttribute("data-open");
-        root.querySelector<HTMLButtonElement>(".gf-hit")?.setAttribute("aria-expanded", String(open));
-        const files = root.querySelector<HTMLElement>(".gf-files");
-        if (files) files.inert = !open;
-      };
-
-      const closeAllFolders = (except?: HTMLElement) => {
-        folderItems.forEach((item) => {
-          const root = item.querySelector<HTMLElement>(".gf-root");
-          if (root && root !== except && root.hasAttribute("data-open")) {
-            setFolderOpen(root, false);
-          }
-        });
-      };
-
-      const needsScaleFallback =
-        typeof CSS === "undefined" || !CSS.supports("transform", "scale(calc(100cqw / 340px))");
-      const ro =
-        needsScaleFallback && typeof ResizeObserver !== "undefined"
-          ? new ResizeObserver((entries) => {
-              for (const entry of entries) {
-                const w = entry.contentRect.width;
-                if (w > 0) {
-                  (entry.target as HTMLElement).style.setProperty("--gf-k", String(w / FOLDER_BASE_WIDTH));
-                }
-              }
-            })
-          : null;
-
-      folderItems.forEach((item) => {
-        const root = item.querySelector<HTMLElement>(".gf-root");
-        const hit = item.querySelector<HTMLButtonElement>(".gf-hit");
-        const href = item.dataset.href;
-        if (!root) return;
-
-        ro?.observe(root);
-
-        hit?.addEventListener(
-          "click",
-          () => {
-            const isOpen = root.hasAttribute("data-open");
-            if (!isOpen) {
-              closeAllFolders(root);
-              setFolderOpen(root, true);
-            } else if (href) {
-              window.location.assign(href);
-            }
-          },
-          { signal },
-        );
-      });
-
-      document.addEventListener(
-        "click",
-        (e) => {
-          const target = e.target as HTMLElement | null;
-          if (!target?.closest(".glass-folder-item")) closeAllFolders();
-        },
-        { signal },
-      );
-
-      signal.addEventListener("abort", () => ro?.disconnect(), { once: true });
-    }
 
     window.addEventListener(
       "hashchange",
