@@ -37,6 +37,8 @@ interface NoteGroup {
 const VIEW_KEY = "notes-view-mode-v1";
 /** Below this app width the three panes collapse into one at a time. */
 const NARROW_WIDTH = 720;
+/** Below this width the folder sidebar starts hidden so the note keeps room to read. */
+const COMPACT_WIDTH = 1000;
 
 function normalize(value: string): string {
   return value
@@ -168,14 +170,17 @@ export function NotesApp({ initialUrl, onUrlChange }: NotesAppProps = {}) {
   useLayoutEffect(() => {
     const el = rootRef.current;
     if (!el) return;
-    let last: boolean | null = null;
+    let last: "narrow" | "compact" | "wide" | null = null;
     const sync = () => {
-      const isNarrow = el.clientWidth > 0 && el.clientWidth < NARROW_WIDTH;
-      if (isNarrow === last) return;
-      last = isNarrow;
-      setNarrow(isNarrow);
-      // Crossing the breakpoint resets the sidebar: docked when wide, a drawer when narrow.
-      setSidebarOpen(!isNarrow);
+      const width = el.clientWidth;
+      if (width <= 0) return;
+      const mode = width < NARROW_WIDTH ? "narrow" : width < COMPACT_WIDTH ? "compact" : "wide";
+      if (mode === last) return;
+      last = mode;
+      setNarrow(mode === "narrow");
+      // Crossing a breakpoint resets the sidebar: docked when wide, hidden (toggle to show) when
+      // compact so the list and note share the width, a drawer when narrow.
+      setSidebarOpen(mode === "wide");
     };
     sync();
     const observer = new ResizeObserver(sync);
