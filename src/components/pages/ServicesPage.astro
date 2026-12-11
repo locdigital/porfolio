@@ -1242,15 +1242,14 @@ const servicesSchemas = serviceItemsSchema(
     line-height: var(--leading-snug);
   }
 
+  .partners-marquee-container:hover .partners-marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Keep the loop running for reduced-motion users, just slower. */
   @media (prefers-reduced-motion: reduce) {
     .partners-marquee-track {
-      animation: none;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-    }
-
-    .partner-card {
-      scroll-snap-align: start;
+      animation-duration: 90s;
     }
   }
 </style>
