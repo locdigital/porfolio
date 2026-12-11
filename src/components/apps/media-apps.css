@@ -862,20 +862,40 @@
     background: #e5202e;
   }
 
+  /* Search: borderless rounded field, focus ring on tap. */
   .tv-search-pill {
-    border-color: rgba(0, 0, 0, 0.08);
-    background: rgba(0, 0, 0, 0.05);
-    color: rgba(15, 15, 15, 0.6);
+    height: 40px;
+    gap: 10px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 9999px;
+    background: #ececee;
+    color: rgba(15, 15, 15, 0.45);
+    box-shadow: inset 0 0 0 1px transparent;
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .tv-search-pill svg {
+    width: 16px;
+    height: 16px;
   }
 
   .tv-search-pill:focus-within {
-    background: rgba(0, 0, 0, 0.07);
-    border-color: rgba(0, 0, 0, 0.18);
+    background: #ffffff;
     color: #0f0f0f;
+    box-shadow: inset 0 0 0 1.5px #0f0f0f, 0 2px 10px rgba(0, 0, 0, 0.06);
   }
 
   .tv-search-pill input {
     color: #0f0f0f;
+    font-size: 15px;
+  }
+
+  /* Hero becomes an inset rounded card, separated from the header. */
+  .tv-hero {
+    margin: 16px var(--tv-gutter) 0;
+    border-radius: 18px;
+    isolation: isolate;
   }
 
   .tv-search-pill input::placeholder {
