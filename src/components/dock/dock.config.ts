@@ -39,9 +39,18 @@ export const DEFAULT_DOCK_MOTION: DockMotionConfig = {
 };
 
 /**
- * Dock order: Netflix -> Spotify -> Photos -> Notes -> Workspace -> Photoshop
+ * Dock order: Workspace -> Netflix -> Spotify -> Photos -> Notes -> Photoshop
  */
 export const DEFAULT_DOCK_APPS: DockApplication[] = [
+  {
+    id: "workspace",
+    name: "Workspace",
+    windowTitle: "Phuc Loc Nguyen — Workspace",
+    route: "/",
+    // Finder-style face: a full-bleed SVG, like Notes.
+    icon: "/assets/dock/finder-face.svg",
+    enabled: true,
+  },
   {
     id: "netflix",
     name: "Netflix",
@@ -80,20 +89,6 @@ export const DEFAULT_DOCK_APPS: DockApplication[] = [
     route: "/notes",
     icon: "/assets/dock/notes.svg",
     enabled: true,
-  },
-  {
-    id: "workspace",
-    name: "Workspace",
-    windowTitle: "Phuc Loc Nguyen — Workspace",
-    route: "/",
-    // The site's apple-touch-icon with its grey circle cut away (the touch icon
-    // itself is unchanged). The memoji fills this image, so 0.72 makes it 72%
-    // of the frame: 30% larger than the 55% it had inside the circle.
-    icon: "/assets/dock/workspace-memoji.png",
-    enabled: true,
-    iconBackground: "#D97757",
-    iconFit: "contain",
-    iconScale: 0.72,
   },
   {
     id: "photoshop",

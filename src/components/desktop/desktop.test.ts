@@ -17,19 +17,18 @@ describe("Dock configuration", () => {
   it("contains the six apps in the exact required order", () => {
     expect(DEFAULT_DOCK_APPS).toHaveLength(6);
     expect(DEFAULT_DOCK_APPS.map((a) => a.id)).toEqual([
+      "workspace",
       "netflix",
       "spotify",
       "photos",
       "notes",
-      "workspace",
       "photoshop",
     ]);
   });
 
-  it("uses the memoji cut from the site icon for Workspace and local assets for all apps", () => {
+  it("uses the Finder-style icon for Workspace and local assets for all apps", () => {
     const workspace = DEFAULT_DOCK_APPS.find((a) => a.id === "workspace");
-    expect(workspace?.icon).toBe("/assets/dock/workspace-memoji.png");
-    expect(workspace?.iconFit).toBe("contain");
+    expect(workspace?.icon).toBe("/assets/dock/finder-face.svg");
 
     const photoshop = DEFAULT_DOCK_APPS.find((a) => a.id === "photoshop");
     expect(photoshop?.icon).toBe("/assets/dock/photoshop.png");
