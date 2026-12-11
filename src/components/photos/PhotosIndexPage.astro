@@ -420,20 +420,6 @@ const scriptI18n = {
             <span>{photosUi.albums}</span>
           </button>
         </div>
-
-        <div class="mp-sidebar-section">
-          <div class="mp-sidebar-heading">{photosUi.sectionRegions}</div>
-          {availableRegions.map((region) => (
-            <button type="button" class="mp-nav-item" data-nav={`region:${region}`}>
-              <svg width="16" height="14" viewBox="0 0 24 20" fill="none" aria-hidden="true">
-                <rect x="2" y="2" width="20" height="16" rx="3.2" stroke="currentColor" stroke-width="1.9" />
-                <circle cx="8" cy="7.5" r="2.1" fill="currentColor" />
-                <path d="M2.5 15.5 7 11.2c.7-.7 1.8-.7 2.5 0l2 1.9 3.6-4.1c.7-.8 1.9-.8 2.6 0l3.8 4.4V16a2 2 0 0 1-2 2H4.5a2 2 0 0 1-2-2v-.5Z" fill="currentColor" />
-              </svg>
-              <span>{regionLabel(region)}</span>
-            </button>
-          ))}
-        </div>
       </aside>
 
       <!-- Main Gallery Canvas -->
@@ -621,15 +607,14 @@ const scriptI18n = {
                 data-search={normalizeSearchServer(`${loc.displayName} ${loc.region} ${loc.displayRegion} ${loc.displayCountry} ${loc.displayHeadline} ${loc.slug}`)}
                 data-href={`${photosBasePath}/${loc.slug}`}
               >
-                <svg class="finder-folder" viewBox="0 0 120 101" aria-hidden="true">
-                  <path class="finder-folder-back" d="M0 8Q0 0 8 0H36C41 0 43.5 1.6 47 4.6C50 7.2 52.5 9.3 57 9.3H112Q120 9.3 120 17.3V93Q120 101 112 101H8Q0 101 0 93Z" />
-                  <rect class="finder-folder-paper finder-folder-paper--back" x="10" y="12" width="98" height="70" rx="3" />
-                  <rect class="finder-folder-paper" x="14" y="14" width="94" height="70" rx="3" />
-                  <g class="finder-folder-flap">
-                    <rect class="finder-folder-front" x="0" y="16.5" width="120" height="84.5" rx="8" />
-                    <path class="finder-folder-groove" d="M0 88.6H120M0 93H120" />
-                  </g>
-                </svg>
+                <span class="finder-folder" aria-hidden="true">
+                  <svg class="finder-folder-back" viewBox="0 0 120 101" preserveAspectRatio="none">
+                    <path d="M0 8Q0 0 8 0H36C41 0 43.5 1.6 47 4.6C50 7.2 52.5 9.3 57 9.3H112Q120 9.3 120 17.3V93Q120 101 112 101H8Q0 101 0 93Z" />
+                  </svg>
+                  <span class="finder-folder-paper finder-folder-paper--back"></span>
+                  <span class="finder-folder-paper finder-folder-paper--front"></span>
+                  <span class="finder-folder-flap"></span>
+                </span>
                 <span class="finder-folder-name">{loc.displayName}</span>
                 <span class="finder-folder-meta">{photosUi.albumMeta(loc.photoCount, loc.displayRegion)}</span>
               </a>
@@ -1604,71 +1589,160 @@ const scriptI18n = {
     outline-offset: 2px;
   }
 
+  /* Finder-style folder built from layers so the front flap can swing in 3D.
+     Geometry follows a 120×101 box: back with tab, flap from y=16.5. */
   .finder-folder {
+    --folder-ease: cubic-bezier(0.34, 1.45, 0.5, 1);
+    --folder-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    display: block;
     width: 78%;
-    height: auto;
+    aspect-ratio: 120 / 101;
     margin-bottom: 8px;
-    overflow: visible;
-    filter: drop-shadow(0 3px 4px rgba(0, 60, 120, 0.22));
+    perspective: 520px;
+    perspective-origin: 50% 20%;
+    transition: transform 420ms var(--folder-ease-out);
+  }
+
+  /* soft contact shadow that spreads as the folder opens */
+  .finder-folder::after {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: -4%;
+    height: 10%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0, 60, 120, 0.28), transparent);
+    z-index: -1;
+    transition:
+      transform 420ms var(--folder-ease-out),
+      opacity 420ms ease;
   }
 
   .finder-folder-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .finder-folder-back path {
     fill: #2f97dc;
   }
 
-  .finder-folder-front {
-    fill: #6cc6f6;
-  }
-
-  /* Hover: the front flap tips forward on its bottom edge and the sheets
-     inside rise a little, like a folder being opened. */
   .finder-folder-paper {
-    fill: #fff;
-    stroke: rgba(0, 0, 0, 0.08);
-    stroke-width: 0.6;
-    transform-box: fill-box;
-    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    position: absolute;
+    top: 19%;
+    height: 66%;
+    border-radius: 3px;
+    background: #fff;
+    box-shadow:
+      0 0 0 0.5px rgba(0, 0, 0, 0.08),
+      0 1px 2px rgba(0, 0, 0, 0.08);
+    transform-origin: 50% 100%;
+    transition: transform 460ms var(--folder-ease);
   }
 
   .finder-folder-paper--back {
-    fill: #f2f4f7;
+    left: 8%;
+    width: 80%;
+    background: #f1f4f8;
+    transition-delay: 30ms;
+  }
+
+  .finder-folder-paper--front {
+    left: 12%;
+    width: 78%;
+    top: 21%;
+    /* faint ruled lines so it reads as a sheet */
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0 7px,
+        rgba(47, 151, 220, 0.12) 7px 8px
+      )
+      #fff;
+    background-clip: content-box;
+    padding: 12% 10% 0;
+    box-sizing: border-box;
+    transition-delay: 70ms;
   }
 
   .finder-folder-flap {
-    transform-box: fill-box;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 16.34%;
+    bottom: 0;
+    border-radius: 6.7% / 8%;
+    background:
+      linear-gradient(
+        to bottom,
+        transparent 84.8%,
+        #5ab6ec 84.8% 86.1%,
+        transparent 86.1% 90%,
+        #5ab6ec 90% 91.3%,
+        transparent 91.3%
+      ),
+      linear-gradient(to bottom, #78cdf8, #66c2f4);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
     transform-origin: 50% 100%;
+    transform: rotateX(0deg);
+    backface-visibility: hidden;
     transition:
-      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      filter 320ms ease;
+      transform 520ms var(--folder-ease),
+      filter 420ms ease;
+  }
+
+  .glass-folder-item:hover .finder-folder,
+  .glass-folder-item:focus-visible .finder-folder {
+    transform: translateY(-3px);
+  }
+
+  .glass-folder-item:hover .finder-folder::after,
+  .glass-folder-item:focus-visible .finder-folder::after {
+    transform: translateY(5px) scaleX(1.08);
+    opacity: 0.75;
   }
 
   .glass-folder-item:hover .finder-folder-flap,
   .glass-folder-item:focus-visible .finder-folder-flap {
-    transform: skewX(-8deg) scaleY(0.82);
-    filter: brightness(1.04);
-  }
-
-  .glass-folder-item:hover .finder-folder-paper,
-  .glass-folder-item:focus-visible .finder-folder-paper {
-    transform: translateY(-7px) rotate(-2deg);
+    transform: rotateX(-34deg);
+    filter: brightness(1.06) saturate(1.05);
   }
 
   .glass-folder-item:hover .finder-folder-paper--back,
   .glass-folder-item:focus-visible .finder-folder-paper--back {
-    transform: translateY(-4px) rotate(2.5deg);
+    transform: translateY(-20%) rotate(-3deg);
+  }
+
+  .glass-folder-item:hover .finder-folder-paper--front,
+  .glass-folder-item:focus-visible .finder-folder-paper--front {
+    transform: translateY(-28%) rotate(2.5deg);
+  }
+
+  /* closing: no overshoot, flap settles first */
+  .glass-folder-item:not(:hover):not(:focus-visible) .finder-folder-flap {
+    transition-timing-function: var(--folder-ease-out);
+    transition-duration: 380ms;
+  }
+
+  .glass-folder-item:not(:hover):not(:focus-visible) .finder-folder-paper {
+    transition-timing-function: var(--folder-ease-out);
+    transition-duration: 320ms;
+    transition-delay: 0ms;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .finder-folder,
+    .finder-folder::after,
     .finder-folder-paper,
     .finder-folder-flap {
-      transition-duration: 1ms;
+      transition-duration: 1ms !important;
+      transition-delay: 0ms !important;
     }
-  }
-
-  .finder-folder-groove {
-    fill: none;
-    stroke: #5ab6ec;
-    stroke-width: 1.1;
   }
 
   .finder-folder-name {
