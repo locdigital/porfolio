@@ -83,7 +83,6 @@ export function personSchema(): JsonLd {
       name: "FPT University",
     },
     email: "mailto:hi@loc.digital",
-    telephone: "+84888886038",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Ho Chi Minh City",

@@ -22,10 +22,10 @@ describe("SEO & JSON-LD schema utilities", () => {
     expect(canonicalUrl("/photos/trang-an/")).toBe("https://loc.digital/photos/trang-an");
   });
 
-  it("maintains consistent author identity, verified phone, and dual-pillar expertise", () => {
+  it("maintains consistent author identity, no public phone, and dual-pillar expertise", () => {
     const person = personSchema();
     expect(person["@id"]).toBe(PERSON_ID);
-    expect(person.telephone).toBe("+84888886038");
+    expect(person).not.toHaveProperty("telephone");
     expect(person.alternateName).toContain("Loc");
     expect(person.alternateName).toContain("Henry");
     expect(person.knowsAbout).toContain("Performance Marketing");
