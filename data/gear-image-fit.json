@@ -1,0 +1,187 @@
+{
+  "macbook-pro-m4-pro": {
+    "scale": 1.05,
+    "x": 0,
+    "y": 0
+  },
+  "mac-mini-m4": {
+    "scale": 1.693,
+    "x": -0.132,
+    "y": 0
+  },
+  "asus-rog-scar-iii": {
+    "scale": 1.215,
+    "x": 0,
+    "y": 0
+  },
+  "iphone-14-pro-max": {
+    "scale": 1.59,
+    "x": 0,
+    "y": 0
+  },
+  "iphone-air": {
+    "scale": 1.59,
+    "x": 0,
+    "y": 0
+  },
+  "ipad-air": {
+    "scale": 1.59,
+    "x": -0.124,
+    "y": 0
+  },
+  "lg-27up850k-w": {
+    "scale": 1.487,
+    "x": -0.116,
+    "y": 0
+  },
+  "lg-24qp550": {
+    "scale": 1.59,
+    "x": -0.124,
+    "y": 0
+  },
+  "arm-visionx-stealth": {
+    "scale": 1.346,
+    "x": -0.105,
+    "y": 0
+  },
+  "filco-majestouch-minila": {
+    "scale": 1.05,
+    "x": 0,
+    "y": 0
+  },
+  "akko-spr67": {
+    "scale": 1.05,
+    "x": 0,
+    "y": -0.082
+  },
+  "flux60-he-pcb-whisper-switch": {
+    "scale": 1.449,
+    "x": -0.543,
+    "y": 0.06
+  },
+  "gmk-cyl-tiramisu": {
+    "scale": 1.05,
+    "x": 0,
+    "y": -0.082
+  },
+  "logitech-mx-anywhere-3s": {
+    "scale": 1.59,
+    "x": -0.124,
+    "y": 0
+  },
+  "logitech-m650": {
+    "scale": 1.59,
+    "x": 0,
+    "y": 0
+  },
+  "epione-essentials-pad": {
+    "scale": 0.905,
+    "x": 0,
+    "y": 0
+  },
+  "gami-crom-pro": {
+    "scale": 1.59,
+    "x": 0,
+    "y": 0
+  },
+  "nikon-zf": {
+    "scale": 1.06,
+    "x": -0.083,
+    "y": 0
+  },
+  "leica-q3": {
+    "scale": 0.985,
+    "x": 0.077,
+    "y": 0.154
+  },
+  "fujifilm-x100vi": {
+    "scale": 0.82,
+    "x": 0,
+    "y": 0.064
+  },
+  "nikkor-z-24-70mm-f4-s": {
+    "scale": 1.091,
+    "x": 0.085,
+    "y": 0
+  },
+  "nikkor-z-24-120mm-f4-s": {
+    "scale": 1.62,
+    "x": 0.253,
+    "y": 0
+  },
+  "nikkor-z-40mm-f2-se": {
+    "scale": 1.407,
+    "x": -0.11,
+    "y": 0
+  },
+  "voigtlander-nokton-d35mm-f12": {
+    "scale": 1.349,
+    "x": -0.105,
+    "y": 0
+  },
+  "voigtlander-nokton-40mm-f12": {
+    "scale": 1.59,
+    "x": 0,
+    "y": 0
+  },
+  "viltrox-af-55mm-f18-evo": {
+    "scale": 1.595,
+    "x": 0.125,
+    "y": 0.125
+  },
+  "viltrox-af-85mm-f2-evo": {
+    "scale": 1.595,
+    "x": 0.125,
+    "y": 0.125
+  },
+  "nisi-15mm-f4-sunstar": {
+    "scale": 1.337,
+    "x": 0,
+    "y": -0.223
+  },
+  "ttartisan-500mm-f63": {
+    "scale": 0.985,
+    "x": -0.616,
+    "y": -2.462
+  },
+  "leofoto-urban-lx-254ct": {
+    "scale": 0.892,
+    "x": -0.566,
+    "y": -1.002
+  },
+  "giant-escape-2-city": {
+    "scale": 1.05,
+    "x": 0,
+    "y": -0.082
+  },
+  "coros-apex-4": {
+    "scale": 1.59,
+    "x": -0.124,
+    "y": 0
+  },
+  "adidas-adizero-takumi-sen-10": {
+    "scale": 1.05,
+    "x": 0,
+    "y": -0.082
+  },
+  "adidas-adizero-evo-sl": {
+    "scale": 1.05,
+    "x": 0,
+    "y": -0.082
+  },
+  "hoka-mafate-speed-5": {
+    "scale": 1.05,
+    "x": 0,
+    "y": 0
+  },
+  "kailas-fuga-ex-330": {
+    "scale": 1.05,
+    "x": 0,
+    "y": -0.082
+  },
+  "osprey-exos-pro-55": {
+    "scale": 1.59,
+    "x": -0.124,
+    "y": 0
+  }
+}
