@@ -703,7 +703,7 @@
   .tv-header,
   .tv-hero,
   .tv-body {
-    --tv-gutter: 44px;
+    --tv-gutter: 16px;
     --tv-chevron-w: 10px;
     --tv-chevron-h: 31px;
   }
@@ -784,7 +784,7 @@
   .tv-header,
   .tv-hero,
   .tv-body {
-    --tv-gutter: 52px;
+    --tv-gutter: 16px;
     --tv-chevron-w: 11px;
     --tv-chevron-h: 34px;
   }
