@@ -812,7 +812,7 @@
 
 @media (max-width: 768px) {
   .tv-search-pill input {
-    font-size: 16px;
+    font-size: 13px;
   }
 }
 
@@ -889,8 +889,7 @@
 
   .tv-search-pill input {
     color: #0f0f0f;
-    /* 16px keeps iOS Safari from zooming on focus, as in Notes. */
-    font-size: var(--text-input-mobile, 16px);
+    font-size: 13px;
   }
 
   /* Full-bleed hero, separated from the header; text clears the chevrons. */

@@ -1497,6 +1497,6 @@
 @media (max-width: 768px) {
   .spotify-app input[type="search"],
   .spotify-app input[type="text"] {
-    font-size: 16px;
+    font-size: 13px;
   }
 }
