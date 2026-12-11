@@ -108,8 +108,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   border-radius: 9999px;
   background: var(--spotify-surface);
   color: var(--spotify-text-secondary);
@@ -126,11 +126,11 @@
 .spotify-global-search {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   width: min(380px, 42vw);
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 9999px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
   background: var(--spotify-surface);
   color: var(--spotify-text-secondary);
   border: 1px solid transparent;
@@ -148,8 +148,13 @@
   border: 0;
   background: transparent;
   color: var(--spotify-text-primary);
-  font-size: var(--text-body-sm);
+  font-size: 13px;
   outline: none;
+}
+
+.spotify-global-search svg {
+  width: 14px;
+  height: 14px;
 }
 
 .spotify-global-search input::placeholder {
@@ -1366,8 +1371,8 @@
     flex: 1;
     width: auto;
     min-width: 0;
-    height: 38px;
-    padding: 0 12px;
+    height: 30px;
+    padding: 0 8px;
   }
   .spotify-content {
     padding: 14px 14px 24px;
