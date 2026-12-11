@@ -10,6 +10,11 @@ import photoUpdates from "../../../data/photo-updates.json";
 import { PHOTO_REGION_ORDER, resolvePhotoRegion } from "@/constants/regions";
 import { getUiCopy } from "../../i18n/ui";
 
+// Finder-style blue for the album folders' back panel (the frosted front tints it lighter).
+const BLUE_FOLDER_BACK = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cb8f6"/><stop offset="1" stop-color="#2f8de8"/></linearGradient></defs><rect width="8" height="8" fill="url(#g)"/></svg>',
+)}`;
+
 const photosUi = getUiCopy().photosUi;
 const photosBasePath = "/photos";
 const regionLabel = (region: string) => photosUi.regionLabels[region] ?? region;
@@ -618,13 +623,10 @@ const scriptI18n = {
               const folderProps = {
                 label: loc.displayName,
                 meta: photosUi.albumMeta(loc.photoCount, loc.displayRegion),
-                image: loc.heroPhoto || undefined,
+                // Plain blue folders: a blue back panel, no cover photo or preview files.
+                image: BLUE_FOLDER_BACK,
                 art: "none" as const,
-                files: loc.previewImages.map((image, index) => ({
-                  name: `${loc.displayName} — ${index + 1}`,
-                  image,
-                  href: `${photosBasePath}/${loc.slug}`,
-                })),
+                files: [],
                 href: `${photosBasePath}/${loc.slug}`,
                 action: "none" as const,
                 appear: false,
