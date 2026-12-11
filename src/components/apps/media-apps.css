@@ -81,8 +81,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: 8px;
-  padding: 10px var(--tv-gutter);
+  gap: 4px;
+  padding: 10px var(--tv-gutter) 0;
 }
 
 .tv-header__left {
@@ -108,7 +108,7 @@
 .tv-header__tabs ul {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 22px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -118,17 +118,18 @@
   flex: 0 0 auto;
 }
 
+/* Mobile: underline tabs. */
 .tv-header__tabs button {
   position: relative;
   display: inline-flex;
   align-items: center;
-  height: 32px;
-  padding: 0 12px;
+  height: 42px;
+  padding: 0;
   border: 0;
-  border-radius: 9999px;
+  border-radius: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
   cursor: pointer;
@@ -136,14 +137,30 @@
   transition: color 150ms ease, background-color 150ms ease;
 }
 
+.tv-header__tabs button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: #e50914;
+  transform: scaleX(0);
+  transition: transform 180ms ease;
+}
+
 .tv-header__tabs button:hover {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
 }
 
 .tv-header__tabs li.is-current button {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.18);
+  font-weight: 600;
+}
+
+.tv-header__tabs li.is-current button::after {
+  transform: scaleX(1);
 }
 
 .tv-header__controls {
@@ -729,10 +746,30 @@
     padding-inline: 0;
   }
 
+  .tv-header__tabs ul {
+    gap: 4px;
+  }
+
   .tv-header__tabs button {
     height: 28px;
     padding: 0 10px;
+    border-radius: 9999px;
+    color: rgba(255, 255, 255, 0.72);
     font-size: 12px;
+    font-weight: 500;
+  }
+
+  .tv-header__tabs button::after {
+    display: none;
+  }
+
+  .tv-header__tabs button:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .tv-header__tabs li.is-current button {
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.18);
   }
 
   .tv-search-pill {
