@@ -891,11 +891,10 @@
     font-size: 15px;
   }
 
-  /* Hero becomes an inset rounded card, separated from the header. */
+  /* Full-bleed hero, separated from the header; text clears the chevrons. */
   .tv-hero {
-    margin: 16px var(--tv-gutter) 0;
-    border-radius: 18px;
-    isolation: isolate;
+    margin-top: 16px;
+    padding-inline: 32px;
   }
 
   .tv-search-pill input::placeholder {
