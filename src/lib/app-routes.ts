@@ -339,16 +339,6 @@ export function getPhotosLibraryHash(state: PhotosLibraryRouteState): string {
     return `#${nav}`;
   }
 
-  if (nav === "featured") {
-    if (filter.startsWith("region:")) {
-      return `#featured/region/${slugifySegment(filter.slice(7))}`;
-    }
-    if (filter.startsWith("album:")) {
-      return `#featured/album/${encodeURIComponent(filter.slice(6))}`;
-    }
-    return "#featured";
-  }
-
   if (nav.startsWith("region:")) {
     return `#region/${slugifySegment(nav.slice(7))}`;
   }
@@ -411,19 +401,8 @@ export function parsePhotosLibraryHash(
     return { ...fallback, nav: head };
   }
 
-  if (head === "featured") {
-    if (segments[1]?.toLowerCase() === "region" && segments[2]) {
-      const region = regionBySlug.get(slugifySegment(segments[2]));
-      if (region) return { ...fallback, nav: "featured", filter: `region:${region}` };
-    }
-    if (segments[1]?.toLowerCase() === "album" && segments[2]) {
-      const albumSlug = segments[2];
-      if (!albumSet || albumSet.has(albumSlug)) {
-        return { ...fallback, nav: "featured", filter: `album:${albumSlug}` };
-      }
-    }
-    return { ...fallback, nav: "featured" };
-  }
+  // The Featured sidebar entry was removed; old links open Library filtered to featured.
+  if (head === "featured") return { ...fallback, filter: "featured" };
 
   if (head === "region" && segments[1]) {
     const region = regionBySlug.get(slugifySegment(segments[1]));
