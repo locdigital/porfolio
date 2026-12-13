@@ -96,7 +96,6 @@ describe("app-routes helpers", () => {
 
     expect(getPhotosLibraryHash({ nav: "library", seg: "all", timeValue: "all", filter: "all" })).toBe("");
     expect(getPhotosLibraryHash({ nav: "map", seg: "all", timeValue: "all", filter: "all" })).toBe("#map");
-    expect(getPhotosLibraryHash({ nav: "trips", seg: "all", timeValue: "all", filter: "all" })).toBe("#trips");
     expect(getPhotosLibraryHash({ nav: "albums", seg: "all", timeValue: "all", filter: "region:Central Vietnam" })).toBe(
       "#albums/region/central-vietnam",
     );

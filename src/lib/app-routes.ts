@@ -332,7 +332,7 @@ export function getPhotosLibraryHash(state: PhotosLibraryRouteState): string {
 
   if (nav === "map") return "#map";
 
-  if (nav === "trips" || nav === "albums") {
+  if (nav === "albums") {
     if (filter.startsWith("region:")) {
       return `#${nav}/region/${slugifySegment(filter.slice(7))}`;
     }
@@ -393,12 +393,13 @@ export function parsePhotosLibraryHash(
   if (head === "library" || head === "all") return fallback;
   if (head === "map") return { ...fallback, nav: "map" };
 
+  // The Trips view was removed; old #trips links open Albums.
   if (head === "trips" || head === "albums") {
     if (segments[1]?.toLowerCase() === "region" && segments[2]) {
       const region = regionBySlug.get(slugifySegment(segments[2]));
-      if (region) return { ...fallback, nav: head, filter: `region:${region}` };
+      if (region) return { ...fallback, nav: "albums", filter: `region:${region}` };
     }
-    return { ...fallback, nav: head };
+    return { ...fallback, nav: "albums" };
   }
 
   // The Featured sidebar entry was removed; old links open Library filtered to featured.

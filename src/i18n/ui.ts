@@ -152,7 +152,6 @@ export interface UiCopy {
     library: string;
     map: string;
     sectionCollections: string;
-    trips: string;
     featured: string;
     albums: string;
     sectionRegions: string;
@@ -163,7 +162,6 @@ export interface UiCopy {
     filterMenuAria: string;
     emptyMsg: string;
     showAllPhotos: string;
-    tripUnit: (n: number) => string;
     photoCount: (n: number) => string;
     albumMeta: (count: number, region: string) => string;
     loadingMap: string;
@@ -397,7 +395,6 @@ export const UI_COPY: UiCopy = {
     library: "Library",
     map: "Map",
     sectionCollections: "Collections",
-    trips: "Trips",
     featured: "Featured",
     albums: "Albums",
     sectionRegions: "Regions",
@@ -415,7 +412,6 @@ export const UI_COPY: UiCopy = {
     filterMenuAria: "Filter items",
     emptyMsg: "No photos match your filter.",
     showAllPhotos: "Show All Photos",
-    tripUnit: (n) => `${n} ${n === 1 ? "Trip" : "Trips"}`,
     photoCount: (n) => `${n} Photos`,
     albumMeta: (count, region) => `${count} Photos · ${region}`,
     loadingMap: "Loading map…",
