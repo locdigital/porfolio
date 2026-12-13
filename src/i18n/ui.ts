@@ -168,7 +168,6 @@ export interface UiCopy {
     tryAgain: string;
     closePreview: string;
     openAlbum: string;
-    legal: string;
     mapControlsAria: string;
     zoomOut: string;
     zoomIn: string;
@@ -418,7 +417,6 @@ export const UI_COPY: UiCopy = {
     tryAgain: "Try again",
     closePreview: "Close destination preview",
     openAlbum: "Open Album →",
-    legal: "Legal",
     mapControlsAria: "Map controls",
     zoomOut: "Zoom out",
     zoomIn: "Zoom in",

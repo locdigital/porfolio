@@ -567,15 +567,6 @@ const scriptI18n = {
             </div>
           </div>
 
-          <!-- Bottom-left Legal attribution -->
-          <div class="mp-map-legal">
-            <span>© OpenStreetMap contributors</span>
-            <span aria-hidden="true">·</span>
-            <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">{photosUi.legal}</a>
-          </div>
-
           <!-- Bottom-right Zoom Pill & Compass -->
           <div class="mp-map-controls" aria-label={photosUi.mapControlsAria}>
             <div class="mp-map-zoom-pill">
@@ -1716,25 +1707,6 @@ const scriptI18n = {
   .mp-map-view :global(.mp-pin:focus-visible .mp-pin-tooltip) {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
-  }
-
-  .mp-map-legal {
-    position: absolute;
-    left: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    z-index: 500;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: var(--text-micro);
-    font-weight: 500;
-    color: rgba(20, 24, 34, 0.56);
-  }
-
-  .mp-map-legal a {
-    color: rgba(20, 24, 34, 0.68);
-    text-decoration: underline;
-    text-underline-offset: 2px;
   }
 
   .mp-map-controls {
