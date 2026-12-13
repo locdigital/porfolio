@@ -272,7 +272,6 @@ const wouldReturnDisplay = location.wouldReturn
   </header>
 
   <!-- Photo Stream (Zero-reflow balanced masonry on desktop, chronological single column on mobile) -->
-  <p class="photo-flip-hint">{detailUi.flipHint}</p>
   <section class="page-section" aria-label="Photo stream">
     <div id="photo-stream-gallery" class="dash-gallery photo-stream-gallery">
       {photos.map((p, index) => (
@@ -286,11 +285,6 @@ const wouldReturnDisplay = location.wouldReturn
           width={p.w}
           height={p.h}
           eager={index < 4}
-          title={sourcePhotos[index].title || p.alt}
-          story={sourcePhotos[index].story || sourcePhotos[index].caption}
-          capturedAt={sourcePhotos[index].capturedAt}
-          capturedTimeZone={sourcePhotos[index].capturedTimeZone}
-          location={sourcePhotos[index].location || locationTitle}
           photoNumber={index + 1}
         />
       ))}
@@ -556,12 +550,6 @@ const wouldReturnDisplay = location.wouldReturn
     line-height: var(--leading-compact);
     color: var(--dash-muted);
     font-style: italic;
-    margin: 0 0 16px;
-  }
-
-  .photo-flip-hint {
-    font-size: var(--text-caption);
-    color: var(--dash-muted);
     margin: 0 0 16px;
   }
 
