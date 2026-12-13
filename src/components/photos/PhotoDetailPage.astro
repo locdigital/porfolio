@@ -7,6 +7,7 @@ import { getLocationEditorial } from "../../data/location-stories";
 import { Camera, PhosphorIcon } from "../icons/phosphor";
 import Heroicon from "../icons/Heroicon.astro";
 import PixelFlipPhoto from "../ui/PixelFlipPhoto.astro";
+import FinderFolderIcon from "./FinderFolderIcon.astro";
 import { canonicalUrl, imageGallerySchema } from "../../lib/seo";
 import { formatDate } from "../../lib/i18n";
 import { getUiCopy } from "../../i18n/ui";
@@ -522,7 +523,8 @@ const wouldReturnDisplay = location.wouldReturn
       </div>
       <div class="related-destinations-grid">
         {relatedDestinations.map(({ target, distance, category }) => (
-          <a href={`${photosBasePath}/${target.slug}`} class="dash-card related-destination-card">
+          <a href={`${photosBasePath}/${target.slug}`} class="related-destination-card">
+            <FinderFolderIcon class="related-destination-icon" />
             <span class="related-destination-name" data-motion-share={`album-${target.slug}`}>
               {target.name}
             </span>
@@ -768,27 +770,56 @@ const wouldReturnDisplay = location.wouldReturn
 
   .related-destinations-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 24px 16px;
   }
 
   .related-destination-card {
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 14px 16px;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 8px 12px;
+    border-radius: 12px;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .related-destination-card:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  .related-destination-card:focus-visible {
+    outline: 2px solid #0a84ff;
+    outline-offset: 2px;
+  }
+
+  .related-destination-card :global(.related-destination-icon) {
+    width: 96px;
+    margin-bottom: 8px;
   }
 
   .related-destination-name {
-    font-size: var(--text-body);
-    font-weight: var(--font-weight-semibold);
+    max-width: 100%;
+    overflow: hidden;
+    font-size: var(--text-body-sm);
+    font-weight: 500;
+    line-height: 1.3;
     color: var(--dash-text);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .related-destination-meta {
-    font-size: var(--text-caption);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: var(--text-micro);
+    line-height: 1.3;
     color: var(--dash-muted);
-    line-height: var(--leading-compact);
   }
 
   @media (max-width: 640px) {
