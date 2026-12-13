@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { navigate } from "astro:transitions/client";
-import { BookOpen, Gamepad2, Layers, LayoutGrid, Rocket, Settings } from "lucide-react";
+import { BookOpen, Gamepad2, Layers, LayoutGrid, Settings } from "lucide-react";
 import avatar from "../../assets/avatar.webp";
 import { getUiCopy } from "../../i18n/ui";
 
@@ -11,7 +11,6 @@ const NAV = [
   { href: "/work", label: copy.nav.work, Icon: Layers },
   { href: "/services", label: copy.nav.services, Icon: Settings },
   { href: "/writing", label: copy.nav.writing, Icon: BookOpen },
-  { href: "/growth", label: copy.nav.growth, Icon: Rocket },
   { href: "/gear", label: copy.nav.gear, Icon: Gamepad2 },
 ] as const;
 

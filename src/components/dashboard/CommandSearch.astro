@@ -3,7 +3,6 @@ import CommandSearchPalette from "../ui/command-search";
 import type { CommandSearchItem } from "../../lib/command-search";
 import {
   getGear,
-  getGrowthPlaybooks,
   getPhotoLocations,
   getProjects,
 } from "../../lib/content";
@@ -14,11 +13,10 @@ import { SPOTIFY_TRACKS } from "../../data/spotify";
 
 const copy = getUiCopy();
 
-const [projects, writing, photos, playbooks, gear] = await Promise.all([
+const [projects, writing, photos, gear] = await Promise.all([
   getProjects(),
   getWritingEntries(),
   getPhotoLocations(),
-  getGrowthPlaybooks(),
   getGear(),
 ]);
 
@@ -65,20 +63,6 @@ const navigationItems: CommandSearchItem[] = [
     href: "/writing",
     group: "Navigation",
     keywords: "articles blog essays notes",
-  },
-  {
-    title: copy.nav.growth,
-    description: copy.search.navDescriptions.growth,
-    href: "/growth",
-    group: "Navigation",
-    keywords: "performance marketing guides playbooks systems growth",
-  },
-  {
-    title: "Marketing formulas",
-    description: copy.search.navDescriptions.metrics,
-    href: "/growth/metrics",
-    group: "Navigation",
-    keywords: "metrics calculator formulas roas mer cac cvr aov break-even",
   },
   {
     title: copy.nav.gear,
@@ -142,13 +126,6 @@ const searchItems: CommandSearchItem[] = [
     href: `/writing/${entry.slug}`,
     group: "Writing" as const,
     keywords: entry.data.category,
-  })),
-  ...playbooks.map((playbook) => ({
-    title: playbook.data.title,
-    description: playbook.data.summary,
-    href: `/growth/${playbook.slug}`,
-    group: "Growth" as const,
-    keywords: [playbook.data.topicCluster, ...playbook.data.keyMetrics].join(" "),
   })),
   ...photos.map((photo) => ({
     title: photo.name || photo.location,
