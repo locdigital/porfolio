@@ -6,7 +6,7 @@ date: 2026-09-19
 order: 0
 sample: false
 draft: false
-linkable: true
+linkable: false
 vibe: "portra"
 thumbnail:
   pexelsUrl: "https://www.pexels.com/photo/photo-of-a-person-standing-on-the-edge-of-a-cliff-4573063/"

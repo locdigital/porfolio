@@ -6,7 +6,7 @@ date: 2026-10-27
 order: 0
 sample: false
 draft: false
-linkable: true
+linkable: false
 vibe: "amber-dawn"
 thumbnail:
   pexelsUrl: "https://www.pexels.com/photo/a-city-is-covered-in-fog-and-the-sun-is-rising-18452802/"

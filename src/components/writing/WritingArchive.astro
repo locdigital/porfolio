@@ -101,7 +101,7 @@ const writingSchema = collectionPageSchema({
           const sharesMotion = isLinkable && resolved.kind !== "fallback";
           return (
             <article class="writing-featured-card" data-vibe={resolved.kind === "fallback" ? undefined : entry.data.vibe}>
-              <div class="writing-card-hover" aria-hidden="true"></div>
+              {isLinkable && <div class="writing-card-hover" aria-hidden="true"></div>}
               <div class="writing-featured-image">
                 <ResponsiveImage
                   src={cover.src}
@@ -146,7 +146,7 @@ const writingSchema = collectionPageSchema({
               <article class="writing-timeline-entry">
                 <time datetime={entry.data.date.toISOString()}>{archiveDate(entry.data.date)}</time>
                 <div class="writing-timeline-content">
-                  <div class="writing-card-hover" aria-hidden="true"></div>
+                  {isLinkable && <div class="writing-card-hover" aria-hidden="true"></div>}
                   <h2>
                     {isLinkable ? (
                       <a href={`${basePath}/${entry.slug}`} class="writing-card-title-link" data-astro-prefetch>

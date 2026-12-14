@@ -5,8 +5,8 @@ category: "Story"
 date: 2026-10-08
 order: 0
 sample: false
-draft: false
-linkable: true
+draft: true
+linkable: false
 vibe: "mist"
 thumbnail:
   pexelsUrl: "https://www.pexels.com/photo/scenic-view-of-rice-paddy-247599/"

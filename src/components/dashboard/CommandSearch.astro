@@ -15,7 +15,7 @@ const copy = getUiCopy();
 
 const [projects, writing, photos, gear] = await Promise.all([
   getProjects(),
-  getWritingEntries(),
+  getWritingEntries().then((entries) => entries.filter((entry) => entry.data.linkable !== false)),
   getPhotoLocations(),
   getGear(),
 ]);

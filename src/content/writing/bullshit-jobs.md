@@ -6,7 +6,7 @@ date: 2026-08-29
 order: 0
 sample: false
 draft: false
-linkable: true
+linkable: false
 vibe: "teal-office"
 lang: "en"
 thumbnail:

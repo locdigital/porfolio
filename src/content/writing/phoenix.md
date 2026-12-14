@@ -5,8 +5,8 @@ category: "Essay"
 date: 2026-09-05
 order: 0
 sample: false
-draft: false
-linkable: true
+draft: true
+linkable: false
 vibe: "ember"
 thumbnail:
   pexelsUrl: "https://www.pexels.com/photo/breathtaking-mountain-sunrise-over-misty-valley-31716802/"

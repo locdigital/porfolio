@@ -6,7 +6,7 @@ date: 2026-11-21
 order: 0
 sample: false
 draft: false
-linkable: true
+linkable: false
 vibe: "stage-red"
 lang: "en"
 thumbnail:

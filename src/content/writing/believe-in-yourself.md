@@ -6,7 +6,7 @@ date: 2026-11-12
 order: 0
 sample: false
 draft: false
-linkable: true
+linkable: false
 vibe: "silver"
 thumbnail:
   pexelsUrl: "https://www.pexels.com/photo/a-man-wearing-a-jacket-looking-at-the-mountains-4922626/"

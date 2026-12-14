@@ -6,7 +6,7 @@ date: 2026-11-26
 order: 0
 sample: false
 draft: false
-linkable: true
+linkable: false
 vibe: "morning-peach"
 lang: "en"
 thumbnail:

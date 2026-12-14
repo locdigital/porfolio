@@ -6,7 +6,7 @@ date: 2026-08-11
 order: 1
 sample: false
 draft: false
-linkable: true
+linkable: false
 vibe: "kodak-gold"
 thumbnail:
   pexelsUrl: "https://www.pexels.com/photo/open-notebook-with-blue-pen-in-natural-light-36598106/"
