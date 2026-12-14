@@ -58,12 +58,13 @@ export const ALLOWED_ASSET_CORS_ORIGINS = [
 
 /** Desktop wallpaper shared by every workspace layout (preloaded on wide screens only). */
 export const WORKSPACE_WALLPAPER = {
-  src: "/images/wallpaper/sapa-ridge-2400.webp",
-  // 1600px for 1x screens, 2400px for Retina (scripts/optimize-static-images.mjs).
-  srcset: "/images/wallpaper/sapa-ridge-1600.webp 1600w, /images/wallpaper/sapa-ridge-2400.webp 2400w",
+  src: "/images/wallpaper/sapa-ridge-2880.webp",
+  // 1920px for 1x screens, 2880/3840px for Retina and 4K/5K (scripts/optimize-static-images.mjs).
+  srcset:
+    "/images/wallpaper/sapa-ridge-1920.webp 1920w, /images/wallpaper/sapa-ridge-2880.webp 2880w, /images/wallpaper/sapa-ridge-3840.webp 3840w",
   sizes: "100vw",
-  width: 2400,
-  height: 1600,
+  width: 3840,
+  height: 2560,
 } as const;
 
 /** Google Tag Manager container, loaded after the page becomes idle. */

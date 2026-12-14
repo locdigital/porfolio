@@ -7,7 +7,9 @@
  * - Logos (shown at 34–48px in round badges): 144px WebP (3× the largest display
  *   size), shorter side = 144 so `object-fit: cover` never upsamples.
  *   Output: public/assets/logos/opt/<name>.webp
- * - Desktop wallpaper: 1600px + 2400px WebP for a responsive srcset.
+ * - Desktop wallpaper: 1920px + 2880px + 3840px WebP for a responsive srcset, so
+ *   Retina/5K screens get a full-resolution, sharp image. Master: 3840px WebP (q95)
+ *   exported from the original DSC_6757.jpg.
  *   Output: public/images/wallpaper/sapa-ridge-<w>.webp
  *
  * Originals are never modified. Idempotent: existing outputs are skipped unless --force.
@@ -24,7 +26,7 @@ const LOGO_OUT = path.join(LOGO_DIR, "opt");
 const LOGO_SIZE = 144;
 const WALLPAPER_SRC = path.join(ROOT, "public/images/wallpaper-sapa-ridge-hd.webp");
 const WALLPAPER_OUT = path.join(ROOT, "public/images/wallpaper");
-const WALLPAPER_WIDTHS = [1600, 2400];
+const WALLPAPER_WIDTHS = [1920, 2880, 3840];
 
 const kb = (bytes) => `${(bytes / 1024).toFixed(0)} KB`;
 
@@ -72,8 +74,8 @@ async function optimizeWallpaper() {
     const target = path.join(WALLPAPER_OUT, `sapa-ridge-${width}.webp`);
     if (!FORCE && existsSync(target)) continue;
     const data = await sharp(WALLPAPER_SRC)
-      .resize({ width, withoutEnlargement: true })
-      .webp({ quality: width > 2000 ? 72 : 76, effort: 6, smartSubsample: true })
+      .resize({ width, withoutEnlargement: true, kernel: "lanczos3" })
+      .webp({ quality: 86, effort: 6, smartSubsample: true })
       .toBuffer();
     await writeFile(target, data);
     console.log(`  wallpaper ${width}px → ${kb(data.length)}`);
