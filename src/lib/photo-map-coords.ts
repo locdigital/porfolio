@@ -34,6 +34,7 @@ const DESTINATION_COORDS: Record<string, MapCoords> = {
   "bu-gia-map": { lat: 12.1964, lng: 107.2044 },
   "phu-quy": { lat: 10.5262, lng: 108.9432 },
   "sai-gon": { lat: 10.7769, lng: 106.7009 },
+  "vung-tau": { lat: 10.346, lng: 107.0843 },
   "my-tho": { lat: 10.36, lng: 106.36 },
   "kien-giang": { lat: 10.0125, lng: 105.0809 },
   "thai-lan": { lat: 13.7563, lng: 100.5018 },
