@@ -7,6 +7,7 @@ import "../components/dock/dock.styles.css";
 import { GTM_CONTAINER_ID, WORKSPACE_WALLPAPER } from "@/config/site";
 import { SITE_URL } from "@/lib/seo";
 import { BOOT_SCRIPT } from "@/components/shell/boot-script";
+import { EXTENSION_GUARD_SCRIPT } from "@/components/shell/extension-guard";
 import DesktopShellHost from "@/components/shell/DesktopShellHost";
 import RouteEvents from "@/components/shell/RouteEvents";
 
@@ -35,6 +36,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-desktop-app="workspace" suppressHydrationWarning>
       <head>
+        {process.env.NODE_ENV === "development" && (
+          <script dangerouslySetInnerHTML={{ __html: EXTENSION_GUARD_SCRIPT }} />
+        )}
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
         <meta name="is-agentic-site-type" content="business" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
