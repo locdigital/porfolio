@@ -18,6 +18,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   trailingSlash: false,
   reactStrictMode: true,
+  // Hide the idle Next.js "N" badge in dev; errors still surface when they happen.
+  devIndicators: false,
   env: {
     PUBLIC_ASSET_BASE_URL: process.env.PUBLIC_ASSET_BASE_URL ?? "",
     PUBLIC_CF_WEB_ANALYTICS_TOKEN: process.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN ?? "",
