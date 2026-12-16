@@ -4,6 +4,7 @@ import {
   Check,
   CheckCircle2,
   Clock,
+  Loader2,
   ExternalLink,
   Link2,
   MoreHorizontal,
@@ -81,6 +82,7 @@ export function SpotifyPlaylistDetail({
 
   const isPlaylistTrackActive = tracks.some((t) => t.id === audio.trackId);
   const isPlaylistPlaying = isPlaylistTrackActive && audio.isPlaying;
+  const isPlaylistLoading = isPlaylistTrackActive && audio.isLoading && !audio.isPlaying;
   const allLiked = tracks.length > 0 && tracks.every((t) => likedIds.has(t.id));
 
   const handlePlayToggle = () => {
@@ -176,10 +178,13 @@ export function SpotifyPlaylistDetail({
             className="spotify-play-circle"
             disabled={tracks.length === 0}
             onClick={handlePlayToggle}
-            aria-label={isPlaylistPlaying ? `Pause ${title}` : `Play ${title}`}
-            title={isPlaylistPlaying ? "Pause" : "Play"}
+            aria-label={isPlaylistLoading ? `Loading ${title}` : isPlaylistPlaying ? `Pause ${title}` : `Play ${title}`}
+            aria-busy={isPlaylistLoading}
+            title={isPlaylistLoading ? "Loading…" : isPlaylistPlaying ? "Pause" : "Play"}
           >
-            {isPlaylistPlaying ? (
+            {isPlaylistLoading ? (
+              <Loader2 size={22} className="spotify-spin" aria-hidden="true" />
+            ) : isPlaylistPlaying ? (
               <Pause size={22} fill="currentColor" aria-hidden="true" />
             ) : (
               <Play size={22} fill="currentColor" style={{ marginLeft: "2px" }} aria-hidden="true" />
@@ -365,26 +370,23 @@ export function SpotifyPlaylistDetail({
       </div>
 
       {toastMsg && (
-        <div
-          role="status"
-          aria-live="polite"
-          style={{
-            position: "sticky",
-            bottom: 16,
-            marginLeft: "auto",
-            marginRight: "auto",
-            width: "fit-content",
-            zIndex: 50,
-            padding: "8px 16px",
-            borderRadius: 8,
-            background: "#2e77d0",
-            color: "#ffffff",
-            fontSize: 13,
-            fontWeight: 600,
-            boxShadow: "0 8px 24px rgba(0, 0, 0, 0.45)",
-          }}
-        >
-          {toastMsg}
+        <div style={{ position: "sticky", top: 12, height: 0, zIndex: 50, display: "flex", justifyContent: "center" }}>
+          <div
+            role="status"
+            aria-live="polite"
+            style={{
+              height: "fit-content",
+              padding: "8px 16px",
+              borderRadius: 8,
+              background: "#2e77d0",
+              color: "#ffffff",
+              fontSize: 13,
+              fontWeight: 600,
+              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.45)",
+            }}
+          >
+            {toastMsg}
+          </div>
         </div>
       )}
 
