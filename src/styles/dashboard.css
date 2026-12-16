@@ -261,6 +261,15 @@ html.window-maximized .mac-window-container .desktop-resize-handle,
   }
 }
 
+/* Pin Mode on a portrait screen: the pinned window spans the full width on top and
+   the widgets sit in a row underneath (DesktopWidget getWidgetSlotPos, desktop.styles.css). */
+@media (min-width: 1024px) and (orientation: portrait) {
+  .mac-window-container.is-pinned {
+    width: calc(100vw - 76px);
+    height: calc(100dvh - 48px - clamp(260px, 24dvh, 380px));
+  }
+}
+
 @media (min-width: 1024px) {
 
   .mac-window-container.is-maximized,

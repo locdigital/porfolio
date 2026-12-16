@@ -25,6 +25,18 @@ interface DesktopWidgetProps {
 function getWidgetSlotPos(id: AppId, index: number, measuredWidth?: number, slot?: number) {
   const gap = 16;
   if (typeof window === "undefined") return { x: gap, y: gap };
+  // Portrait screens (desktop.styles.css): the column turns into a row of three
+  // under the pinned window, to the right of the dock.
+  if (window.innerWidth >= 1024 && window.innerHeight >= window.innerWidth) {
+    const columns: Partial<Record<AppId, number>> = { netflix: 0, spotify: 1, photos: 2, workspace: 2 };
+    const column = slot !== undefined && slot >= 0 ? Math.min(slot, 2) : columns[id];
+    if (column !== undefined) {
+      const left = 60;
+      const slotW = (window.innerWidth - left - gap * 3) / 3;
+      const rowH = Math.min(380, Math.max(260, window.innerHeight * 0.24));
+      return { x: left + column * (slotW + gap), y: window.innerHeight - gap - rowH };
+    }
+  }
   const width = measuredWidth ?? Math.min(480, window.innerWidth - 32);
   const slotH = Math.max(210, (window.innerHeight - gap * 4) / 3);
   const x = Math.max(gap, window.innerWidth - gap - width);
