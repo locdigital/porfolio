@@ -498,7 +498,8 @@ const scriptI18n = {
               <div className="mp-map-card-title" data-card-title="" data-scope-jzwtrvud="" />
               <div className="mp-map-card-meta" data-card-meta="" data-scope-jzwtrvud="" />
               <p className="mp-map-card-headline" data-card-headline="" data-scope-jzwtrvud="" />
-              <A data-card-link="" href={photosBasePath} className="mp-map-card-link" data-scope-jzwtrvud="">{photosUi.openAlbum}</A>
+              {/* Plain <a>: photos-map.ts rewrites href per pin, which next/link would ignore on click. */}
+              <a data-card-link="" href={photosBasePath} className="mp-map-card-link" data-scope-jzwtrvud="">{photosUi.openAlbum}</a>
             </div>
           </div>
 
