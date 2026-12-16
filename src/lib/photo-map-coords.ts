@@ -42,6 +42,7 @@ const DESTINATION_COORDS: Record<string, MapCoords> = {
   malacca: { lat: 2.1896, lng: 102.2501 },
   singapore: { lat: 1.3521, lng: 103.8198 },
   bali: { lat: -8.4095, lng: 115.1889 },
+  "hong-kong": { lat: 22.3193, lng: 114.1694 },
 };
 
 export function resolvePhotoCoords(
