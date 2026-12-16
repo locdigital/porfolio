@@ -76,10 +76,10 @@ const enServices = [
     title: "Headless Web Engineering",
     metric: "100/100 Speed",
     summary:
-      "Ultra-fast responsive static websites built on Astro and React, achieving perfect Google Lighthouse scores and strict technical SEO.",
-    tags: ["Astro Framework", "React & TS", "Keystatic CMS", "Core Web Vitals"],
+      "Ultra-fast responsive static websites built on Next.js and React, achieving perfect Google Lighthouse scores and strict technical SEO.",
+    tags: ["Next.js Framework", "React & TS", "Keystatic CMS", "Core Web Vitals"],
     checklist: [
-      "Headless static website deployment on modern Astro framework.",
+      "Headless static website deployment on the modern Next.js framework.",
       "Interactive fluid UI with lightweight micro-animations.",
       "Complete technical SEO meta tags, automatic sitemaps, and JSON-LD schema.",
       "Intuitive headless CMS integration for seamless content updates.",
@@ -150,9 +150,9 @@ const pricingPlans = [
     projectPrice: "$7,500",
     popular: false,
     description:
-      "Bespoke Astro/React website build engineered for extreme speed, Core Web Vitals, and effortless CMS editing.",
+      "Bespoke Next.js/React website build engineered for extreme speed, Core Web Vitals, and effortless CMS editing.",
     deliverables: [
-      "Custom responsive Astro & React website architecture",
+      "Custom responsive Next.js & React website architecture",
       "Headless CMS integration for effortless client editing",
       "100/100 Google Lighthouse Core Web Vitals optimization",
       "Full Technical SEO & JSON-LD schema configuration",
