@@ -1,4 +1,5 @@
 import { onPageLoad } from "./page-lifecycle";
+import { PAGE_EVENTS } from "../lib/navigation";
 import "./workspace-navigation";
 import { hostWindowStorageKey, readHostWindowState, type HostWindowState } from "../lib/host-window-state";
 
@@ -628,7 +629,7 @@ function bindWindowControls() {
 }
 
 bindWindowControls();
-document.addEventListener("astro:after-swap", bindWindowControls);
+document.addEventListener(PAGE_EVENTS.afterSwap, bindWindowControls);
 onPageLoad((signal) => {
   bindWindowControls();
   root.classList.add("js");

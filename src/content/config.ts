@@ -1,4 +1,7 @@
-import { defineCollection, z } from 'astro:content';
+import { z } from "zod";
+
+type CollectionDef<S extends z.ZodTypeAny> = { type: "data" | "content"; schema: S };
+const defineCollection = <S extends z.ZodTypeAny>(def: CollectionDef<S>) => def;
 
 const projects = defineCollection({
   type: 'data',

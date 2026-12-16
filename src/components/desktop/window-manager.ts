@@ -117,7 +117,7 @@ export function getDockNavigationPath(_id: AppId, _pathname: string): string | n
 
 /**
  * Compute the URL to display in the address bar for the currently active window
- * without triggering a full Astro navigation (preserving multi-window state).
+ * without triggering a page navigation (preserving multi-window state).
  */
 export function getSyncedUrlForActiveApp(
   activeApp: AppId | null,
@@ -594,7 +594,7 @@ function reduceWindowState(
         activeApp: routeApp,
         windows: {
           ...state.windows,
-          // Workspace only lives in the Astro host frame; close it when another
+          // Workspace only lives in the host frame; close it when another
           // route takes over so an invisible host cannot steal focus later.
           ...(routeApp !== "workspace"
             ? { workspace: { ...state.windows.workspace, isOpen: false, isMinimized: false } }

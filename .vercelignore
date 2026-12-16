@@ -1,0 +1,4 @@
+# Scraped source data used by local scripts only: never deploy it.
+public/instagram_workflowspace/**/*.txt
+public/instagram_workflowspace/**/*.csv
+public/instagram_workflowspace/**/*.json

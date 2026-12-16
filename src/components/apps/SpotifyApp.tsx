@@ -1,3 +1,4 @@
+import "./spotify/spotify.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import {

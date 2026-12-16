@@ -1,7 +1,7 @@
-// Imported as a URL (not a side-effect import) so Astro does not hoist 70 KB of
-// render-blocking MapLibre CSS into the Photos page head; it loads with the map.
-import maplibreCssUrl from "maplibre-gl/dist/maplibre-gl.css?url";
-import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+// MapLibre's stylesheet and worker are served from /vendor (scripts/copy-vendor.mjs) and
+// loaded only with the map, so 70 KB of CSS never blocks the Photos page.
+const maplibreCssUrl = "/vendor/maplibre/maplibre-gl.css";
+const maplibreWorkerUrl = "/vendor/maplibre/maplibre-gl-worker.mjs";
 import {
   LngLatBounds,
   Map as MapLibreMap,

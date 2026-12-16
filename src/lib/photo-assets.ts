@@ -1,4 +1,5 @@
-import type { ImageOutputFormat, ImageQuality } from "astro";
+export type ImageOutputFormat = "avif" | "webp" | "jpeg" | "jpg" | "png" | "svg" | (string & {});
+export type ImageQuality = "low" | "mid" | "high" | "max" | number;
 import type { Photo } from "./locations";
 import { buildR2ResponsiveImage, resolveAssetUrl } from "./assets";
 
@@ -59,7 +60,7 @@ export interface ResponsiveImageResult {
 }
 
 /**
- * Pure dual-CDN image delivery pipeline (zero duplicate raster assets emitted into `_astro/`):
+ * Pure dual-CDN image delivery pipeline (zero duplicate raster assets emitted into the build output):
  * 1. Tier 1 — Cloudflare R2 (`assets.loc.digital`): pre-generated 320w thumbnails + responsive
  *    480w/768w/1200w/1920w WebP/AVIF variants with immutable caching.
  * 2. Tier 2 — UploadThing (`65wv0vnolo.ufs.sh`): served directly from UploadThing CDN without

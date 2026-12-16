@@ -102,10 +102,13 @@ describe("Typography Design System Standards", () => {
     });
   });
 
-  describe("No Hardcoded Pixel or Rem Font Sizes in Astro Pages & Components", () => {
+  describe("No Hardcoded Pixel or Rem Font Sizes in Page & Component Styles", () => {
     const filesToCheck = [
-      ...getAllFiles("src/pages", [".astro"]),
-      ...getAllFiles("src/components", [".astro"]),
+      ...getAllFiles("src/app", [".tsx", ".css"]),
+      // Page/component styles; the desktop chrome (dock, windows) uses its own fixed UI scale.
+      ...getAllFiles("src/components", [".styles.css"]).filter(
+        (file) => !/src\/components\/(dock|desktop)\//.test(file),
+      ),
     ];
 
     it("ensures no hardcoded pixel font sizes are used in style tags or inline styles", () => {

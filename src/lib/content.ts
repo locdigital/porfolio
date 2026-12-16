@@ -1,5 +1,5 @@
-// Portfolio content is read from local Astro collections at build time.
-import { getCollection, type CollectionEntry } from "astro:content";
+// Portfolio content is read from the local content collections (src/lib/collections.tsx) at build time.
+import { getCollection, type CollectionEntry } from "@/lib/collections";
 import { resolveAssetUrl } from "./assets";
 import { resolvePhotoAlt } from "./photo-alt";
 
@@ -307,13 +307,7 @@ export async function getGear(): Promise<GearData | undefined> {
   };
 }
 
-// The growth collection is reserved for future playbooks. Skip the lookup while it has no
-// entries so Astro does not log an "empty collection" warning for every rendered page.
-const HAS_GROWTH_ENTRIES =
-  Object.keys(import.meta.glob("../content/growth/*.{md,mdx}")).length > 0;
-
 export async function getGrowthPlaybooks(): Promise<CollectionEntry<"growth">[]> {
-  if (!HAS_GROWTH_ENTRIES) return [];
   try {
     const entries = await getCollection(
       "growth",

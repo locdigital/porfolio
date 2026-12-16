@@ -7,21 +7,21 @@ This site uses a **dual-CDN media storage architecture** designed for zero Verce
    - Served with `Cache-Control: public, max-age=31536000, immutable` and zero egress fees.
    - Indexed in `data/r2-assets.json`.
 2. **Tier 2 (Secondary / Fallback CDN) — UploadThing (`https://65wv0vnolo.ufs.sh`)**
-   - Serves UploadThing-hosted media directly from UploadThing CDN without re-downloading or duplicating files into Vercel `_astro/`.
+   - Serves UploadThing-hosted media directly from UploadThing CDN without re-downloading or duplicating files into the build output.
    - Acts as an instant fallback if an asset has not yet been migrated to Cloudflare R2 (or during manifest rollback).
    - Indexed in `data/uploadthing-images.json`.
 3. **Tier 3 (Local Static UI Assets)**
-   - Small UI icons, favicons, dock icons, and brand logos in `public/assets/logos/` and `public/assets/dock/` stay local. Only `/assets/logos/*` are run through Astro Sharp at build time.
+   - Small UI icons, favicons, dock icons, and brand logos in `public/assets/logos/` and `public/assets/dock/` stay local.
 
 ## Deploy Output
 
-Masters stay in `public/` because the optimise, migrate and thumbnail scripts read them. After the build, `scripts/prune-deploy-assets.mjs` (part of `pnpm build`) deletes every file from `.vercel/output/static` that has a verified entry in `data/r2-assets.json` and is not referenced locally by the built site, and adds a static 302 redirect from its old URL to the R2 original. Instagram scrape exports (`post.txt`, CSV/JSON) are never deployed. Run `node scripts/prune-deploy-assets.mjs --dry-run` after a build to preview.
+Masters stay in `public/` because the optimise, migrate and thumbnail scripts read them, and they are deployed with the site (pages reference the R2 copies). Instagram scrape exports (`post.txt`, CSV/JSON) are never deployed (`.vercelignore`) and are blocked by `src/proxy.ts`.
 
 ## Resolution Flow
 
 - `src/lib/assets.ts`: `resolveAssetUrl()` and `buildR2ResponsiveImage()` resolve **Cloudflare R2 -> UploadThing -> local** (including automatically upgrading legacy UploadThing URLs when a verified Cloudflare R2 entry exists).
-- `src/lib/photo-assets.ts`: `responsiveImageAttributes()` and `optimizePhoto()` fast-path R2 responsive `srcset` + `320w` thumbnails, pass UploadThing URLs directly to UploadThing CDN, and never emit duplicate CDN images into `dist/client/_astro/`.
-- `src/components/ui/ResponsiveImage.astro`: emits `<picture>` with AVIF `<source>` when available, `loading="eager"` + `fetchpriority="high"` when `priority={true}`, and opt-in `placeholder={true}` for opaque photos only.
+- `src/lib/photo-assets.ts`: `responsiveImageAttributes()` and `optimizePhoto()` fast-path R2 responsive `srcset` + `320w` thumbnails, pass UploadThing URLs directly to UploadThing CDN, and never emit duplicate CDN images into the build output.
+- `src/components/ui/ResponsiveImage.tsx`: emits `<picture>` with AVIF `<source>` when available, `loading="eager"` + `fetchpriority="high"` when `priority={true}`, and opt-in `placeholder={true}` for opaque photos only.
 
 ## Adding & Migrating New Images
 

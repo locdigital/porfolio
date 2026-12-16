@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type ComponentType } from "react";
-import { navigate, type TransitionBeforePreparationEvent } from "astro:transitions/client";
+import { navigate, PAGE_EVENTS } from "../../lib/navigation";
 import { Dock } from "../dock/Dock";
 import { DEFAULT_DOCK_APPS, type AppId } from "../dock/dock.config";
 import { AppSwitcher } from "./AppSwitcher";
@@ -19,8 +19,6 @@ import {
 } from "./window-manager";
 import { readHostWindowState } from "../../lib/host-window-state";
 import { getUiCopy } from "../../i18n/ui";
-import { loadStylesheet } from "../../lib/load-stylesheet";
-import { NETFLIX_STYLES_URL, NOTES_STYLES_URL, SPOTIFY_STYLES_URL } from "../apps/app-styles";
 
 const DesktopWidget = lazy(() => import("./DesktopWidget").then((module) => ({ default: module.DesktopWidget })));
 
@@ -48,20 +46,20 @@ function preloadableApp<P extends object>(load: () => Promise<{ default: Compone
 
 const { App: NetflixApp, preload: loadNetflix } = preloadableApp<FloatingAppProps>(
   () =>
-    Promise.all([import("../apps/NetflixApp"), loadStylesheet(NETFLIX_STYLES_URL)]).then(([module]) => ({
+    import("../apps/NetflixApp").then((module) => ({
       default: module.NetflixApp,
     })),
 );
 const { App: SpotifyApp, preload: loadSpotify } = preloadableApp<FloatingAppProps>(
   () =>
-    Promise.all([import("../apps/SpotifyApp"), loadStylesheet(SPOTIFY_STYLES_URL)]).then(([module]) => ({
+    import("../apps/SpotifyApp").then((module) => ({
       default: module.SpotifyApp,
     })),
 );
 
 const { App: NotesApp, preload: loadNotes } = preloadableApp<FloatingAppProps>(
   () =>
-    Promise.all([import("../apps/notes/NotesApp"), loadStylesheet(NOTES_STYLES_URL)]).then(([module]) => ({
+    import("../apps/notes/NotesApp").then((module) => ({
       default: module.NotesApp,
     })),
 );
@@ -100,7 +98,7 @@ export function DesktopShell(props: DesktopShellProps) {
   return <DesktopShellInner {...props} />;
 }
 
-function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
+function DesktopShellInner({ initialPath = typeof window !== "undefined" ? window.location.pathname : "/" }: DesktopShellProps) {
   const desktopCopy = useMemo(() => getUiCopy().desktop, []);
   const appTitles = desktopCopy.appTitles;
 
@@ -199,7 +197,7 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
     };
   }, [state]);
 
-  // Sync active app when Astro ViewTransitions changes the route
+  // Sync active app when a client-side navigation changes the route
   const [routeSwapTick, setRouteSwapTick] = useState(0);
   const [hostPathname, setHostPathname] = useState<string>(() =>
     typeof window !== "undefined" ? window.location.pathname : initialPath,
@@ -282,18 +280,6 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
         workspaceUrlRef.current = currentFullUrl;
       }
     };
-    const prepareFloatingRoute = (event: Event) => {
-      const navigation = event as TransitionBeforePreparationEvent;
-      const app = getDefaultAppForPath(navigation.to.pathname);
-      const loadApp = app === "netflix" ? loadNetflix : app === "spotify" ? loadSpotify : app === "notes" ? loadNotes : null;
-      if (!loadApp) return;
-      const load = navigation.loader;
-      // Have the incoming window ready for its first frame. Fetch its module
-      // alongside the route HTML while the current Workspace remains visible.
-      navigation.loader = async () => {
-        await Promise.all([load(), loadApp().catch(() => undefined)]);
-      };
-    };
     const handleOpenAppEvent = (event: Event) => {
       const id = (event as CustomEvent<{ id?: AppId }>).detail?.id;
       if (!id) return;
@@ -309,15 +295,13 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
         handleSelectDockAppRef.current(data.id);
       }
     };
-    document.addEventListener("astro:before-preparation", prepareFloatingRoute);
-    document.addEventListener("astro:after-swap", handlePageLoad);
+    document.addEventListener(PAGE_EVENTS.afterSwap, handlePageLoad);
     window.addEventListener("desktop:open-app", handleOpenAppEvent);
     window.addEventListener("message", handleEmbedMessage);
     window.addEventListener("photos:url-change", handlePhotosUrlEvent);
     window.addEventListener("hashchange", handleHashChange);
     return () => {
-      document.removeEventListener("astro:before-preparation", prepareFloatingRoute);
-      document.removeEventListener("astro:after-swap", handlePageLoad);
+      document.removeEventListener(PAGE_EVENTS.afterSwap, handlePageLoad);
       window.removeEventListener("desktop:open-app", handleOpenAppEvent);
       window.removeEventListener("message", handleEmbedMessage);
       window.removeEventListener("photos:url-change", handlePhotosUrlEvent);
@@ -526,7 +510,7 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
   stateRef.current = state;
 
   // Clicking directly on the Workspace window brings it to front without closing/minimizing other apps.
-  // Use document-level capture so it survives astro:after-swap DOM replacement and child stopPropagation.
+  // Use document-level capture so it survives page DOM replacement and child stopPropagation.
   useEffect(() => {
     const focusHost = () => {
       const appId = hostWindowAppRef.current;
@@ -584,7 +568,7 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
     };
   }, []);
 
-  // Bring the Astro host window (.mac-window-container) to front when workspace or host photos is focused
+  // Bring the host window (.mac-window-container) to front when workspace or host photos is focused
   const focusHostWindow = useCallback(() => {
     const hostFrame = document.querySelector<HTMLElement>(".mac-window-container");
     if (hostFrame?.hidden || hostFrame?.classList.contains("is-minimized")) {
@@ -917,7 +901,7 @@ function DesktopShellInner({ initialPath = "/" }: DesktopShellProps) {
           ? () => dispatch({ type: "FOCUS_PIN_APP", id })
           : handlers.onTogglePin;
         if (id === hostWindowApp) {
-          // The host page lives in the Astro frame; while another app holds the
+          // The host page lives in the host frame; while another app holds the
           // centre, a widget stands in for it in the column.
           if (!isHostPinDocked) return null;
           return (

@@ -4,15 +4,9 @@ import tailwindcssAnimate from 'tailwindcss-animate';
 export default {
   content: {
     files: [
-      './src/{layouts,pages,components}/**/*.{astro,tsx}',
+      './src/{app,layouts,components}/**/*.tsx',
       '!./src/components/ui/GlassFolder.tsx',
     ],
-    transform: {
-      astro: (content) =>
-        content
-          .replace(/<style[\s\S]*?<\/style>/gi, '')
-          .replace(/<script[\s\S]*?<\/script>/gi, ''),
-    },
   },
   corePlugins: {
     preflight: false,

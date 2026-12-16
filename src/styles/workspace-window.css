@@ -1,0 +1,83 @@
+/* Workspace host window (app/(workspace)/layout.tsx). */
+html.is-embedded-window .workspace-wallpaper,
+html.is-embedded-window .workspace-dock-persist,
+html.is-embedded-window .desktop-titlebar,
+html.is-embedded-window .desktop-resize-handle,
+html.is-embedded-window .workspace-window-restore {
+  display: none !important;
+}
+
+html.is-embedded-window .workspace-canvas {
+  padding: 0 !important;
+  min-height: 100dvh !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+}
+
+html.is-embedded-window .mac-window-container {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100dvh !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  display: flex !important;
+}
+
+html.is-embedded-window .workspace-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+html.is-embedded-window .workspace-main {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  padding-bottom: 32px !important;
+}
+
+/* A full-bleed page (e.g. an app route) fills the window without padding or scroll. */
+.workspace-main:has(> .workspace-content.is-fullbleed) {
+  padding: 0;
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+@media (max-width: 1023px) {
+  .workspace-main:has(> .workspace-content.is-fullbleed) {
+    height: calc(100dvh - var(--mobile-topbar-h, 56px) - env(safe-area-inset-top, 0px));
+    flex: 0 0 auto;
+  }
+
+  html.is-embedded-window .workspace-main:has(> .workspace-content.is-fullbleed) {
+    height: 100dvh;
+  }
+}
+
+.workspace-content.is-fullbleed {
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+}
+
+.workspace-content.is-fullbleed .workspace-doc-main {
+  height: 100%;
+  min-height: 0;
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.workspace-doc-main {
+  flex: 1 0 auto;
+  min-width: 0;
+  padding-bottom: var(--space-16);
+}

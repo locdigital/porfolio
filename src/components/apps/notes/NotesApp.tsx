@@ -1,3 +1,4 @@
+import "./notes.css";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { ChevronLeft, Folder, LayoutGrid, List, PanelLeft, Search, Share, X } from "lucide-react";
 import {

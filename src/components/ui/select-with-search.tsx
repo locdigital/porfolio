@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, ChevronDown } from "lucide-react";
+import { PAGE_EVENTS } from "../../lib/navigation";
 import * as React from "react";
 
 import { Button } from "@/components/ui/button";
@@ -94,9 +95,9 @@ export function SelectWithSearch({
       setOpen(false);
       setSearch("");
     };
-    document.addEventListener("astro:before-swap", handleBeforeSwap);
+    document.addEventListener(PAGE_EVENTS.beforeSwap, handleBeforeSwap);
     return () => {
-      document.removeEventListener("astro:before-swap", handleBeforeSwap);
+      document.removeEventListener(PAGE_EVENTS.beforeSwap, handleBeforeSwap);
     };
   }, []);
 

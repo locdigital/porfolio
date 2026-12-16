@@ -1,6 +1,6 @@
 "use client";
 
-import { navigate } from "astro:transitions/client";
+import { navigate, PAGE_EVENTS } from "../../lib/navigation";
 import {
   AppWindow,
   ArrowUpRight,
@@ -390,16 +390,16 @@ function CommandSearchInner({
     document.addEventListener("click", handleDocumentClick);
     window.addEventListener(COMMAND_SEARCH_OPEN_EVENT, handleOpenEvent);
     window.addEventListener(COMMAND_SEARCH_TOGGLE_EVENT, handleToggleEvent);
-    document.addEventListener("astro:before-swap", handleBeforeSwap);
-    document.addEventListener("astro:page-load", syncShortcutHints);
+    document.addEventListener(PAGE_EVENTS.beforeSwap, handleBeforeSwap);
+    document.addEventListener(PAGE_EVENTS.pageLoad, syncShortcutHints);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown, true);
       document.removeEventListener("click", handleDocumentClick);
       window.removeEventListener(COMMAND_SEARCH_OPEN_EVENT, handleOpenEvent);
       window.removeEventListener(COMMAND_SEARCH_TOGGLE_EVENT, handleToggleEvent);
-      document.removeEventListener("astro:before-swap", handleBeforeSwap);
-      document.removeEventListener("astro:page-load", syncShortcutHints);
+      document.removeEventListener(PAGE_EVENTS.beforeSwap, handleBeforeSwap);
+      document.removeEventListener(PAGE_EVENTS.pageLoad, syncShortcutHints);
       if (copiedTimerRef.current !== null) {
         window.clearTimeout(copiedTimerRef.current);
       }
@@ -428,7 +428,7 @@ function CommandSearchInner({
         return;
       }
 
-      // Allow Radix overlay/popover to clean up before Astro swaps the DOM.
+      // Allow Radix overlay/popover to clean up before the page content is replaced.
       window.requestAnimationFrame(() => {
         try {
           void navigate(href);

@@ -78,7 +78,7 @@ export function EmbeddedRouteApp({
     syncUrl();
     doc.addEventListener("pointerdown", handleFocus, true);
     doc.addEventListener("focusin", handleFocus, true);
-    doc.addEventListener("astro:after-swap", syncUrl);
+    doc.addEventListener("app:after-swap", syncUrl);
     win.addEventListener("hashchange", syncUrl);
     win.addEventListener("popstate", syncUrl);
 
@@ -86,7 +86,7 @@ export function EmbeddedRouteApp({
       try {
         doc.removeEventListener("pointerdown", handleFocus, true);
         doc.removeEventListener("focusin", handleFocus, true);
-        doc.removeEventListener("astro:after-swap", syncUrl);
+        doc.removeEventListener("app:after-swap", syncUrl);
         win.removeEventListener("hashchange", syncUrl);
         win.removeEventListener("popstate", syncUrl);
       } catch {}

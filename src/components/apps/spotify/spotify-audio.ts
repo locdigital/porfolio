@@ -310,7 +310,7 @@ class SharedSpotifyAudio {
   private ensureYouTubeHost(): HTMLDivElement | null {
     if (typeof document === "undefined") return null;
 
-    // Mount inside Astro's transition:persist wrapper when present so full-song
+    // Mount inside the persistent dock wrapper when present so full-song
     // playback survives page navigations without recreating the iframe.
     const persistContainer =
       document.querySelector<HTMLElement>(".workspace-dock-persist") ?? document.body;

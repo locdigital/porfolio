@@ -88,7 +88,8 @@ export const DEFAULT_DOCK_APPS: DockApplication[] = [
     windowTitle: "Notes",
     route: "/notes",
     icon: "/assets/dock/notes.svg",
-    enabled: true,
+    // Temporarily hidden from the dock; /notes routes still work.
+    enabled: false,
   },
   {
     id: "photoshop",

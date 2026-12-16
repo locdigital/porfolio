@@ -77,7 +77,6 @@ for (const [sourcePath, entry] of Object.entries(manifest.assets || {})) {
 
 export function getPublicAssetBaseUrl(): string {
   const configured =
-    (typeof import.meta !== "undefined" && import.meta.env?.PUBLIC_ASSET_BASE_URL) ||
     (typeof process !== "undefined" && process.env?.PUBLIC_ASSET_BASE_URL) ||
     manifest.publicBaseUrl ||
     R2_PUBLIC_ORIGIN;

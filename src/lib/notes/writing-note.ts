@@ -1,6 +1,6 @@
 import type { NoteEntry } from "../../data/notes";
 
-/** The parts of a Writing entry a note is made from (kept free of astro:content for tests). */
+/** The parts of a Writing entry a note is made from (kept free of the content loader for tests). */
 export interface WritingNoteSource {
   slug: string;
   body: string;

@@ -1,4 +1,4 @@
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, type CollectionEntry } from "@/lib/collections";
 import { formatDate } from "./i18n";
 
 export type WritingEntry = CollectionEntry<"writing">;

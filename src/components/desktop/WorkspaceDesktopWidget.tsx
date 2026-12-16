@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { navigate } from "astro:transitions/client";
+import { navigate, PAGE_EVENTS } from "../../lib/navigation";
 import { BookOpen, Gamepad2, Layers, LayoutGrid, Settings } from "lucide-react";
 import avatar from "../../assets/avatar.webp";
 import { getUiCopy } from "../../i18n/ui";
@@ -37,10 +37,10 @@ export function WorkspaceDesktopWidget({ onOpen }: { onOpen: () => void }) {
 
   useEffect(() => {
     const sync = () => setPathname(window.location.pathname);
-    document.addEventListener("astro:page-load", sync);
+    document.addEventListener(PAGE_EVENTS.pageLoad, sync);
     window.addEventListener("popstate", sync);
     return () => {
-      document.removeEventListener("astro:page-load", sync);
+      document.removeEventListener(PAGE_EVENTS.pageLoad, sync);
       window.removeEventListener("popstate", sync);
     };
   }, []);

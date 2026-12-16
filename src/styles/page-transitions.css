@@ -1,6 +1,8 @@
-/* Page navigation is instant: no view-transition snapshots, fades or reveals.
-   The ClientRouter still swaps pages in place (no full reload), so the dock and
-   open apps keep their state. */
+/* Page navigation: the ClientRouter swaps only #main-content (no full reload). Each
+   top-level block of the new page then rises in with a short blur-up, staggered by
+   130ms (opacity 0 → 1, 18px → 0, blur 2px → 0 on a non-bouncy spring). Because the
+   swapped-in nodes are new, the CSS animation replays on every navigation and on the
+   first load, with no JavaScript. Switching apps also animates the window frame. */
 :root {
   view-transition-name: none;
 }
@@ -14,14 +16,112 @@ html,
   outline: none;
 }
 
-::view-transition-group(*),
-::view-transition-old(*),
-::view-transition-new(*) {
-  animation: none !important;
-}
-
 /* The snapshot overlay must never capture touches (iOS Safari can leave it in place
    briefly after a navigation, which blocks scrolling). */
 ::view-transition {
   pointer-events: none;
+}
+
+::view-transition-group(*) {
+  pointer-events: none;
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(workspace-window-out) {
+  animation: workspace-window-exit var(--motion-duration-window-exit) var(--motion-ease-in) both;
+}
+
+::view-transition-new(workspace-window-in) {
+  animation: workspace-window-enter var(--motion-duration-window) var(--motion-ease-out) both;
+}
+
+[data-workspace-window-enter] {
+  animation: workspace-window-enter var(--motion-duration-window) var(--motion-ease-out) backwards;
+}
+
+/* ── Page enter ─────────────────────────────────────────────────────────────
+   Blocks are the children of .workspace-doc-main. Single-wrapper layouts
+   (.about-layout, .writing-article-shell) stagger their own children instead. */
+.workspace-doc-main > :not(.about-layout, .writing-article-shell, .app-route-fallback),
+.workspace-doc-main > :is(.about-layout, .writing-article-shell) > * {
+  animation: page-enter var(--motion-duration-enter) var(--motion-ease-spring)
+    calc(var(--enter-index, 0) * var(--motion-stagger)) backwards;
+}
+
+.workspace-doc-main > :nth-child(2) { --enter-index: 1; }
+.workspace-doc-main > :nth-child(3) { --enter-index: 2; }
+.workspace-doc-main > :nth-child(4) { --enter-index: 3; }
+.workspace-doc-main > :nth-child(5) { --enter-index: 4; }
+.workspace-doc-main > :nth-child(n + 6) { --enter-index: 5; }
+
+/* Wrapped content starts one step after the breadcrumbs. */
+.workspace-doc-main > :is(.about-layout, .writing-article-shell) > :nth-child(1) { --enter-index: 1; }
+.workspace-doc-main > :is(.about-layout, .writing-article-shell) > :nth-child(2) { --enter-index: 2; }
+.workspace-doc-main > :is(.about-layout, .writing-article-shell) > :nth-child(3) { --enter-index: 3; }
+.workspace-doc-main > :is(.about-layout, .writing-article-shell) > :nth-child(4) { --enter-index: 4; }
+.workspace-doc-main > :is(.about-layout, .writing-article-shell) > :nth-child(n + 5) { --enter-index: 5; }
+
+/* Photos detail pages enter the same way. */
+.photos-detail-container > * {
+  animation: page-enter var(--motion-duration-enter) var(--motion-ease-spring)
+    calc(var(--enter-index, 0) * var(--motion-stagger)) backwards;
+}
+
+.photos-detail-container > :nth-child(2) { --enter-index: 1; }
+.photos-detail-container > :nth-child(3) { --enter-index: 2; }
+.photos-detail-container > :nth-child(4) { --enter-index: 3; }
+.photos-detail-container > :nth-child(n + 5) { --enter-index: 4; }
+
+/* ── Scroll reveal ──────────────────────────────────────────────────────────
+   Photo tiles rise in once as they scroll into view (scripts/scroll-reveal.ts).
+   <html data-scroll-reveal> is set before first paint only when motion is allowed;
+   if the script never starts (="ready"), a failsafe shows every tile after 3s. */
+html[data-scroll-reveal] :is(.mp-cell, .mp-year-card, .mp-month-card):not([data-revealed]) {
+  opacity: 0;
+  transform: translate3d(0, var(--motion-reveal-distance), 0);
+}
+
+html[data-scroll-reveal]:not([data-scroll-reveal="ready"]) :is(.mp-cell, .mp-year-card, .mp-month-card):not([data-revealed]) {
+  animation: scroll-reveal-failsafe 0s linear 3s forwards;
+}
+
+html[data-scroll-reveal] [data-revealed="in"] {
+  transition:
+    opacity var(--motion-duration-enter) var(--motion-ease-out) var(--reveal-delay, 0s),
+    transform var(--motion-duration-enter) var(--motion-ease-bouncy) var(--reveal-delay, 0s);
+}
+
+@keyframes scroll-reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--motion-enter-distance), 0);
+    filter: blur(var(--motion-enter-blur));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  [data-workspace-window-enter],
+  .workspace-doc-main > *,
+  .workspace-doc-main > * > *,
+  .photos-detail-container > * {
+    animation: none !important;
+  }
+
+  ::view-transition-old(*) {
+    opacity: 0;
+  }
 }
