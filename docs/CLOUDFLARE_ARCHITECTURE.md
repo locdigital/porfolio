@@ -2,7 +2,7 @@
 
 ## 1. Topology Overview
 
-`loc.digital` uses a clean **split-origin architecture** that avoids double-proxying while combining Vercel's Astro static/SSR edge delivery with Cloudflare's authoritative DNS, zero-egress R2 object storage, and Cloudflare CDN for immutable media.
+`loc.digital` uses a clean **split-origin architecture** that avoids double-proxying while combining Vercel's Next.js static edge delivery with Cloudflare's authoritative DNS, zero-egress R2 object storage, and Cloudflare CDN for immutable media.
 
 ```mermaid
 flowchart TB
@@ -16,9 +16,8 @@ flowchart TB
 
   subgraph Vercel["Vercel Platform (Primary App Host)"]
     VFW["Vercel Firewall & Edge CDN"]
-    Static["Prerendered Astro HTML + /_astro/* (immutable)\n+ /api/{photos,photos-widget,search-index}.json (SWR)"]
-    EdgeMD["Edge Function: /_agent-content\n(Accept: text/markdown negotiation)"]
-    SSRPhoto["Node 22 SSR: /assets/photos/[...path]\n(302 redirect to R2/UploadThing or local fallback)"]
+    Static["Prerendered Next.js HTML + /_next/static/* (immutable)\n+ /api/{photos,photos-widget,notes}.json (SWR)"]
+    EdgeMD["Proxy (src/proxy.ts) -> /agent-content\n(*.md and Accept: text/markdown negotiation)"]
   end
 
   subgraph Cloudflare["Cloudflare Infrastructure"]
@@ -37,32 +36,29 @@ flowchart TB
   User -->|HTTPS App Requests| ApexDNS --> VFW
   VFW --> Static
   VFW --> EdgeMD
-  VFW --> SSRPhoto
   User -->|HTTPS Media Requests| AssetsDNS --> CFCDN --> R2
   User -.->|Optional Deferred Beacon| CFAnalytics
-  SSRPhoto -.->|Fallback| UT
-  SSRPhoto -.->|Fallback| Local
+  Static -.->|Fallback URLs| UT
+  Static -.->|Fallback URLs| Local
 ```
 
 ---
 
 ## 2. Routing & Rendering Inventory
 
-Astro is configured with `output: "static"` and `@astrojs/vercel`:
+The site is a Next.js 16 App Router app (see `docs/ARCHITECTURE.md`):
 
-- **Prerendered Static Pages (all public routes):** `/`, `/about`, `/work`, `/work/[slug]`, `/services`, `/writing`, `/writing/[slug]`, `/writing/category/[category]`, `/growth`, `/growth/[slug]`, `/growth/automation`, `/growth/google-ads`, `/growth/meta-ads`, `/growth/metrics`, `/growth/tiktok-shop`, `/photos`, `/photos/[slug]`, `/gear`, `/resume`, `/privacy`, `/music/spotify`, `/entertainment/netflix`, `/404`.
-- **Prerendered Public JSON APIs (`prerender = true`):**
+- **Prerendered pages (all public routes, static or `generateStaticParams`):** `/`, `/about`, `/work`, `/work/[slug]`, `/services`, `/writing`, `/writing/[slug]`, `/writing/category/[category]`, `/growth`, `/growth/[slug]`, `/growth/automation`, `/growth/google-ads`, `/growth/meta-ads`, `/growth/metrics`, `/growth/tiktok-shop`, `/photos`, `/photos/[slug]`, `/gear`, `/privacy`, `/notes`, `/music/spotify`, `/entertainment/netflix`, plus a static 404.
+- **Prerendered public JSON (`force-static` route handlers):**
   - `/api/photos.json` (full photo feed with EXIF/camera/story metadata)
-  - `/api/photos-widget.json` (compact 320px thumbnail feed for macOS Photos widget)
-  - `/api/search-index.json` (command palette index)
-- **Server-Rendered Route (`prerender = false`):**
-  - `src/pages/assets/photos/[...path].ts` — Node 22 serverless function resolving legacy `/assets/photos/*` paths via `resolveAssetUrl` (302 redirect to R2/UploadThing with 5m cache, or local fallback).
-- **Post-Build Edge Function:**
-  - `/_agent-content` (injected by `scripts/build-agent-content.mjs`) — serves Markdown representations when `Accept: text/markdown` is requested, preserving `Vary: Accept`.
-- **Edge Redirects (preserved in `astro.config.mjs`):**
-  - `/contact` -> `/about` (`301`)
-  - `/service` -> `/services` (`301`)
-  - `/experience` -> `/about` (`301`)
+  - `/api/photos-widget.json` (compact 320px thumbnail feed for the macOS Photos widget)
+  - `/api/notes.json` (Notes app feed)
+- **On-demand route:**
+  - `src/app/agent-content/[[...path]]/route.ts` serves the Markdown version of a page. `src/proxy.ts` rewrites `/<page>.md` and `Accept: text/markdown` requests to it (`Vary: Accept`), and returns 404 for the private Instagram scrape exports.
+- **Redirects (`next.config.ts`, permanent `308`):**
+  - `/contact` -> `/about`
+  - `/service` -> `/services`
+  - `/experience` -> `/about`
 
 ---
 
@@ -77,7 +73,7 @@ flowchart LR
   Migrate --> R2["R2: loc-digital-assets\n(assets.loc.digital)"]
   Migrate --> Manifest["data/r2-assets.json\n(atomic write + backup)"]
   Manifest --> Resolver["src/lib/assets.ts\nR2 -> UploadThing -> Local"]
-  Resolver --> AstroBuild["Astro Build & ResponsiveImage"]
+  Resolver --> NextBuild["next build & ResponsiveImage"]
 ```
 
 ### Resolution Precedence (`src/lib/assets.ts`)
@@ -111,4 +107,4 @@ flowchart LR
 1. **Unused dependencies in `package.json`:** `three` (`^0.185.1`) and `@types/three` (`^0.185.4`) have **0 imports** across `src/` and `scripts/` (noted for safe future cleanup; left untouched to avoid unintended lockfile churn during this infrastructure pass).
 2. **Duplicate lockfile:** An untracked `package-lock.json` exists alongside the project's primary `pnpm-lock.yaml` (`pnpm-workspace.yaml` is active). Recommend removing the untracked `package-lock.json` after confirming team package manager preference.
 3. **Unoptimized portrait image on `/about` (FIXED in this pass):** `public/images/about-photographer.png` (1.66 MB raw PNG) was served directly via `<img>`. Migrated to `<ResponsiveImage>` (`480, 768, 1024` WebP with `priority={true}`) for an immediate >85% image byte reduction on `/about`.
-4. **Privacy page alignment:** `src/pages/privacy.astro` currently notes no third-party analytics scripts are installed, while `DashboardLayout.astro` already loads GTM (`GTM-KMGLHHMB`) and now supports optional Cloudflare Web Analytics. Update `privacy.astro` copy before enabling Cloudflare Web Analytics in production.
+4. **Privacy page alignment:** check that `src/components/pages/PrivacyPage.tsx` describes Google Tag Manager (`GTM-KMGLHHMB`) and the optional Cloudflare Web Analytics beacon (both loaded from `src/app/layout.tsx`) before enabling Cloudflare Web Analytics in production.

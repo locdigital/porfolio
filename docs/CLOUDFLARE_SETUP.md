@@ -1,6 +1,6 @@
 # Cloudflare Infrastructure Setup Guide (`loc.digital`)
 
-This guide documents the complete setup, DNS migration, Cloudflare R2 asset migration, caching configuration, Web Analytics, Turnstile evaluation, and rollback procedures for **https://loc.digital** (repository: `locdigital/porfolio`, Astro 5 + Vercel).
+This guide documents the complete setup, DNS migration, Cloudflare R2 asset migration, caching configuration, Web Analytics, Turnstile evaluation, and rollback procedures for **https://loc.digital** (repository: `locdigital/porfolio`, Next.js 16 + Vercel).
 
 > [!IMPORTANT]
 > **Paid Services Guardrail:** Do **not** enable paid Cloudflare add-ons (Pro/Business plans, Argo, Image Resizing, Workers Paid, etc.) without explicit approval. Everything in this architecture operates comfortably on **Cloudflare Free** + **Cloudflare R2 Free Tier** (10 GB storage, 1M Class A ops, 10M Class B ops, zero egress fees).
@@ -41,7 +41,7 @@ This guide documents the complete setup, DNS migration, Cloudflare R2 asset migr
    - Execute `pnpm run assets:optimize -- --avif` locally, review `pnpm run assets:migrate:r2:dry`, then run `pnpm run assets:migrate:r2`.
    - Commit the verified `data/r2-assets.json` manifest to a preview branch, verify the Vercel Preview Deployment, then promote to Production.
 5. **Cloudflare Web Analytics Activation (Optional)**
-   - Set `PUBLIC_CF_WEB_ANALYTICS_TOKEN` in Vercel environment variables to the Web Analytics site token created for `loc.digital` (visible in Cloudflare Dashboard -> Analytics & Logs -> Web Analytics -> `loc.digital`) and redeploy. (Note: review and update `src/pages/privacy.astro` copy before enabling alongside GTM.)
+   - Set `PUBLIC_CF_WEB_ANALYTICS_TOKEN` in Vercel environment variables to the Web Analytics site token created for `loc.digital` (visible in Cloudflare Dashboard -> Analytics & Logs -> Web Analytics -> `loc.digital`) and redeploy. (Note: review and update the copy in `src/components/pages/PrivacyPage.tsx` before enabling alongside GTM.)
 
 ---
 
@@ -101,9 +101,9 @@ This guide documents the complete setup, DNS migration, Cloudflare R2 asset migr
 | `src/lib/storage/r2.ts` | Server-only, zero-dependency S3-compatible R2 client (AWS SigV4 via `node:crypto` + `fetch`). |
 | `src/lib/assets.ts` | Unified public asset resolver (`R2 -> UploadThing -> local`), responsive `srcset` (`480, 768, 1200, 1920`), AVIF `srcset`, and blur placeholders. |
 | `data/r2-assets.json` | Committed R2 asset manifest (starts empty-safe; updated atomically after verified uploads). |
-| `src/lib/photo-assets.ts` | Fast-paths verified R2 responsive variants; falls back to Astro Sharp WebP derivatives for local/UploadThing assets. |
+| `src/lib/photo-assets.ts` | Fast-paths verified R2 responsive variants; falls back to the original local/UploadThing URL when no R2 variant exists. |
 | `src/lib/media/registry.ts` | Delegates URL/metadata lookup to `src/lib/assets.ts`. |
-| `src/components/ui/ResponsiveImage.astro` | Emits `<picture>` with AVIF `<source>` when R2 AVIF variants exist, supports `priority` LCP hints and `blurDataURL` placeholders. |
+| `src/components/ui/ResponsiveImage.tsx` | Emits `<picture>` with AVIF `<source>` when R2 AVIF variants exist, supports `priority` LCP hints and `blurDataURL` placeholders. |
 | `scripts/audit-assets.mjs` | Full media/font/PDF/wallpaper audit with duplicate detection and R2 free-tier headroom check. |
 | `scripts/optimize-assets.mjs` | Generates content-hashed `480, 768, 1200, 1920` WebP (+ optional `--avif`), `320px` thumbnail, and `20px` LQIP placeholder in `_local/r2-staging/` while preserving Photos JSON metadata and original files. |
 | `scripts/migrate-assets-to-r2.mjs` | Dry-run-first, idempotent R2 uploader with public HTTPS `HEAD` verification and automatic rollback manifest backup. |
@@ -168,9 +168,8 @@ Local originals in `public/` remain untouched until you verify the Vercel Previe
 | Surface | CDN | `Cache-Control` | Rationale |
 | :--- | :--- | :--- | :--- |
 | `https://loc.digital/` & HTML pages | Vercel CDN | `public, max-age=0, must-revalidate` + `Vary: Accept` | Immediate HTML freshness & Markdown content negotiation |
-| `https://loc.digital/_astro/*` | Vercel CDN | `public, max-age=31536000, immutable` | Astro build-time content-hashed JS/CSS/images |
-| `https://loc.digital/api/photos.json`, `/api/photos-widget.json`, `/api/search-index.json` | Vercel CDN | `public, max-age=3600, stale-while-revalidate=86400` | Prerendered public JSON feeds |
-| `https://loc.digital/assets/photos/*` (302 redirect) | Vercel CDN | `public, max-age=300, stale-while-revalidate=3600` | Mutable redirect pointer; safe for fast rollback |
+| `https://loc.digital/_next/static/*` | Vercel CDN | `public, max-age=31536000, immutable` | Next.js build-time content-hashed JS/CSS |
+| `https://loc.digital/api/photos.json`, `/api/photos-widget.json`, `/api/notes.json` | Vercel CDN | `public, max-age=3600, stale-while-revalidate=86400` | Prerendered public JSON feeds |
 | `https://loc.digital/api/private/*` (future auth/forms) | None | `private, no-store, max-age=0` | Never cache private, authenticated, or personalized APIs |
 | `https://assets.loc.digital/media/*` (hashed objects) | Cloudflare CDN | `public, max-age=31536000, immutable` | Content-hashed immutable R2 variants (`<name>.<w>w.<hash12>.webp`) |
 
@@ -186,13 +185,13 @@ Because every uploaded R2 object carries `Cache-Control: public, max-age=3153600
 ## 5. Phase 6 — Analytics, Turnstile & Crawler Safety
 
 ### 5.1 Cloudflare Web Analytics
-- Integrated once in `src/layouts/DashboardLayout.astro` (shared by `PhotosLayout.astro`), strictly gated by `PUBLIC_CF_WEB_ANALYTICS_TOKEN`.
+- Integrated once in the root layout `src/app/layout.tsx` (shared by the Workspace and Photos windows), strictly gated by `PUBLIC_CF_WEB_ANALYTICS_TOKEN`.
 - Uses `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"..."}'>`.
 - Existing Google Tag Manager (`GTM-KMGLHHMB`) is preserved untouched; zero duplicate scripts.
 - Because `loc.digital` stays in **DNS Only** mode, Cloudflare does not auto-inject a second beacon.
 
 ### 5.2 Cloudflare Turnstile Evaluation
-- **Audit finding:** `loc.digital` currently has **no server-submitted contact or booking forms** (`about.astro` and `services.astro` use `mailto:hi@loc.digital` and social links; `FormulaCalculator.astro` is a client-side calculator).
+- **Audit finding:** `loc.digital` currently has **no server-submitted contact or booking forms** (the About and Services pages use `mailto:hi@loc.digital` and social links; the Growth `FormulaCalculator` is a client-side calculator).
 - No unrequested UI form was added.
 - A production-ready, server-side verifier (`src/lib/security/turnstile.ts`) + unit tests (`src/lib/security/turnstile.test.ts`) is included. When adding a future `/api/contact` or `/api/booking` route:
   1. Create a Turnstile widget (Managed mode) for `loc.digital` in Cloudflare Dashboard.
@@ -200,7 +199,7 @@ Because every uploaded R2 object carries `Cache-Control: public, max-age=3153600
   3. Validate tokens server-side with `verifyTurnstileToken({ token, remoteIp: extractClientIp(request.headers), expectedHostname: "loc.digital", expectedAction: "contact" })` and return `privateJsonResponse(...)`.
 
 ### 5.3 Search Engine & AI Crawler Preservation
-- `public/robots.txt`, `@astrojs/sitemap` (`/sitemap-index.xml`), JSON-LD structured data, canonical URLs, `llms.txt`, and `Accept: text/markdown` content negotiation are fully preserved.
+- `public/robots.txt`, `src/app/sitemap.ts` (`/sitemap.xml`), JSON-LD structured data, canonical URLs, `llms.txt`, and `Accept: text/markdown` content negotiation are fully preserved.
 - In Cloudflare Dashboard -> Security -> Bots:
   - Keep **AI Scrapers and Crawlers** block **OFF** (so AI search/citation crawlers and GEO indexing remain open).
   - Keep **Super Bot Fight Mode / Bot Fight Mode** **OFF** for `assets.loc.digital` so Googlebot-Image, OpenGraph unfurlers, and AI crawlers can fetch images reliably.

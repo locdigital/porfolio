@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
-import { access, readFile, readdir } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { parse } from "parse5";
 
 const SITE_ORIGIN = "https://loc.digital";
-const STATIC_DIR = path.resolve(".vercel/output/static");
-const CONFIG_FILE = path.resolve(".vercel/output/config.json");
+// Audits a running build over HTTP: `pnpm build && pnpm start`, then `pnpm geo:audit`.
+// Point it elsewhere with GEO_AUDIT_URL (e.g. GEO_AUDIT_URL=https://loc.digital).
+const BASE_URL = (process.env.GEO_AUDIT_URL || "http://localhost:3000").replace(/\/$/, "");
+const APP_WINDOW_ROUTES = ["/music/spotify", "/entertainment/netflix"];
 const PHOTOS_DIR = path.resolve("src/content/photos");
 const PROJECTS_DIR = path.resolve("src/content/projects");
 
@@ -53,71 +55,77 @@ function visibleTextOf(node) {
   return children(node).map(visibleTextOf).join(" ");
 }
 
-async function fileExists(targetPath) {
-  try {
-    await access(targetPath);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 function isVerificationHtmlFile(name) {
   return /^(google[0-9a-f]+|BingSiteAuth)\.html$/i.test(name);
 }
 
-async function collectHtmlFiles(dir) {
-  const results = [];
-  for (const entry of await readdir(dir, { withFileTypes: true })) {
-    if (entry.name === "_astro") continue;
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      results.push(...(await collectHtmlFiles(full)));
-    } else if (entry.name.endsWith(".html") && !isVerificationHtmlFile(entry.name)) {
-      results.push(full);
-    }
-  }
-  return results.sort();
+async function get(route, init = {}) {
+  return fetch(`${BASE_URL}${route}`, { redirect: "manual", ...init });
 }
 
-function routeFromHtmlFile(filePath) {
-  const rel = path.relative(STATIC_DIR, filePath).split(path.sep).join("/");
-  if (rel === "index.html") return "/";
-  if (rel === "404.html") return "/404";
-  return `/${rel.replace(/(?:^|\/)index\.html$/, "").replace(/\.html$/, "").replace(/\/$/, "")}`;
+async function getText(route, init) {
+  const res = await get(route, init);
+  return { status: res.status, headers: res.headers, text: res.status < 300 ? await res.text() : "" };
 }
 
-function mdFileForRoute(route) {
-  if (route === "/") return path.join(STATIC_DIR, "index.md");
-  return path.join(STATIC_DIR, `${route.slice(1)}.md`);
+/** Runs `fn` over `items` with a small concurrency limit. */
+async function pool(items, fn, size = 8) {
+  const results = new Array(items.length);
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: size }, async () => {
+      while (next < items.length) {
+        const index = next++;
+        results[index] = await fn(items[index]);
+      }
+    }),
+  );
+  return results;
 }
 
 async function runAudit() {
-  check(await fileExists(STATIC_DIR), `Missing build directory: ${STATIC_DIR}. Run pnpm build first.`);
-  if (failures.length > 0) return;
+  try {
+    await get("/");
+  } catch {
+    check(false, `Cannot reach ${BASE_URL}. Start the site first (pnpm build && pnpm start).`);
+    return;
+  }
 
-  // 1. robots.txt & llms.txt & Vercel config
-  const robotsTxt = await readFile(path.join(STATIC_DIR, "robots.txt"), "utf8");
+  // 1. robots.txt, llms.txt, redirects, Markdown negotiation, private data
+  const robotsTxt = (await getText("/robots.txt")).text;
   check(robotsTxt.includes("User-agent: *"), "robots.txt missing User-agent: *");
   check(robotsTxt.includes("Allow: /"), "robots.txt missing Allow: /");
   check(
-    robotsTxt.includes("Sitemap: https://loc.digital/sitemap-index.xml"),
-    "robots.txt missing exact Sitemap: https://loc.digital/sitemap-index.xml",
+    robotsTxt.includes("Sitemap: https://loc.digital/sitemap.xml"),
+    "robots.txt missing exact Sitemap: https://loc.digital/sitemap.xml",
   );
 
-  const llmsTxt = await readFile(path.join(STATIC_DIR, "llms.txt"), "utf8");
+  const llmsTxt = (await getText("/llms.txt")).text;
   check(llmsTxt.includes("https://loc.digital/growth"), "llms.txt missing /growth hub link");
   check(llmsTxt.includes("https://loc.digital/growth/metrics"), "llms.txt missing /growth/metrics link");
   check(!llmsTxt.includes("current three articles"), "llms.txt still contains outdated 'three articles' text");
 
-  const vercelConfig = JSON.parse(await readFile(CONFIG_FILE, "utf8"));
-  const redirectSources = new Set((vercelConfig.routes || []).filter((r) => r.status === 301 || r.status === 308 || r.status === 302).map((r) => r.src));
-  check(redirectSources.has("/service"), "Vercel config missing /service redirect");
-  check(redirectSources.has("/experience"), "Vercel config missing /experience redirect");
+  const redirectTargets = { "/contact": "/about", "/service": "/services", "/experience": "/about" };
+  const redirectSources = new Set(Object.keys(redirectTargets));
+  for (const [source, target] of Object.entries(redirectTargets)) {
+    const res = await get(source);
+    check(res.status === 308 || res.status === 301, `${source}: expected a permanent redirect, got ${res.status}`);
+    check(new URL(res.headers.get("location") || "", BASE_URL).pathname === target, `${source} must redirect to ${target}`);
+  }
+
+  const negotiated = await getText("/about", { headers: { Accept: "text/markdown" } });
   check(
-    (vercelConfig.routes || []).some((r) => r.dest === "/_agent-content"),
-    "Vercel config missing /_agent-content Markdown negotiation route",
+    negotiated.status === 200 && (negotiated.headers.get("content-type") || "").includes("text/markdown"),
+    "Accept: text/markdown on /about must return Markdown",
   );
+
+  const privateFiles = (await readdir(path.resolve("public/instagram_workflowspace"), { recursive: true }).catch(() => []))
+    .filter((f) => /\.(txt|csv|json)$/i.test(f))
+    .slice(0, 5);
+  for (const file of privateFiles) {
+    const res = await get(`/instagram_workflowspace/${file.split(path.sep).map(encodeURIComponent).join("/")}`);
+    check(res.status === 404, `Private scrape data is publicly served: ${file} (${res.status})`);
+  }
 
   // 2. Load CMS ground truth (unpublished albums + project passwords)
   const unpublishedSlugs = new Set();
@@ -149,12 +157,9 @@ async function runAudit() {
   }
 
   // 3. Sitemap checks
-  const sitemapIndex = await readFile(path.join(STATIC_DIR, "sitemap-index.xml"), "utf8");
-  check(sitemapIndex.includes("https://loc.digital/sitemap-0.xml"), "sitemap-index.xml missing sitemap-0.xml");
-
-  const sitemapXml = await readFile(path.join(STATIC_DIR, "sitemap-0.xml"), "utf8");
+  const sitemapXml = (await getText("/sitemap.xml")).text;
   const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  check(sitemapUrls.length > 0, "sitemap-0.xml contains zero URLs");
+  check(sitemapUrls.length > 0, "sitemap.xml contains zero URLs");
 
   const sitemapPathSet = new Set();
   for (const loc of sitemapUrls) {
@@ -188,29 +193,35 @@ async function runAudit() {
     "/photos",
     "/writing",
     "/gear",
-    "/certificates",
     "/privacy",
   ]) {
     check(sitemapPathSet.has(expectedRoute), `Sitemap missing expected core route: ${expectedRoute}`);
   }
 
-  // 4. Inspect every built HTML file
-  const htmlFiles = await collectHtmlFiles(STATIC_DIR);
-  const builtRoutes = new Set(htmlFiles.map(routeFromHtmlFile));
+  // 4. Inspect every sitemap page, the app windows and the 404 page
+  const pageRoutes = [...sitemapPathSet, ...APP_WINDOW_ROUTES, "/404"];
+  const fetched = await pool(pageRoutes, async (route) => {
+    const res = await getText(route === "/404" ? "/__geo-audit-missing-page" : route);
+    return { route, ...res };
+  });
+  const builtRoutes = new Set(fetched.filter((p) => p.status === 200).map((p) => p.route));
   const inboundLinks = new Map();
+  const linkTargets = new Map();
+
+  for (const page of fetched) {
+    const expected = page.route === "/404" ? 404 : 200;
+    check(page.status === expected, `${page.route}: expected HTTP ${expected}, got ${page.status}`);
+  }
 
   for (const draftSlug of unpublishedSlugs) {
-    check(
-      !builtRoutes.has(`/photos/${draftSlug}`),
-      `Unpublished draft album should not be publicly generated: /photos/${draftSlug}`,
-    );
+    const res = await get(`/photos/${draftSlug}`);
+    check(res.status === 404, `Unpublished draft album should not be publicly generated: /photos/${draftSlug}`);
   }
 
   const pageReports = new Map();
 
-  for (const filePath of htmlFiles) {
-    const route = routeFromHtmlFile(filePath);
-    const html = await readFile(filePath, "utf8");
+  for (const { route, text: html } of fetched) {
+    if (!html) continue;
     const doc = parse(html);
 
     // Check secrets/passwords never leaked
@@ -237,11 +248,10 @@ async function runAudit() {
     const canonicals = findAll(doc, (n) => n.tagName === "link" && attr(n, "rel") === "canonical");
     const ldScripts = findAll(doc, (n) => n.tagName === "script" && attr(n, "type") === "application/ld+json");
 
-    const isAppWindow = ["/music/spotify", "/entertainment/netflix", "/color-lab/nikon-recipes"].includes(route);
+    const isAppWindow = APP_WINDOW_ROUTES.includes(route);
     if (isAppWindow) {
       check(robotsContent.includes("noindex"), `${route}: application window must remain noindex`);
       check(!sitemapPathSet.has(route), `${route}: noindex application window listed in sitemap`);
-      check(html.includes('component-export="DesktopShell"'), `${route}: missing desktop application shell`);
     } else if (route === "/404") {
       check(robotsContent.includes("noindex"), "/404 must contain noindex in meta robots");
       check(canonicals.length === 0, "/404 must not emit a <link rel='canonical'>");
@@ -257,7 +267,8 @@ async function runAudit() {
 
       const mdAlternate = findAll(doc, (n) => n.tagName === "link" && attr(n, "type") === "text/markdown");
       check(mdAlternate.length === 1, `${route}: missing Markdown alternate link`);
-      check(await fileExists(mdFileForRoute(route)), `${route}: missing generated Markdown file`);
+      const md = await get(`${route === "/" ? "/index" : route}.md`);
+      check(md.status === 200, `${route}: Markdown version returned HTTP ${md.status}`);
 
       const ogTitle = metas.find((m) => attr(m, "property") === "og:title");
       const ogDesc = metas.find((m) => attr(m, "property") === "og:description");
@@ -324,9 +335,11 @@ async function runAudit() {
       }
       const cleanHref = href.split("#")[0].split("?")[0];
       const normHref = cleanHref === "/" ? "/" : cleanHref.replace(/\/+$/, "");
-      if (normHref.startsWith("/_astro/") || normHref.startsWith("/assets/") || normHref.endsWith(".pdf")) continue;
-      const targetExists = builtRoutes.has(normHref) || redirectSources.has(normHref);
-      check(targetExists, `${route}: broken internal link "${href}"`);
+      if (normHref.startsWith("/_next/") || normHref.startsWith("/assets/") || normHref.endsWith(".pdf")) continue;
+      if (!builtRoutes.has(normHref) && !redirectSources.has(normHref)) {
+        if (!linkTargets.has(normHref)) linkTargets.set(normHref, new Set());
+        linkTargets.get(normHref).add(route);
+      }
       if (route !== "/404" && normHref !== route) {
         inboundLinks.set(normHref, (inboundLinks.get(normHref) || 0) + 1);
       }
@@ -345,6 +358,14 @@ async function runAudit() {
       }
     }
   }
+
+  // Links to pages outside the sitemap must still resolve.
+  const unknownTargets = [...linkTargets.keys()];
+  const statuses = await pool(unknownTargets, async (href) => (await get(href)).status);
+  unknownTargets.forEach((href, index) => {
+    const from = [...linkTargets.get(href)].slice(0, 3).join(", ");
+    check(statuses[index] < 400, `${from}: broken internal link "${href}" (HTTP ${statuses[index]})`);
+  });
 
   // 5. Orphan page check (every sitemap route except / must have >= 1 inbound link)
   for (const locPath of sitemapPathSet) {
@@ -367,19 +388,18 @@ async function runAudit() {
   check(pageReports.get("/photos/trang-an")?.types.has("ImageGallery"), "/photos/trang-an missing ImageGallery schema");
   check(pageReports.get("/photos/trang-an")?.types.has("Place"), "/photos/trang-an missing Place schema");
   check(pageReports.get("/photos/trang-an")?.types.has("ImageObject"), "/photos/trang-an missing ImageObject schema");
-  check(vercelConfig.routes.some((route) => route.src === "/contact" && route.status === 301 && route.headers?.Location === "/about"), "/contact must redirect to /about");
 
   // 7. Photo-flip Markdown + HTML discoverability check
   for (const [slug, sample] of samplePhotoStories.entries()) {
-    const photoHtml = await readFile(path.join(STATIC_DIR, "photos", slug, "index.html"), "utf8");
-    const photoMd = await readFile(path.join(STATIC_DIR, "photos", `${slug}.md`), "utf8");
+    const photoHtml = (await getText(`/photos/${slug}`)).text;
+    const photoMd = (await getText(`/photos/${slug}.md`)).text;
     check(photoHtml.includes(sample.story.slice(0, 40)), `/photos/${slug} HTML missing photo story text`);
     check(photoMd.includes(sample.title), `/photos/${slug}.md missing photo title "${sample.title}"`);
     check(photoMd.includes(sample.story.slice(0, 40)), `/photos/${slug}.md missing photo story text`);
   }
 
   // 8. /gear visibility without JS
-  const gearHtml = await readFile(path.join(STATIC_DIR, "gear/index.html"), "utf8");
+  const gearHtml = (await getText("/gear")).text;
   check(
     !gearHtml.includes(".gear-masonry:not([data-gear-shuffled=\"1\"]){visibility:hidden}"),
     "/gear CSS hides catalog when html.js is absent",
@@ -389,7 +409,7 @@ async function runAudit() {
 
 await runAudit();
 
-console.log(`[geo:audit] Passed ${checksPassed} checks; ${warnings.length} warnings; ${failures.length} failures.`);
+console.log(`[geo:audit] ${BASE_URL}: passed ${checksPassed} checks; ${warnings.length} warnings; ${failures.length} failures.`);
 for (const w of warnings) console.warn(`  WARN: ${w}`);
 for (const f of failures) console.error(`  FAIL: ${f}`);
 

@@ -5,7 +5,6 @@ node_modules/
 # Build outputs and framework cache
 .cache/
 dist/
-.astro/
 .vercel/
 .next/
 tsconfig.tsbuildinfo

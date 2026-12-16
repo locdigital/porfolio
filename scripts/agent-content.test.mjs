@@ -39,7 +39,7 @@ test('Markdown extracts PixelFlipPhoto image, title, capture metadata, and story
     <h1>Tràng An</h1>
     <figure class="pixel-photo" data-pixel-photo data-flipped="false">
       <button type="button" data-flip-control>
-        <span class="pixel-photo__front"><img src="/_astro/test.webp" alt="Limestone Pinnacle — Tràng An"></span>
+        <span class="pixel-photo__front"><img src="/_next/static/media/test.webp" alt="Limestone Pinnacle — Tràng An"></span>
         <span class="pixel-photo__back" aria-hidden="true">
           <span class="pixel-photo__archive">Photo notes</span>
           <span class="pixel-photo__back-title" data-flip-title>Limestone Pinnacle on Still Water</span>
@@ -54,7 +54,7 @@ test('Markdown extracts PixelFlipPhoto image, title, capture metadata, and story
     </figure>
     <footer class="workspace-doc-footer"><a href="/privacy">Privacy</a></footer>
   </main></body>`, 'https://loc.digital/photos/trang-an');
-  assert.match(markdown, /!\[Limestone Pinnacle — Tràng An\]\(https:\/\/loc\.digital\/_astro\/test\.webp\)/);
+  assert.match(markdown, /!\[Limestone Pinnacle — Tràng An\]\(https:\/\/loc\.digital\/_next\/static\/media\/test\.webp\)/);
   assert.match(markdown, /\*\*Limestone Pinnacle on Still Water\*\*/);
   assert.match(markdown, /Date: 18\/10\/2025/);
   assert.match(markdown, /Every dip of an oar echoed against the limestone wall\./);

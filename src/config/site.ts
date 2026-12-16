@@ -43,7 +43,7 @@ export const CACHE_CONTROL = {
   immutableAsset: "public, max-age=31536000, immutable",
   /** Mutable non-hashed static files (favicons, manifests, unversioned files) */
   mutableAsset: "public, max-age=3600, stale-while-revalidate=86400",
-  /** Build-time public JSON feeds (/api/photos.json, /api/photos-widget.json, /api/search-index.json) */
+  /** Build-time public JSON feeds (/api/photos.json, /api/photos-widget.json, /api/notes.json) */
   staticApiSwr: "public, max-age=3600, stale-while-revalidate=86400",
   /** HTML documents served from Vercel CDN */
   htmlDocument: "public, max-age=0, must-revalidate",
