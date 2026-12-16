@@ -182,6 +182,36 @@
       "location": "Perfume River, Huế",
       "capturedAt": "2026-04-25T16:48:00+07:00",
       "capturedTimeZone": "Asia/Ho_Chi_Minh"
+    },
+    {
+      "id": "hue-08",
+      "src": "/assets/photos/hue/hue-08.webp",
+      "alt": "The Ngọ Môn gate of the Huế Imperial City under a grey, cloudy sky",
+      "width": 2048,
+      "height": 1365,
+      "caption": "",
+      "order": 8,
+      "isCover": false,
+      "title": "Ngọ Môn Under Heavy Skies",
+      "story": "The Meridian Gate stands on its massive stone base under a heavy sky, visitors tiny beneath the tiered roofs of the pavilion above.",
+      "location": "Ngọ Môn, Huế Imperial City",
+      "capturedAt": "2026-04-26T10:04:51+07:00",
+      "capturedTimeZone": "Asia/Ho_Chi_Minh"
+    },
+    {
+      "id": "hue-09",
+      "src": "/assets/photos/hue/hue-09.webp",
+      "alt": "Tiered orange-tiled roofs of a wooden pavilion in the Huế Imperial City against a blue sky",
+      "width": 2048,
+      "height": 1365,
+      "caption": "",
+      "order": 9,
+      "isCover": false,
+      "title": "Tiered Pavilion Roofs",
+      "story": "Orange glazed tiles step up in tiers to a carved wooden crown, the old pavilion framed by trees against a clear midday sky.",
+      "location": "Huế Imperial City",
+      "capturedAt": "2026-04-26T11:47:09+07:00",
+      "capturedTimeZone": "Asia/Ho_Chi_Minh"
     }
   ],
   "googleMapsUrl": "",

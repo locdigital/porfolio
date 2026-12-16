@@ -272,6 +272,21 @@
       "location": "Hội An",
       "capturedAt": "2026-04-23T11:35:00+07:00",
       "capturedTimeZone": "Asia/Ho_Chi_Minh"
+    },
+    {
+      "id": "hoi-an-14",
+      "src": "/assets/photos/hoi-an/hoi-an-14.webp",
+      "alt": "Mossy tiled roofs and yellow walls of Hội An old town under a blue sky",
+      "width": 2048,
+      "height": 1365,
+      "caption": "",
+      "order": 14,
+      "isCover": false,
+      "title": "Over the Old Town Rooftops",
+      "story": "From above, the old town is a patchwork of mossy tiled roofs and ochre walls, broken up by the dark green of tall trees.",
+      "location": "Hội An Ancient Town",
+      "capturedAt": "2026-04-25T07:58:53+07:00",
+      "capturedTimeZone": "Asia/Ho_Chi_Minh"
     }
   ],
   "googleMapsUrl": "",

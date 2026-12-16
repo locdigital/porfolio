@@ -317,6 +317,21 @@
       "location": "Đà Nẵng",
       "capturedAt": "2026-04-21T16:50:00+07:00",
       "capturedTimeZone": "Asia/Ho_Chi_Minh"
+    },
+    {
+      "id": "da-nang-17",
+      "src": "/assets/photos/da-nang/da-nang-17.webp",
+      "alt": "Two palm trees on Mỹ Khê Beach looking across the waves to the Sơn Trà peninsula, Đà Nẵng",
+      "width": 2048,
+      "height": 1365,
+      "caption": "",
+      "order": 17,
+      "isCover": false,
+      "title": "Palms on Mỹ Khê Beach",
+      "story": "Two wind-worn palms frame the beach as the surf rolls in, the green ridge of Sơn Trà running out to sea with a small white statue on its slope.",
+      "location": "Mỹ Khê Beach, Đà Nẵng",
+      "capturedAt": "2026-04-23T14:45:17+07:00",
+      "capturedTimeZone": "Asia/Ho_Chi_Minh"
     }
   ],
   "googleMapsUrl": "",
