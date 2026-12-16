@@ -618,6 +618,34 @@
       "location": "Kuala Lumpur International Airport",
       "capturedAt": "2026-12-31T16:35:00+08:00",
       "capturedTimeZone": "Asia/Kuala_Lumpur"
+    },
+    {
+      "id": "kuala-lumpur-37",
+      "src": "/assets/photos/kuala-lumpur/kuala-lumpur-37.webp",
+      "alt": "Crown of a Petronas Tower lit against the night sky — Kuala Lumpur",
+      "width": 1067,
+      "height": 1600,
+      "caption": "",
+      "order": 37,
+      "isCover": false,
+      "title": "Petronas Crown at Night",
+      "story": "The steel crown of one Petronas Tower glows in tiers of light, its spire cutting into a black sky.",
+      "location": "Petronas Twin Towers",
+      "capturedAt": "2026-09-18T20:29:56+07:00"
+    },
+    {
+      "id": "kuala-lumpur-38",
+      "src": "/assets/photos/kuala-lumpur/kuala-lumpur-38.webp",
+      "alt": "Merdeka 118 outlined in lights beside an office tower at night — Kuala Lumpur",
+      "width": 1067,
+      "height": 1600,
+      "caption": "",
+      "order": 38,
+      "isCover": false,
+      "title": "Merdeka 118 After Dark",
+      "story": "The faceted outline of Merdeka 118 traces up into the dark, its Maybank crown lit beside a quieter glass tower.",
+      "location": "Merdeka 118",
+      "capturedAt": "2026-09-19T22:37:50+07:00"
     }
   ]
 }
