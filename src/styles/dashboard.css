@@ -1050,7 +1050,7 @@ abbr {
   padding: 7px 10px;
   border-radius: var(--radius-control);
   font-family: var(--font-family-base);
-  font-size: var(--text-body);
+  font-size: var(--text-body-sm);
   font-weight: var(--font-weight-regular);
   color: var(--dash-text);
   -webkit-tap-highlight-color: transparent;

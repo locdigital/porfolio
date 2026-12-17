@@ -3,7 +3,6 @@ import { getPhotoLocations } from "../../lib/content";
 import { optimizePhotos } from "../../lib/photo-assets";
 import { resolveAssetUrl } from "../../lib/assets";
 import { getLocationEditorial } from "../../data/location-stories";
-import { Camera, PhosphorIcon } from "../icons/phosphor";
 import Heroicon from "../icons/Heroicon";
 import PixelFlipPhoto from "../ui/PixelFlipPhoto";
 import FinderFolderIcon from "./FinderFolderIcon";
@@ -272,58 +271,6 @@ const wouldReturnDisplay = location.wouldReturn
         </div>
       )}
 
-      <div className="editorial-columns-grid" data-scope-rtn5n72f="">
-        {((location.suitableFor && location.suitableFor.length > 0) ||
-          (location.notFor && location.notFor.length > 0)) && (
-          <div className="editorial-col" data-scope-rtn5n72f="">
-            <h3 className="item-title editorial-col-title" data-scope-rtn5n72f="">{detailUi.whoItSuits}</h3>
-            {location.suitableFor && location.suitableFor.length > 0 && (
-              <div className="field-tags-row" aria-label={detailUi.whoItSuits} data-scope-rtn5n72f="">
-                {location.suitableFor.map((tag: string, __key: number) => (
-                  <span key={__key} className="dash-tag" data-scope-rtn5n72f="">{tag}</span>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-
-        {((location.travelTips && location.travelTips.length > 0) ||
-          location.weatherNote ||
-          (location.transportation && location.transportation.length > 0) ||
-          (location.localTransport && location.localTransport.length > 0) ||
-          location.crowdLevel ||
-          location.travelDifficulty) && (
-          <div className="editorial-col" data-scope-rtn5n72f="">
-            <h3 className="item-title editorial-col-title" data-scope-rtn5n72f="">{detailUi.practicalLogistics}</h3>
-            <ul className="editorial-list" data-scope-rtn5n72f="">
-              {location.transportation && location.transportation.length > 0 && (
-                <li data-scope-rtn5n72f="">
-                  <span className="dash-bullet" aria-hidden="true" data-scope-rtn5n72f="" />
-                  <span data-scope-rtn5n72f=""><strong data-scope-rtn5n72f="">{detailUi.gettingThere}</strong> {location.transportation.join(", ")}</span>
-                </li>
-              )}
-              {location.localTransport && location.localTransport.length > 0 && (
-                <li data-scope-rtn5n72f="">
-                  <span className="dash-bullet" aria-hidden="true" data-scope-rtn5n72f="" />
-                  <span data-scope-rtn5n72f=""><strong data-scope-rtn5n72f="">{detailUi.gettingAround}</strong> {location.localTransport.join(", ")}</span>
-                </li>
-              )}
-              {location.bestTimeOfDay && location.bestTimeOfDay.length > 0 && (
-                <li data-scope-rtn5n72f="">
-                  <span className="dash-bullet" aria-hidden="true" data-scope-rtn5n72f="" />
-                  <span data-scope-rtn5n72f=""><strong data-scope-rtn5n72f="">{detailUi.bestLightTiming}</strong> {location.bestTimeOfDay.join(", ")}</span>
-                </li>
-              )}
-              {location.travelTips && location.travelTips.map((tip: string, __key: number) => (
-                <li key={__key} data-scope-rtn5n72f="">
-                  <span className="dash-bullet" aria-hidden="true" data-scope-rtn5n72f="" />
-                  <span data-scope-rtn5n72f="">{tip}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
     </section>
   )}
 
@@ -346,44 +293,6 @@ const wouldReturnDisplay = location.wouldReturn
       </article>
 
       
-      
-
-      
-      <div className="editorial-columns-grid" data-scope-rtn5n72f="">
-        {editorial.highlights && editorial.highlights.length > 0 && (
-          <div className="editorial-col" data-scope-rtn5n72f="">
-            <h3 className="item-title editorial-col-title" data-scope-rtn5n72f="">
-              <PhosphorIcon name="compass" size={16} weight="light" className="editorial-col-icon" aria-hidden="true" />
-              <span data-scope-rtn5n72f="">{detailUi.highlightsHeading}</span>
-            </h3>
-            <ul className="editorial-list" data-scope-rtn5n72f="">
-              {editorial.highlights.map((item, __key: number) => (
-                <li key={__key} data-scope-rtn5n72f="">
-                  <span className="dash-bullet" aria-hidden="true" data-scope-rtn5n72f="" />
-                  <span data-scope-rtn5n72f="">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {editorial.photographyTips && editorial.photographyTips.length > 0 && (
-          <div className="editorial-col" data-scope-rtn5n72f="">
-            <h3 className="item-title editorial-col-title" data-scope-rtn5n72f="">
-              <Camera size={16} weight="light" className="editorial-col-icon" aria-hidden="true" />
-              <span data-scope-rtn5n72f="">{detailUi.photoTipsHeading}</span>
-            </h3>
-            <ul className="editorial-list" data-scope-rtn5n72f="">
-              {editorial.photographyTips.map((tip, __key: number) => (
-                <li key={__key} data-scope-rtn5n72f="">
-                  <span className="dash-bullet" aria-hidden="true" data-scope-rtn5n72f="" />
-                  <span data-scope-rtn5n72f="">{tip}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
 
       
     </section>

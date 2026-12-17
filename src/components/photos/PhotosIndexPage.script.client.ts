@@ -767,7 +767,11 @@
         resetMasonry(baseMatched);
       }
 
-      if (emptyEl) emptyEl.hidden = visibleCount > 0;
+      const noResults = visibleCount === 0;
+      if (emptyEl) emptyEl.hidden = !noResults;
+      // When nothing matches, keep only the "No photos match" line: hide the reset button and footer.
+      if (resetBtn) resetBtn.hidden = true;
+      if (footerEl) footerEl.hidden = noResults;
 
       const navLabels: Record<string, string> = {
         library:

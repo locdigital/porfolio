@@ -77,6 +77,10 @@ const enhancedLocations = await Promise.all(
       capturedAt: p.capturedAt,
     }));
 
+    // Representative image = the album's cover (heroImage / isCover), not simply the lowest-order photo.
+    const coverSrc = loc.heroImage?.src || rawHero;
+    const coverIndex = Math.max(0, sampleSource.findIndex((p) => p.src === coverSrc));
+
     const optimizedSample = await optimizePhotos(sampleSource, {
       previewWidth: 480,
       previewWidths: [320, 480, 768],
@@ -126,6 +130,7 @@ const enhancedLocations = await Promise.all(
       displayHeadline,
       displaySeoDescription,
       photoCount,
+      coverIndex,
       updatedTimestamp: fallbackTs,
       capturedTimestamp: firstCapturedTs,
       dateLabel: locDateLabel,
@@ -152,7 +157,7 @@ const enhancedLocations = await Promise.all(
           dateLabel: photoTs ? formatMonthLabel(photoTs) : archiveFallbackLabel,
           yearLabel: ARCHIVE_YEAR_LABEL,
           dayLabel: photoTs ? formatDayLabel(photoTs) : "",
-          featured: idx === 0,
+          featured: idx === coverIndex,
           normSearch: normalizeSearchServer(rawSearch),
         };
       }),
@@ -164,8 +169,14 @@ type GridPhoto = (typeof enhancedLocations)[number]["samplePhotos"][number];
 
 const allGridPhotos: GridPhoto[] = [];
 const maxAlbumPhotos = Math.max(0, ...enhancedLocations.map((loc) => loc.samplePhotos.length));
+// Lead with one representative (cover) photo per location, then round-robin the rest.
+for (const loc of enhancedLocations) {
+  const cover = loc.samplePhotos[loc.coverIndex] ?? loc.samplePhotos[0];
+  if (cover) allGridPhotos.push(cover);
+}
 for (let i = 0; i < maxAlbumPhotos; i++) {
   for (const loc of enhancedLocations) {
+    if (i === loc.coverIndex) continue;
     const p = loc.samplePhotos[i];
     if (p) allGridPhotos.push(p);
   }
@@ -195,7 +206,6 @@ const compactPhotosPayload = allGridPhotos.map((photo) => ({
   q: photo.normSearch,
 }));
 
-const totalPhotos = enhancedLocations.reduce((sum, loc) => sum + loc.photoCount, 0);
 const availableRegions = PHOTO_REGION_ORDER.filter((r) =>
   enhancedLocations.some((l) => l.region === r),
 );
@@ -475,7 +485,6 @@ const scriptI18n = {
               <A key={__key} className="glass-folder-item" href={`${photosBasePath}/${loc.slug}`} data-region={loc.region} data-search={normalizeSearchServer(`${loc.displayName} ${loc.region} ${loc.displayRegion} ${loc.displayCountry} ${loc.displayHeadline} ${loc.slug}`)} data-href={`${photosBasePath}/${loc.slug}`} data-scope-jzwtrvud="">
                 <FinderFolderIcon className="glass-folder-icon" />
                 <span className="finder-folder-name" data-scope-jzwtrvud="">{loc.displayName}</span>
-                <span className="finder-folder-meta" data-scope-jzwtrvud="">{photosUi.albumMeta(loc.photoCount, loc.displayRegion)}</span>
               </A>
             ))}
           </div>
@@ -521,10 +530,8 @@ const scriptI18n = {
         </div>
 
         
-        <footer className="mp-footer" aria-label={photosUi.pageTitle} data-scope-jzwtrvud="">
-          <strong id="mp-footer-count" data-scope-jzwtrvud="">{photosUi.footerSummary(totalPhotos, locations.length)}</strong>
-          <span data-scope-jzwtrvud="">{photosUi.footerGear}</span>
-        </footer>
+        {/* Empty bottom spacer: keeps the last row clear of the mobile dock. */}
+        <div className="mp-footer" aria-hidden="true" data-scope-jzwtrvud="" />
       </section>
     </div>
 
