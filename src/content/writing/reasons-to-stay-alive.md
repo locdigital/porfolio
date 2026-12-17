@@ -9,9 +9,11 @@ draft: false
 linkable: false
 vibe: "morning-peach"
 lang: "en"
-thumbnail:
-  pexelsUrl: "https://www.pexels.com/photo/sunlight-shining-through-the-window-curtains-8353689/"
-  alt: "Soft morning sunlight shining through window curtains in a dark room"
+coverImage:
+  src: "/images/writing/reasons-to-stay-alive.webp"
+  alt: "Dawn light breaking through heavy clouds over the sea in Quy Nhon"
+  width: 1920
+  height: 1080
 ---
 
 When you are inside a dark stretch, the hardest part isn't just the weight of the day itself—it is how convincing that weight becomes. A bad season has a way of editing your memory and your imagination at the same time, until it feels like things have always been this heavy and will stay that way forever.

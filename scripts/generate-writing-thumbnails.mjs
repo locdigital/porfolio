@@ -71,10 +71,11 @@ const POSTS = [
   },
   {
     slug: "reasons-to-stay-alive",
-    source: "public/assets/photos/malacca/malacca-07.webp",
+    source: "public/assets/photos/quy-nhon/quy-nhon-10.webp",
     line1: "REASONS TO",
     line2: "STAY ALIVE",
-    alt: "Cinematic thumbnail for Reasons to Stay Alive featuring Melaka Straits Mosque at blue hour",
+    overlay: false,
+    alt: "Dawn light breaking through heavy clouds over the sea in Quy Nhon",
   },
   {
     slug: "work-smarter-not-harder",
@@ -82,6 +83,15 @@ const POSTS = [
     line1: "WORK SMARTER",
     line2: "NOT HARDER",
     alt: "Cinematic thumbnail for Work Smarter, Not Harder featuring dusk over the river in My Tho",
+  },
+  {
+    slug: "kieu-gi-cung-vui-di",
+    source: "public/assets/photos/vung-tau/vung-tau-04.webp",
+    line1: "EITHER WAY,",
+    line2: "IT'S A WIN",
+    // Photo only, no headline bars (requested for this post).
+    overlay: false,
+    alt: "Waves rolling onto the beach in Vung Tau",
   },
 ];
 
@@ -183,13 +193,13 @@ async function main() {
   for (const post of targets) {
     const srcPath = path.resolve(post.source);
     const outPath = path.join(outDir, `${post.slug}.webp`);
-    const svgBuffer = Buffer.from(buildOverlaySvg(post));
+    const layers = post.overlay === false ? [] : [{ input: Buffer.from(buildOverlaySvg(post)), top: 0, left: 0 }];
 
     await sharp(srcPath)
       .resize(WIDTH, HEIGHT, { fit: "cover", position: "attention" })
       .modulate({ brightness: 0.96, saturation: 1.06 })
       .linear(1.06, -6)
-      .composite([{ input: svgBuffer, top: 0, left: 0 }])
+      .composite(layers)
       .webp({ quality: 90 })
       .toFile(outPath);
 
