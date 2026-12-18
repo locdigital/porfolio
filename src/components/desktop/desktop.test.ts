@@ -381,8 +381,8 @@ describe("Curated mini-app datasets", () => {
     }
   });
 
-  it("seeds 17 Spotify tracks with valid track IDs, full-length YouTube IDs, and durations", () => {
-    expect(SPOTIFY_TRACKS).toHaveLength(17);
+  it("seeds 19 Spotify tracks with valid track IDs, full-length YouTube IDs, and durations", () => {
+    expect(SPOTIFY_TRACKS).toHaveLength(19);
     for (const track of SPOTIFY_TRACKS) {
       expect(track.spotifyTrackId).toMatch(/^[A-Za-z0-9]{22}$/);
       expect(track.spotifyUrl).toBe(`https://open.spotify.com/track/${track.spotifyTrackId}`);

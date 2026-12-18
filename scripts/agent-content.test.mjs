@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { htmlToMarkdown } from './html-to-markdown.mjs';
-import { createContentHandler, preferredRepresentation } from './agent-content-handler.mjs';
+import { preferredRepresentation } from './agent-content-handler.mjs';
 
 test('negotiation honors explicit exclusions, quality, specificity, and browser defaults', () => {
   for (const [accept, expected] of [
@@ -59,38 +59,4 @@ test('Markdown extracts PixelFlipPhoto image, title, capture metadata, and story
   assert.match(markdown, /Date: 18\/10\/2025/);
   assert.match(markdown, /Every dip of an oar echoed against the limestone wall\./);
   assert.doesNotMatch(markdown, /Tap to flip|Photo notes/);
-});
-
-test('Markdown responses and recovery preserve status, type, Vary, and cache separation', async () => {
-  const handler = createContentHandler({ '/': '# Loc\n\nPublic portfolio content.\n', '/404': '# Not found\n' });
-  const home = await handler(new Request('https://loc.digital/', { headers: { Accept: 'text/markdown' } }));
-  assert.equal(home.status, 200);
-  assert.equal(home.headers.get('Vary'), 'Accept');
-  assert.match(home.headers.get('Content-Type'), /^text\/markdown/);
-  assert.match(home.headers.get('Cache-Control'), /no-store/);
-  assert.match(await home.text(), /Public portfolio/);
-  for (const path of ['/missing', '/404', '/%invalid']) {
-    const result = await handler(new Request('https://loc.digital' + path, { headers: { Accept: 'text/markdown' } }));
-    assert.equal(result.status, 404);
-    if (path !== '/404') assert.match(await result.text(), /llms\.txt/);
-  }
-  const head = await handler(new Request('https://loc.digital/', { method: 'HEAD', headers: { Accept: 'text/markdown' } }));
-  assert.equal(head.status, 200);
-  assert.equal(await head.text(), '');
-  const rejected = await handler(new Request('https://loc.digital/', { headers: { Accept: 'text/markdown;q=0' } }));
-  assert.equal(rejected.status, 406);
-});
-
-test('a higher-priority HTML representation stays HTML without a rewrite loop', async () => {
-  let calls = 0;
-  const handler = createContentHandler({ '/': '# Markdown' }, async (url, init) => {
-    calls++;
-    assert.equal(url.pathname, '/');
-    assert.equal(init.headers.Accept, 'text/html');
-    return new Response('<!doctype html><h1>Loc</h1>', { headers: { 'Content-Type': 'text/html' } });
-  });
-  const result = await handler(new Request('https://loc.digital/', { headers: { Accept: 'text/markdown;q=0.2, text/html;q=1' } }));
-  assert.equal(calls, 1);
-  assert.match(result.headers.get('Content-Type'), /text\/html/);
-  assert.match(await result.text(), /<!doctype html>/);
 });

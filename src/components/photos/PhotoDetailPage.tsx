@@ -56,7 +56,7 @@ const photos = await optimizePhotos(sourcePhotos, {
 
 const seoTitle = location.seoTitle
   ? `${location.seoTitle} — Phuc Loc Nguyen`
-  : `${locationTitle} — Travel Journal & Photography | Phuc Loc Nguyen`;
+  : `${locationTitle} Travel Journal & Photography — Phuc Loc Nguyen`;
 
 const seoDescription =
   location.seoDescription ||

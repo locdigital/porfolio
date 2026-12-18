@@ -373,7 +373,7 @@ export const UI_COPY: UiCopy = {
   },
   photosUi: {
     pageTitle: "Photos",
-    seoTitle: "Photos — Photography",
+    seoTitle: "Photography & Travel Journals — Phuc Loc Nguyen",
     seoDescription: (count) =>
       `First-hand travel photography and field notes across ${count} destinations in Vietnam and Southeast Asia: mountain passes, karst rivers, coastal towns, and street scenes.`,
     toolbarAria: "Photos toolbar",

@@ -32,7 +32,7 @@ Cite the canonical page URL (`https://loc.digital/...`, without trailing slashes
 
 ## Discovery
 
-- [Sitemap](https://loc.digital/sitemap-index.xml): Canonical public URLs with real content modification timestamps where supported.
+- [Sitemap](https://loc.digital/sitemap.xml): Canonical public URLs with real content modification timestamps where supported.
 - [Robots](https://loc.digital/robots.txt): Public crawl policy.
 
 ## Contact and verified profiles
