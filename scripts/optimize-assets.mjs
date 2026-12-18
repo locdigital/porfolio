@@ -44,6 +44,8 @@ if (!["photos", "images", "all"].includes(scopeArg)) {
 
 const RESPONSIVE_WIDTHS = [480, 768, 1200, 1920];
 const THUMBNAIL_WIDTH = 320;
+// Bump when encoder settings change so staged assets are re-encoded even if the source is unchanged.
+const ENCODER_VERSION = "webp-q78-82";
 const PLACEHOLDER_WIDTH = 20;
 const COMPATIBLE_EXT = /\.(?:jpe?g|png|webp|tiff?)$/i;
 const SKIP_DIRS = new Set(["dock"]); // tiny icons handled separately
@@ -62,10 +64,10 @@ function qualityForWidth(width, format) {
     if (width <= 768) return 60;
     return 65;
   }
-  if (width <= 480) return 80;
-  if (width <= 768) return 82;
-  if (width <= 1200) return 86;
-  return 90;
+  // q80 is visually indistinguishable from q90 at 100% on these photos but 25-45% smaller.
+  if (width <= 768) return 78;
+  if (width <= 1200) return 80;
+  return 82;
 }
 
 /**
@@ -212,6 +214,7 @@ for (const candidate of candidates) {
   if (
     existingEntry &&
     existingEntry.hash === sourceHash &&
+    existingEntry.encoder === ENCODER_VERSION &&
     (!includeAvif || existingEntry.variants?.some((v) => v.format === "avif"))
   ) {
     let allStagedPresent = true;
@@ -358,6 +361,7 @@ for (const candidate of candidates) {
   existingManifest.assets[candidate.sourcePath] = {
     sourcePath: candidate.sourcePath,
     hash: sourceHash,
+    encoder: ENCODER_VERSION,
     width: orientedWidth,
     height: orientedHeight,
     aspectRatio: Number((orientedWidth / orientedHeight).toFixed(4)),

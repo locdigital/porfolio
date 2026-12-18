@@ -127,7 +127,10 @@ let pendingBytes = 0;
 
 for (const entry of selectedEntries) {
   const existing = currentR2Manifest.assets?.[entry.sourcePath];
-  if (existing && existing.hash === entry.hash && existing.verifiedAt) {
+  const objectKeys = (item) =>
+    [...(item?.variants || []), ...(item?.thumbnail ? [item.thumbnail] : [])].map((obj) => obj.key).sort().join("|");
+  // Same source but re-encoded variants (new keys) still need uploading.
+  if (existing && existing.hash === entry.hash && existing.verifiedAt && objectKeys(existing) === objectKeys(entry)) {
     alreadyMigrated++;
     continue;
   }
