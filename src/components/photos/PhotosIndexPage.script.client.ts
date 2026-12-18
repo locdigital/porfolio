@@ -46,9 +46,29 @@
     regionLabels: Record<string, string>;
   }
 
+  // The full grid list lives in /api/photos-index.json (see PhotosIndexPage): the first
+  // photos are already in the HTML, so the page is usable while the rest loads.
+  async function loadPhotos(url: string | undefined, signal: AbortSignal): Promise<CompactPhoto[]> {
+    if (!url) return [];
+    try {
+      const response = await fetch(url, { signal });
+      if (!response.ok) return [];
+      const data: unknown = await response.json();
+      return Array.isArray(data) ? (data as CompactPhoto[]) : [];
+    } catch {
+      return [];
+    }
+  }
+
   onPageLoad((signal) => {
     const app = document.getElementById("mp-app");
     if (!app) return;
+    void loadPhotos(app.dataset.photosSrc, signal).then((allPhotos) => {
+      if (!signal.aborted && app.isConnected) setupPhotosApp(app, allPhotos, signal);
+    });
+  });
+
+  function setupPhotosApp(app: HTMLElement, allPhotos: CompactPhoto[], signal: AbortSignal) {
 
     let i18n: PhotosScriptI18n = {
       basePath: "/photos",
@@ -74,14 +94,6 @@
     try {
       if (app.dataset.photosI18n) {
         i18n = { ...i18n, ...(JSON.parse(app.dataset.photosI18n) as Partial<PhotosScriptI18n>) };
-      }
-    } catch {}
-
-    let allPhotos: CompactPhoto[] = [];
-    try {
-      const photosEl = document.getElementById("mp-photos-data");
-      if (photosEl?.textContent) {
-        allPhotos = JSON.parse(photosEl.textContent) as CompactPhoto[];
       }
     } catch {}
 
@@ -1019,5 +1031,5 @@
 
     applyHashFromLocation();
     applyState();
-  });
+  }
 
