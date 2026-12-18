@@ -13,6 +13,11 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   // SAMEORIGIN keeps the site's own ?embed=1 app windows working while blocking third-party framing.
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  // The site uses none of these; autoplay/encrypted-media stay allowed for the YouTube player.
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+  },
 ];
 
 const nextConfig: NextConfig = {
@@ -49,7 +54,7 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }],
       },
       {
-        source: "/api/:name(photos|photos-widget|search-index).json",
+        source: "/api/:name(photos|photos-index|photos-widget|notes).json",
         headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
       },
     ];
