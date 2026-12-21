@@ -181,6 +181,45 @@
       "location": "Gành Đá Đĩa, Phú Yên",
       "capturedAt": "2026-03-16T13:40:00+07:00",
       "capturedTimeZone": "Asia/Ho_Chi_Minh"
+    },
+    {
+      "id": "phu-yen-08",
+      "src": "/assets/photos/phu-yen/phu-yen-08.webp",
+      "alt": "Two fishing trawlers crossing the deep blue sea below a grassy granite cliff at Mũi Đại Lãnh — Phú Yên",
+      "width": 1707,
+      "height": 2560,
+      "caption": "",
+      "order": 8,
+      "isCover": false,
+      "title": "Two Trawlers Below the Cape",
+      "story": "From the top of the cape, two blue fishing trawlers carved thin white wakes across water so still it looked like glass. The cliff edge dropped straight into the deep, grass clinging to every ledge, and the horizon was a clean line under a nearly empty sky.",
+      "location": "Mũi Đại Lãnh, Phú Yên"
+    },
+    {
+      "id": "phu-yen-09",
+      "src": "/assets/photos/phu-yen/phu-yen-09.webp",
+      "alt": "Green headlands and jagged granite cliffs curving along a deep blue bay on the Phú Yên coast",
+      "width": 2560,
+      "height": 1707,
+      "caption": "",
+      "order": 9,
+      "isCover": false,
+      "title": "Headlands Folding Into the Bay",
+      "story": "The coastline kept folding in on itself: one green headland after another, each ending in a ragged wall of granite. Below us, swells broke white against the boulders, and the bay between the ridges was a deep, quiet blue.",
+      "location": "Mũi Đại Lãnh, Phú Yên"
+    },
+    {
+      "id": "phu-yen-10",
+      "src": "/assets/photos/phu-yen/phu-yen-10.webp",
+      "alt": "Black hexagonal basalt columns meeting the sea at Gành Đá Đĩa, with a rocky headland and basket boats in the distance — Phú Yên",
+      "width": 2560,
+      "height": 1706,
+      "caption": "",
+      "order": 10,
+      "isCover": false,
+      "title": "Basalt Columns Meeting the Sea",
+      "story": "Up close, the basalt columns of Gành Đá Đĩa run right into the surf, each hexagon worn smooth and dark from the spray. Across the cove, round basket boats bobbed near a rust-colored headland while waves kept rinsing over the lowest stones.",
+      "location": "Gành Đá Đĩa, Phú Yên"
     }
   ],
   "googleMapsUrl": "",
