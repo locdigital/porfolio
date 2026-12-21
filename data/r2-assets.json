@@ -2,11 +2,11 @@
   "version": 1,
   "bucket": "loc-digital-assets",
   "publicBaseUrl": "https://assets.loc.digital",
-  "generatedAt": "2026-12-21T19:59:26.121Z",
+  "generatedAt": "2026-12-21T20:03:57.407Z",
   "totals": {
-    "assets": 1030,
-    "variants": 4671,
-    "bytes": 726287972
+    "assets": 1035,
+    "variants": 4694,
+    "bytes": 730318974
   },
   "assets": {
     "/assets/photos/bali/DSC_0003.webp": {
@@ -61066,6 +61066,305 @@
         }
       ],
       "verifiedAt": "2026-12-21T19:59:26.121Z"
+    },
+    "/assets/photos/ha-giang/DSC_5625.webp": {
+      "sourcePath": "/assets/photos/ha-giang/DSC_5625.webp",
+      "hash": "6ecbb27fc4922a5ce7d54ca615ff20541ca9486e3535fc0b1ad547e56d366cf0",
+      "width": 1707,
+      "height": 2560,
+      "aspectRatio": 0.6668,
+      "contentType": "image/webp",
+      "bytes": 390298,
+      "originalKey": "media/assets/photos/ha-giang/dsc_5625.1707w.4517a8f4db8a.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_5625.1707w.4517a8f4db8a.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQBQCdASoUAB4APwForU6rJaQiMBgMAWAgCWcAzux7cMhiqXw7Qr4oP8EkPLfAlr7uysTkOAD+/WfRRNhgmpqfZHXKGhg8eyEPBEYScVSeO7pl+kxpg3544e9aABeHf5dBnKxFSX1cAAAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 480,
+        "format": "webp",
+        "key": "media/assets/photos/ha-giang/dsc_5625.thumb.a236df359d9a.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_5625.thumb.a236df359d9a.webp",
+        "bytes": 18282
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 720,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_5625.480w.540c91efaf19.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_5625.480w.540c91efaf19.webp",
+          "bytes": 38016
+        },
+        {
+          "width": 768,
+          "height": 1152,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_5625.768w.6a31b00d0240.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_5625.768w.6a31b00d0240.webp",
+          "bytes": 77656
+        },
+        {
+          "width": 1200,
+          "height": 1800,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_5625.1200w.a3d2c1951900.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_5625.1200w.a3d2c1951900.webp",
+          "bytes": 176340
+        },
+        {
+          "width": 1707,
+          "height": 2560,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_5625.1707w.4517a8f4db8a.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_5625.1707w.4517a8f4db8a.webp",
+          "bytes": 377004
+        }
+      ],
+      "verifiedAt": "2026-12-21T20:03:46.035Z"
+    },
+    "/assets/photos/ha-giang/DSC_6079.webp": {
+      "sourcePath": "/assets/photos/ha-giang/DSC_6079.webp",
+      "hash": "02844c0116083b14f0b89fdd3dcd730eadc6df616ca8b53255b2ac318bbce2ee",
+      "width": 2560,
+      "height": 1707,
+      "aspectRatio": 1.4997,
+      "contentType": "image/webp",
+      "bytes": 608938,
+      "originalKey": "media/assets/photos/ha-giang/dsc_6079.2560w.85592294647e.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6079.2560w.85592294647e.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAwCdASoUAA0APwFqrE6rJiQiMAgBYCAJQBdgA1r4DgAA/tAHpbabv49HCUQL4FicurovdWwwO+m5ZMXwAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 213,
+        "format": "webp",
+        "key": "media/assets/photos/ha-giang/dsc_6079.thumb.14ff6073bec8.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6079.thumb.14ff6073bec8.webp",
+        "bytes": 4526
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 320,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6079.480w.e76385ee87b9.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6079.480w.e76385ee87b9.webp",
+          "bytes": 11040
+        },
+        {
+          "width": 768,
+          "height": 512,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6079.768w.3f6895ef0331.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6079.768w.3f6895ef0331.webp",
+          "bytes": 30048
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6079.1200w.be017e6e5a47.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6079.1200w.be017e6e5a47.webp",
+          "bytes": 100952
+        },
+        {
+          "width": 1920,
+          "height": 1280,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6079.1920w.14ccebedeead.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6079.1920w.14ccebedeead.webp",
+          "bytes": 292900
+        },
+        {
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6079.2560w.85592294647e.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6079.2560w.85592294647e.webp",
+          "bytes": 611016
+        }
+      ],
+      "verifiedAt": "2026-12-21T20:03:46.477Z"
+    },
+    "/assets/photos/ha-giang/DSC_6096.webp": {
+      "sourcePath": "/assets/photos/ha-giang/DSC_6096.webp",
+      "hash": "b51a1be169f147c63aa49ec7e3ddf2c5bf06be592bb587ac405e5ec9f902cfc7",
+      "width": 2560,
+      "height": 1707,
+      "aspectRatio": 1.4997,
+      "contentType": "image/webp",
+      "bytes": 886150,
+      "originalKey": "media/assets/photos/ha-giang/dsc_6096.2560w.b9caec1fb21f.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6096.2560w.b9caec1fb21f.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoUAA0APwFqrU6rJiQiMAgBYCAJZAC7AB4SDMrCP+AAAP46bpL5Kak5wnFi7E4LNA0uIw2SW5TTaFcIOfbTyQ3Gc8gAAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 213,
+        "format": "webp",
+        "key": "media/assets/photos/ha-giang/dsc_6096.thumb.34e072493629.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6096.thumb.34e072493629.webp",
+        "bytes": 9794
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 320,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6096.480w.a637f81cb004.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6096.480w.a637f81cb004.webp",
+          "bytes": 23738
+        },
+        {
+          "width": 768,
+          "height": 512,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6096.768w.38d1fd6ad687.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6096.768w.38d1fd6ad687.webp",
+          "bytes": 59924
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6096.1200w.7af56d2c4bbe.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6096.1200w.7af56d2c4bbe.webp",
+          "bytes": 169968
+        },
+        {
+          "width": 1920,
+          "height": 1280,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6096.1920w.b76da812c216.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6096.1920w.b76da812c216.webp",
+          "bytes": 464882
+        },
+        {
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6096.2560w.b9caec1fb21f.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6096.2560w.b9caec1fb21f.webp",
+          "bytes": 915410
+        }
+      ],
+      "verifiedAt": "2026-12-21T20:03:46.836Z"
+    },
+    "/assets/photos/ha-giang/DSC_6005.webp": {
+      "sourcePath": "/assets/photos/ha-giang/DSC_6005.webp",
+      "hash": "86890f1c93c29d5792a0f29a2de12a3d30c7147823add3c9e2475b54c460141e",
+      "width": 1707,
+      "height": 2560,
+      "aspectRatio": 0.6668,
+      "contentType": "image/webp",
+      "bytes": 227658,
+      "originalKey": "media/assets/photos/ha-giang/dsc_6005.1707w.8992c89a238c.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6005.1707w.8992c89a238c.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQBQCdASoUAB4APv1iq06rJSOiN/VYAWAfiWIAnTOFBlAQGBAXXbclnZ6rxn7gDLPMsNAA/rveSL4vsXs3fCAyG1a0/1LMmCEIsNnq8ZaoG4Q0VfYa2a0dFC7p5Tpr0HobKmoGi1X6Z9aXlaW1jUeVGTKwiSTxgAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 480,
+        "format": "webp",
+        "key": "media/assets/photos/ha-giang/dsc_6005.thumb.0480bcb43f53.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6005.thumb.0480bcb43f53.webp",
+        "bytes": 6032
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 720,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6005.480w.fd46b8139d83.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6005.480w.fd46b8139d83.webp",
+          "bytes": 11650
+        },
+        {
+          "width": 768,
+          "height": 1152,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6005.768w.688fc4b0cb33.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6005.768w.688fc4b0cb33.webp",
+          "bytes": 22552
+        },
+        {
+          "width": 1200,
+          "height": 1800,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6005.1200w.e589759a226f.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6005.1200w.e589759a226f.webp",
+          "bytes": 50194
+        },
+        {
+          "width": 1707,
+          "height": 2560,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6005.1707w.8992c89a238c.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6005.1707w.8992c89a238c.webp",
+          "bytes": 163838
+        }
+      ],
+      "verifiedAt": "2026-12-21T20:03:57.312Z"
+    },
+    "/assets/photos/ha-giang/DSC_6568.webp": {
+      "sourcePath": "/assets/photos/ha-giang/DSC_6568.webp",
+      "hash": "f8e0b35cb4c25f2e3ddbb1e8ae73fc75d2e0bba1789926663d40a2ee75056f30",
+      "width": 2560,
+      "height": 1707,
+      "aspectRatio": 1.4997,
+      "contentType": "image/webp",
+      "bytes": 187028,
+      "originalKey": "media/assets/photos/ha-giang/dsc_6568.2560w.b46232ca0c6b.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6568.2560w.b46232ca0c6b.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAA0APwFurk+rJqQiMAgBYCAJZwDCgB068zvSYwu94AD+0d2u0mjB5pTe+SccyvgB4nvSLwVOAtXNaw/Gleuv8Z3B42AA",
+      "thumbnail": {
+        "width": 320,
+        "height": 213,
+        "format": "webp",
+        "key": "media/assets/photos/ha-giang/dsc_6568.thumb.6494e52680df.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6568.thumb.6494e52680df.webp",
+        "bytes": 5996
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 320,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6568.480w.a280e473972f.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6568.480w.a280e473972f.webp",
+          "bytes": 11556
+        },
+        {
+          "width": 768,
+          "height": 512,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6568.768w.10b4b3933aa4.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6568.768w.10b4b3933aa4.webp",
+          "bytes": 22524
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6568.1200w.9f6ef35632b1.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6568.1200w.9f6ef35632b1.webp",
+          "bytes": 50132
+        },
+        {
+          "width": 1920,
+          "height": 1280,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6568.1920w.56645fc40675.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6568.1920w.56645fc40675.webp",
+          "bytes": 111716
+        },
+        {
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "key": "media/assets/photos/ha-giang/dsc_6568.2560w.b46232ca0c6b.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/ha-giang/dsc_6568.2560w.b46232ca0c6b.webp",
+          "bytes": 193316
+        }
+      ],
+      "verifiedAt": "2026-12-21T20:03:57.406Z"
     }
   }
 }
