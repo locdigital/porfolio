@@ -2,11 +2,11 @@
   "version": 1,
   "bucket": "loc-digital-assets",
   "publicBaseUrl": "https://assets.loc.digital",
-  "generatedAt": "2026-12-21T19:53:07.830Z",
+  "generatedAt": "2026-12-21T19:59:26.121Z",
   "totals": {
-    "assets": 992,
-    "variants": 4516,
-    "bytes": 677811266
+    "assets": 1030,
+    "variants": 4671,
+    "bytes": 726287972
   },
   "assets": {
     "/assets/photos/bali/DSC_0003.webp": {
@@ -58952,6 +58952,2120 @@
         }
       ],
       "verifiedAt": "2026-12-21T19:53:07.830Z"
+    },
+    "/assets/photos/singapore/singapore-39.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-39.webp",
+      "hash": "4148f0412fa3d1893fb8f2bb4e72aa14a1943532c28562d09b184fd483ac19ab",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 442486,
+      "originalKey": "media/assets/photos/singapore/singapore-39.1330w.45beff77da83.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-39.1330w.45beff77da83.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAwBQCdASoUACQAPv1op06rJiMiMBqtUWAfiWQAg0AEleU4Njur8n3JupppByZzYOoWAADfZSnwURnJzpVHUT/5rhZLmX2R7lVtYMD9hz2ebwQGoJCUwWu6FgTZY6uauJQcVCAvZB+ThxEJF4WMqaaizbvtH6MaHYKE2q8Ya84mXUmGeeFmC9gQsI/Ze8szooa6QAAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-39.thumb.dd1f9349ff08.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-39.thumb.dd1f9349ff08.webp",
+        "bytes": 27528
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-39.480w.e13bcd5b83d2.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-39.480w.e13bcd5b83d2.webp",
+          "bytes": 56882
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-39.768w.3ecab66a4577.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-39.768w.3ecab66a4577.webp",
+          "bytes": 120616
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-39.1200w.b3300889760f.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-39.1200w.b3300889760f.webp",
+          "bytes": 272204
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-39.1330w.45beff77da83.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-39.1330w.45beff77da83.webp",
+          "bytes": 433056
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:57:08.507Z"
+    },
+    "/assets/photos/singapore/singapore-36.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-36.webp",
+      "hash": "5b09717cd069e3a1f68ecc2b6b718bd6f99393cc3cfd4785b386bd4e0a547ccd",
+      "width": 2048,
+      "height": 1462,
+      "aspectRatio": 1.4008,
+      "contentType": "image/webp",
+      "bytes": 331510,
+      "originalKey": "media/assets/photos/singapore/singapore-36.2048w.0a99c778df71.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-36.2048w.0a99c778df71.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAA4APwFsrU8rJiQiMAgBYCAJZwDG9BssexqCuXF0kAD+2narkomRwQMwJ9NDjgFEh0JrzR2gqecCBSENmVIgqulUAAAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 228,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-36.thumb.2159199854a1.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-36.thumb.2159199854a1.webp",
+        "bytes": 15286
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 343,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-36.480w.d202365f498b.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-36.480w.d202365f498b.webp",
+          "bytes": 31012
+        },
+        {
+          "width": 768,
+          "height": 548,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-36.768w.8b2d3473fc45.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-36.768w.8b2d3473fc45.webp",
+          "bytes": 62292
+        },
+        {
+          "width": 1200,
+          "height": 857,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-36.1200w.4a85cda04ecb.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-36.1200w.4a85cda04ecb.webp",
+          "bytes": 130594
+        },
+        {
+          "width": 1920,
+          "height": 1371,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-36.1920w.bd6f79db7951.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-36.1920w.bd6f79db7951.webp",
+          "bytes": 279302
+        },
+        {
+          "width": 2048,
+          "height": 1462,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-36.2048w.0a99c778df71.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-36.2048w.0a99c778df71.webp",
+          "bytes": 341160
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:57:09.477Z"
+    },
+    "/assets/photos/singapore/singapore-40.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-40.webp",
+      "hash": "fc578f9883073465b246ad97f146cef6dd47e2489e3b825eeee09f37a75b3ac2",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 1249870,
+      "originalKey": "media/assets/photos/singapore/singapore-40.1330w.138203f2ce5b.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-40.1330w.138203f2ce5b.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBgCdASoUACQAPuFipE6opiOiOrmYARAcCWMAv2uAgo6nu9ejG2uw1+wgpdJ2oy2oURbop/iwqNFAAP30yX5Y9l3WNhQ+rGQZ+paRFwM9vENJxa+yHZj6xVJ9DgCKrq3CFTr+qMVqQA+5dXYPrYnuT/DIi6XJIojQFB1TbFHLeZ+AAAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-40.thumb.8c6421468e5f.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-40.thumb.8c6421468e5f.webp",
+        "bytes": 61622
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-40.480w.b42f772480cf.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-40.480w.b42f772480cf.webp",
+          "bytes": 141758
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-40.768w.926a7a3fcc3b.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-40.768w.926a7a3fcc3b.webp",
+          "bytes": 344016
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-40.1200w.15aae763e839.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-40.1200w.15aae763e839.webp",
+          "bytes": 818696
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-40.1330w.138203f2ce5b.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-40.1330w.138203f2ce5b.webp",
+          "bytes": 1256280
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:57:09.802Z"
+    },
+    "/assets/photos/singapore/singapore-35.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-35.webp",
+      "hash": "d93ff34bee8a5716fabd91c5d763c2058ab4a11774fa440c64d5dd4663b9eaf8",
+      "width": 2048,
+      "height": 1462,
+      "aspectRatio": 1.4008,
+      "contentType": "image/webp",
+      "bytes": 456438,
+      "originalKey": "media/assets/photos/singapore/singapore-35.2048w.9dd3bd22e564.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-35.2048w.9dd3bd22e564.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACQAwCdASoUAA4APwFsrU8rJiQiMAgBYCAJZwAAW+s2ng1tHBUgAP7QHfz2TVhkVEch+G1Qs/MA549LRyb3bY4A",
+      "thumbnail": {
+        "width": 320,
+        "height": 228,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-35.thumb.c80b89628dd5.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-35.thumb.c80b89628dd5.webp",
+        "bytes": 13886
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 343,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-35.480w.073f8acf8be8.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-35.480w.073f8acf8be8.webp",
+          "bytes": 31638
+        },
+        {
+          "width": 768,
+          "height": 548,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-35.768w.a26299bb799f.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-35.768w.a26299bb799f.webp",
+          "bytes": 72462
+        },
+        {
+          "width": 1200,
+          "height": 857,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-35.1200w.1bfcd772a572.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-35.1200w.1bfcd772a572.webp",
+          "bytes": 170672
+        },
+        {
+          "width": 1920,
+          "height": 1371,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-35.1920w.38e864afaa1c.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-35.1920w.38e864afaa1c.webp",
+          "bytes": 400164
+        },
+        {
+          "width": 2048,
+          "height": 1462,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-35.2048w.9dd3bd22e564.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-35.2048w.9dd3bd22e564.webp",
+          "bytes": 476866
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:57:20.555Z"
+    },
+    "/assets/photos/singapore/singapore-38.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-38.webp",
+      "hash": "37e5c3988bee244fe467c37690f35c3d934b7de6c6b98e8f8f62d7db59f91923",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 633532,
+      "originalKey": "media/assets/photos/singapore/singapore-38.1330w.985af24097c9.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-38.1330w.985af24097c9.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwBACdASoUACQAPvVgqE6qpSOiNVv4AVAeiWQAtvuwAy7RHj1eZ8HYH9osT3wS4gAA/vDLTJVjQlYNE5nqZIFIMKRffIc7JHtSrYwW1rzNDgxYJg3EgoJnjKPn1k+KxATKQ9GcJetSXeof7Vrt/8xmM1kiMw5i0gIoLhrEOKakpe8nOYk7XdBEAAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-38.thumb.0b9fa09c3460.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-38.thumb.0b9fa09c3460.webp",
+        "bytes": 32998
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-38.480w.3ab6bc9f0af1.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-38.480w.3ab6bc9f0af1.webp",
+          "bytes": 73306
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-38.768w.ed3f1ef22016.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-38.768w.ed3f1ef22016.webp",
+          "bytes": 166026
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-38.1200w.b67d5f926e7d.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-38.1200w.b67d5f926e7d.webp",
+          "bytes": 390474
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-38.1330w.985af24097c9.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-38.1330w.985af24097c9.webp",
+          "bytes": 629102
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:57:31.505Z"
+    },
+    "/assets/photos/singapore/singapore-37.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-37.webp",
+      "hash": "5ea0bcfdc1a620826de1db3adb15a419a25e8f9160f2cb64ccc1361eb4af330e",
+      "width": 2048,
+      "height": 1462,
+      "aspectRatio": 1.4008,
+      "contentType": "image/webp",
+      "bytes": 111124,
+      "originalKey": "media/assets/photos/singapore/singapore-37.2048w.113482cde8ca.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-37.2048w.113482cde8ca.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADQAgCdASoUAA4APwFqrE8vJiQiMAgB4CAJZwAAhAwAAP7vx89IgsJmgoAAAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 228,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-37.thumb.9eb951adfedb.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-37.thumb.9eb951adfedb.webp",
+        "bytes": 3904
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 343,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-37.480w.ec9b835a072a.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-37.480w.ec9b835a072a.webp",
+          "bytes": 8620
+        },
+        {
+          "width": 768,
+          "height": 548,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-37.768w.6dbc56670151.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-37.768w.6dbc56670151.webp",
+          "bytes": 19222
+        },
+        {
+          "width": 1200,
+          "height": 857,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-37.1200w.3bd9154f408e.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-37.1200w.3bd9154f408e.webp",
+          "bytes": 43594
+        },
+        {
+          "width": 1920,
+          "height": 1371,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-37.1920w.cc822462b6f8.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-37.1920w.cc822462b6f8.webp",
+          "bytes": 93326
+        },
+        {
+          "width": 2048,
+          "height": 1462,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-37.2048w.113482cde8ca.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-37.2048w.113482cde8ca.webp",
+          "bytes": 116544
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:57:31.688Z"
+    },
+    "/assets/photos/singapore/singapore-45.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-45.webp",
+      "hash": "377f9da09b385f43bc1294b2192a5cbfa0dae18fb24156e7c50ac3b0dac3dd4a",
+      "width": 1344,
+      "height": 2342,
+      "aspectRatio": 0.5739,
+      "contentType": "image/webp",
+      "bytes": 389766,
+      "originalKey": "media/assets/photos/singapore/singapore-45.1344w.0d76c2e11360.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-45.1344w.0d76c2e11360.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAACwBQCdASoUACMAPvFgrE6ppaSiNVgMATAeCWUAuDAWY88ZryDGwi9le6GUU4P37c3+zZg1VgAA/lK7sAL12wd0sHocuCbOrCEGO1Dmq0h9GmwsDmGZBsQTv8TGlM4DnJAP6QoZ1OqB9cwNYyqLHVwn1YyxomM7QS6b1UEnh+RTCrraZMegRHtMAAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 558,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-45.thumb.68a65199a202.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-45.thumb.68a65199a202.webp",
+        "bytes": 26454
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 836,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-45.480w.0c67fa59a8dc.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-45.480w.0c67fa59a8dc.webp",
+          "bytes": 57336
+        },
+        {
+          "width": 768,
+          "height": 1338,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-45.768w.87eea8ea9b17.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-45.768w.87eea8ea9b17.webp",
+          "bytes": 120154
+        },
+        {
+          "width": 1200,
+          "height": 2091,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-45.1200w.da8410e3c296.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-45.1200w.da8410e3c296.webp",
+          "bytes": 257184
+        },
+        {
+          "width": 1344,
+          "height": 2342,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-45.1344w.0d76c2e11360.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-45.1344w.0d76c2e11360.webp",
+          "bytes": 386752
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:57:34.666Z"
+    },
+    "/assets/photos/singapore/singapore-41.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-41.webp",
+      "hash": "b4f31eaf5154a16fc64ea16a00eb0d2400858b3d2d8a7ce8ac55818716bb554f",
+      "width": 1344,
+      "height": 2342,
+      "aspectRatio": 0.5739,
+      "contentType": "image/webp",
+      "bytes": 269656,
+      "originalKey": "media/assets/photos/singapore/singapore-41.1344w.a549d99c2d3b.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-41.1344w.a549d99c2d3b.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBQCdASoUACMAPvlqqE6qpiOiMBqtUVAfCUAXugLNqQYFGjYeEb9eUbjSwdwpV+gAAP7r3qNneiSH5fzY+6PMTWqu9y0OL/69Sl6dS7eb8vB/xTs7fPlZVQskjIoY3OlCzPhIP1vryz7EpvhAJU7zC9VV+AAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 558,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-41.thumb.5182c15cfe96.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-41.thumb.5182c15cfe96.webp",
+        "bytes": 18044
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 836,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-41.480w.cd546f19ecb8.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-41.480w.cd546f19ecb8.webp",
+          "bytes": 39668
+        },
+        {
+          "width": 768,
+          "height": 1338,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-41.768w.0eccd7f49fbf.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-41.768w.0eccd7f49fbf.webp",
+          "bytes": 82804
+        },
+        {
+          "width": 1200,
+          "height": 2091,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-41.1200w.352f4f8da50d.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-41.1200w.352f4f8da50d.webp",
+          "bytes": 176370
+        },
+        {
+          "width": 1344,
+          "height": 2342,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-41.1344w.a549d99c2d3b.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-41.1344w.a549d99c2d3b.webp",
+          "bytes": 264552
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:57:35.001Z"
+    },
+    "/assets/photos/singapore/singapore-44.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-44.webp",
+      "hash": "bd1b3823e0d56b5d2f30fc3399cbc175aa5f588d9133d520ab430ce5eaf09d6c",
+      "width": 1344,
+      "height": 2342,
+      "aspectRatio": 0.5739,
+      "contentType": "image/webp",
+      "bytes": 307128,
+      "originalKey": "media/assets/photos/singapore/singapore-44.1344w.e3ecaa16ac84.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-44.1344w.e3ecaa16ac84.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBQCdASoUACMAPv1or06rJiSiMBqqqWAfiUATpli4cggwc08TjVUfFHfp52iE5oZeAAD+65xfTanTF5TA9PyYlyNXhZmfXBMAIkFKDaTrR0HBJTk0emumWi3+ISZnEdhRLlkG9aNiTsVltABVf8Uxxvna9Tt8VsPtLqUrzV6Qxn+bAAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 558,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-44.thumb.51715cce7c29.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-44.thumb.51715cce7c29.webp",
+        "bytes": 21062
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 836,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-44.480w.4be8ad4fc976.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-44.480w.4be8ad4fc976.webp",
+          "bytes": 45222
+        },
+        {
+          "width": 768,
+          "height": 1338,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-44.768w.cb19e868efd9.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-44.768w.cb19e868efd9.webp",
+          "bytes": 92730
+        },
+        {
+          "width": 1200,
+          "height": 2091,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-44.1200w.2ca9e09f150c.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-44.1200w.2ca9e09f150c.webp",
+          "bytes": 199412
+        },
+        {
+          "width": 1344,
+          "height": 2342,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-44.1344w.e3ecaa16ac84.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-44.1344w.e3ecaa16ac84.webp",
+          "bytes": 300536
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:57:35.627Z"
+    },
+    "/assets/photos/singapore/singapore-43.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-43.webp",
+      "hash": "9b35b18a5794310ea1422f029c6da329baa01075b7f54c9c5f69090b2f1d8d12",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 441254,
+      "originalKey": "media/assets/photos/singapore/singapore-43.1330w.c7aa097a9566.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-43.1330w.c7aa097a9566.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBgCdASoUACQAPvlgpk6qpSMiNVgMAVAfCUAXyQLHn405OXSt/tVSlABqJ5a1kxPPpWJP3Bd+lAAA/Q4+uVN2gCmEbfyOwdaYecTHeACE9754ZhcXjVceQGI+qNAdVIrxSIkpx/LY8/pYF9ad0A6FBBiTkVIgQTQ7t75lufWGmigAAAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-43.thumb.1119ba1eae41.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-43.thumb.1119ba1eae41.webp",
+        "bytes": 25318
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-43.480w.6690221a4e25.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-43.480w.6690221a4e25.webp",
+          "bytes": 60168
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-43.768w.22402d7cc56b.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-43.768w.22402d7cc56b.webp",
+          "bytes": 135278
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-43.1200w.214a9caafc11.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-43.1200w.214a9caafc11.webp",
+          "bytes": 293766
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-43.1330w.c7aa097a9566.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-43.1330w.c7aa097a9566.webp",
+          "bytes": 437870
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:57:45.949Z"
+    },
+    "/assets/photos/singapore/singapore-46.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-46.webp",
+      "hash": "665605ffb8425c1c159ddbefeacdebd38cb9bb7f51a1a802710c5198d7931b9c",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 603618,
+      "originalKey": "media/assets/photos/singapore/singapore-46.1330w.e1d420298e81.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-46.1330w.e1d420298e81.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBgCdASoUACQAPvVkqE6qpaOiOrM4AVAeiWUAyUwHiXG3upijPr9dhDkal0Z8/GALMVFzxZdM/2AA/kChiSobAuC4nGEfOoX/QJ4EvetbCO6XghvoVgjU9Yl2zA026oZTr30N+R06Li8Ln06mmxjfARdxXF31qFQmzDYsAAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-46.thumb.4431efe227ed.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-46.thumb.4431efe227ed.webp",
+        "bytes": 35124
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-46.480w.9d83e7106929.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-46.480w.9d83e7106929.webp",
+          "bytes": 77820
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-46.768w.bb36e43669e6.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-46.768w.bb36e43669e6.webp",
+          "bytes": 174828
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-46.1200w.7e36514f0379.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-46.1200w.7e36514f0379.webp",
+          "bytes": 390452
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-46.1330w.e1d420298e81.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-46.1330w.e1d420298e81.webp",
+          "bytes": 602318
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:57:46.386Z"
+    },
+    "/assets/photos/singapore/singapore-42.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-42.webp",
+      "hash": "1f4dfb8d536954b86f3d2870d3171f08ee2f523ee145cb1167e9e82d00b1dfb8",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 342848,
+      "originalKey": "media/assets/photos/singapore/singapore-42.1330w.f8cf3d015cc5.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-42.1330w.f8cf3d015cc5.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABwBQCdASoUACQAPv1iq06rJSOjNVgIAWAfiUAYG4KBupBeDz8tpoDV/kNqSGzGiuFoPUYAAN40HlZxv8d8JUrPhHfkfjxmHMHQ7xGGeKq3ql4p4KwVlve7t7U9JQtFg3ddQimg/DDbgcrbHQe1l5asqIOMVH6UERTQ3mVfuD+AAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-42.thumb.79983d27be8d.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-42.thumb.79983d27be8d.webp",
+        "bytes": 23580
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-42.480w.8d5fd06c6dc8.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-42.480w.8d5fd06c6dc8.webp",
+          "bytes": 50570
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-42.768w.1d15e4572328.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-42.768w.1d15e4572328.webp",
+          "bytes": 104508
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-42.1200w.64b1237cd233.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-42.1200w.64b1237cd233.webp",
+          "bytes": 218500
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-42.1330w.f8cf3d015cc5.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-42.1330w.f8cf3d015cc5.webp",
+          "bytes": 335410
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:57:57.616Z"
+    },
+    "/assets/photos/singapore/singapore-52.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-52.webp",
+      "hash": "f1648edca0715c977274cdca3a45f0256ef7d46cb7f986f615494681e74fe75f",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 829634,
+      "originalKey": "media/assets/photos/singapore/singapore-52.1330w.86cb9aa0af2d.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-52.1330w.86cb9aa0af2d.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADQBQCdASoUACQAPwFyr0+rJyQiKqwBYCAJQBegHzAlTG+roB3K+EFklKRcnMZnZFhH+g194rGAAP678zMUneLE31ErDnuQcNPyICPtsT5k6v9aP10Re4a+vp2UBPUHoPTGZDmom2amdJsZZKfqmZP7CKvxpanteOPKGZVrmntzR8jk/DwdxYj+jBTHllC2XKQ09691QOaRfZeUbpsMH1zB8IAAAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-52.thumb.f745e636d964.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-52.thumb.f745e636d964.webp",
+        "bytes": 43142
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-52.480w.7e68dc8d142c.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-52.480w.7e68dc8d142c.webp",
+          "bytes": 97608
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-52.768w.16ad07a43a26.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-52.768w.16ad07a43a26.webp",
+          "bytes": 226134
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-52.1200w.ea28d427e289.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-52.1200w.ea28d427e289.webp",
+          "bytes": 533906
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-52.1330w.86cb9aa0af2d.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-52.1330w.86cb9aa0af2d.webp",
+          "bytes": 831938
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:00.877Z"
+    },
+    "/assets/photos/singapore/singapore-48.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-48.webp",
+      "hash": "a7c345cb245026eafbd9c8407c4ba7ab198b6dfed002a4b7ef337c61c55478ff",
+      "width": 1344,
+      "height": 2342,
+      "aspectRatio": 0.5739,
+      "contentType": "image/webp",
+      "bytes": 281168,
+      "originalKey": "media/assets/photos/singapore/singapore-48.1344w.6859fb989840.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-48.1344w.6859fb989840.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABQBQCdASoUACMAPwFsqU8rJiOiMBqqqWAgCWcAAD2TDRRXqhCCe8q9/enatJT9i70UCgAA/ulxBXZhQd60Lgh8G2sNL8X+o4NlkSKpv8zgmNBQAAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 558,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-48.thumb.25ee7fefe4d8.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-48.thumb.25ee7fefe4d8.webp",
+        "bytes": 20050
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 836,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-48.480w.0b3848b6243f.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-48.480w.0b3848b6243f.webp",
+          "bytes": 42480
+        },
+        {
+          "width": 768,
+          "height": 1338,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-48.768w.68fba1784fa1.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-48.768w.68fba1784fa1.webp",
+          "bytes": 85218
+        },
+        {
+          "width": 1200,
+          "height": 2091,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-48.1200w.af8aec669b4f.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-48.1200w.af8aec669b4f.webp",
+          "bytes": 178980
+        },
+        {
+          "width": 1344,
+          "height": 2342,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-48.1344w.6859fb989840.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-48.1344w.6859fb989840.webp",
+          "bytes": 272882
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:00.983Z"
+    },
+    "/assets/photos/singapore/singapore-51.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-51.webp",
+      "hash": "46ff7320f76cbd055fcf8b3ff3c784eefc7c85f605d860692d140d4a3e074353",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 1002026,
+      "originalKey": "media/assets/photos/singapore/singapore-51.1330w.7a095ea4eff8.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-51.1330w.7a095ea4eff8.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwBQCdASoUACQAPu1ip06ppaOiOrZoATAdiWcA0bwTWeDOQAslpxNm7SCVfeNleTZitBUVdUlYAAD+0JzNiX6RCA4gE2/ij/PddZ7cdwqWWoSiMwTEQs2CPC+Pbrf5i8sF/xqznJG1+cbf5pS5WSu5r9IH9D+Lg/O6kwAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-51.thumb.cccce83e6de6.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-51.thumb.cccce83e6de6.webp",
+        "bytes": 52792
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-51.480w.c2f4b53f3f84.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-51.480w.c2f4b53f3f84.webp",
+          "bytes": 117480
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-51.768w.d3ab76923de2.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-51.768w.d3ab76923de2.webp",
+          "bytes": 277186
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-51.1200w.87c361dbf59f.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-51.1200w.87c361dbf59f.webp",
+          "bytes": 656208
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-51.1330w.7a095ea4eff8.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-51.1330w.7a095ea4eff8.webp",
+          "bytes": 1008618
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:01.560Z"
+    },
+    "/assets/photos/singapore/singapore-50.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-50.webp",
+      "hash": "4cc663c21d0ba841a7feb647f50a8174cdb6bc105a14a280e66fb5c7227a6b4a",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 1044434,
+      "originalKey": "media/assets/photos/singapore/singapore-50.1330w.1d151da4130b.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-50.1330w.1d151da4130b.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwBQCdASoUACQAPv1qr06rJiSiMBqqqWAfiWMAsOwOwndQWH6da7dS2fuw4KOoKrbViwXAAP2BmreTI/kx4ZMDyjjVh9dKWIeLsBsKUsdkyRkGlCMD8aE+b0bxS6gQcoO7yES5JwpwMnMnSpADTSVC4bUDTAqyMYsYfuAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-50.thumb.f49faa57f7bb.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-50.thumb.f49faa57f7bb.webp",
+        "bytes": 52530
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-50.480w.1d91bee4cfa8.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-50.480w.1d91bee4cfa8.webp",
+          "bytes": 119352
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-50.768w.60271402f8ef.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-50.768w.60271402f8ef.webp",
+          "bytes": 286118
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-50.1200w.6dd6341b6ccb.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-50.1200w.6dd6341b6ccb.webp",
+          "bytes": 678168
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-50.1330w.1d151da4130b.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-50.1330w.1d151da4130b.webp",
+          "bytes": 1049702
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:01.988Z"
+    },
+    "/assets/photos/singapore/singapore-47.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-47.webp",
+      "hash": "37839b96ed4cb6a59021f8af56a73972cecd50336bdbe8855625075dc1ce2ecd",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 830608,
+      "originalKey": "media/assets/photos/singapore/singapore-47.1330w.c945bf893f62.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-47.1330w.c945bf893f62.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBgCdASoUACQAPwFmq0+rJSOiMBVdUWAgCWMAygAJFwzSxd1t6YoHTVZJANyce20cg+deyv/gaw2HQAAA+6oVGPswIsAsFSEOnOQD/sZltoWXO4RmOBaICNf9ugvhPEbHTlmAJ4DbydYZD4ol7j7mt3jVDo668jCVPlxQwB9Ct4H6MkMtYGAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-47.thumb.cdccc11b6e5a.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-47.thumb.cdccc11b6e5a.webp",
+        "bytes": 44464
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-47.480w.0105c830dab4.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-47.480w.0105c830dab4.webp",
+          "bytes": 98488
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-47.768w.d62cde5ea6f6.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-47.768w.d62cde5ea6f6.webp",
+          "bytes": 228220
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-47.1200w.80735fdd820b.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-47.1200w.80735fdd820b.webp",
+          "bytes": 535322
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-47.1330w.c945bf893f62.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-47.1330w.c945bf893f62.webp",
+          "bytes": 834236
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:12.687Z"
+    },
+    "/assets/photos/singapore/singapore-49.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-49.webp",
+      "hash": "28067a9a531ec541fc97103d3e071d5770ea5a1bb271fcb1a51b2cb481906822",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 1049160,
+      "originalKey": "media/assets/photos/singapore/singapore-49.1330w.290a4da89506.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-49.1330w.290a4da89506.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACwBQCdASoUACQAPv1srE6rJiQiMBqqqWAfiWcAxNgVoCEvCtXBINDGvenEvChTfHeC30NWaUAA/n6GXEZbPMwvF+1UzZyYToFKIxv66bnI24dbqjQ00xOtzRBx7uIZDUSbZ4Bwrhr97K0AbVpTaDok5nbq7FId432iexyAAAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-49.thumb.c0c5e6592d2a.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-49.thumb.c0c5e6592d2a.webp",
+        "bytes": 53746
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-49.480w.ad5d9a4f1cfa.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-49.480w.ad5d9a4f1cfa.webp",
+          "bytes": 125332
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-49.768w.4c5c8b785fc3.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-49.768w.4c5c8b785fc3.webp",
+          "bytes": 296530
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-49.1200w.35303ed43c2e.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-49.1200w.35303ed43c2e.webp",
+          "bytes": 697314
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-49.1330w.290a4da89506.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-49.1330w.290a4da89506.webp",
+          "bytes": 1052162
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:13.131Z"
+    },
+    "/assets/photos/singapore/singapore-54.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-54.webp",
+      "hash": "a25ee9191e4193382e0f1c21565c5818cdf437556b647932dd1237efe3e20b3f",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 486162,
+      "originalKey": "media/assets/photos/singapore/singapore-54.1330w.db171a290b6a.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-54.1330w.db171a290b6a.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABQBgCdASoUACQAPvVsrk6qpqSmMBVdUVAeiUAYG4XMWZiT0Gr2x71jzueipJDiZ6hY2CUsph6sfAwKQAD+0yZa/oT5jWrHi6GW/lQIl+o9V3HbJhYipbhjbc2ZAqFecWhP76WC5Dt2FpD81Ma5Y34rGuDHdE4GrBJWXM94nZiHGC4UaxAvOKSTAAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-54.thumb.dfdcb2c200b4.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-54.thumb.dfdcb2c200b4.webp",
+        "bytes": 38736
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-54.480w.273aad0627dd.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-54.480w.273aad0627dd.webp",
+          "bytes": 82340
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-54.768w.575f244e1a2a.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-54.768w.575f244e1a2a.webp",
+          "bytes": 165668
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-54.1200w.12df8842746f.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-54.1200w.12df8842746f.webp",
+          "bytes": 332884
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-54.1330w.db171a290b6a.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-54.1330w.db171a290b6a.webp",
+          "bytes": 482310
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:16.457Z"
+    },
+    "/assets/photos/singapore/singapore-55.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-55.webp",
+      "hash": "22e09d2fb5ec1a8328d94ea2e1a433987272e7c6126d3a27f7da1fb949b21931",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 513138,
+      "originalKey": "media/assets/photos/singapore/singapore-55.1330w.1c7cbe121185.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-55.1330w.1c7cbe121185.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBgCdASoUACQAPwFsrFKrJSOiqrgMAWAgCUAY062gYo9aZP5juyr0eurXnHin5TmL//N85vfWyFyAAP4QzjtPc8/4oc2dvTh/e9LXB94yl8LWqXnGNhNdsCSCThHb3BpMj2TKNNXKcrx2b1fCf5lzuHRSKlJykoKNdPNGj62kENAAAAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-55.thumb.3702625e6ed7.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-55.thumb.3702625e6ed7.webp",
+        "bytes": 27864
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-55.480w.487b39472038.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-55.480w.487b39472038.webp",
+          "bytes": 62686
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-55.768w.e15d156d1242.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-55.768w.e15d156d1242.webp",
+          "bytes": 141384
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-55.1200w.d475ea3f0ee3.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-55.1200w.d475ea3f0ee3.webp",
+          "bytes": 327414
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-55.1330w.1c7cbe121185.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-55.1330w.1c7cbe121185.webp",
+          "bytes": 509842
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:16.529Z"
+    },
+    "/assets/photos/singapore/singapore-57.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-57.webp",
+      "hash": "1e9cb324133b14fbc642a6491f263721b9372be23405f282a7d2b882062d622e",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 677408,
+      "originalKey": "media/assets/photos/singapore/singapore-57.1330w.02e50a8e717a.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-57.1330w.02e50a8e717a.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACwBQCdASoUACQAPt1epE6opaOiOrzIARAbiWUAzUgoNVgKJ40UFZFZsaPK0KW/UqxGin4PWgAA/lcOdz1x5j0uwl6SqVQVM6Rd30BQkmDMEj9mDWOr13QDIKTmcbC5vLTg6OiFYwObVXBgyTlx0uFnj+oBgxyVpbQLF9MVAAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-57.thumb.bba66bd303c1.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-57.thumb.bba66bd303c1.webp",
+        "bytes": 33548
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-57.480w.a2412c3feb0c.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-57.480w.a2412c3feb0c.webp",
+          "bytes": 77178
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-57.768w.70a20b680467.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-57.768w.70a20b680467.webp",
+          "bytes": 177746
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-57.1200w.5425d508057d.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-57.1200w.5425d508057d.webp",
+          "bytes": 421744
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-57.1330w.02e50a8e717a.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-57.1330w.02e50a8e717a.webp",
+          "bytes": 673040
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:16.747Z"
+    },
+    "/assets/photos/singapore/singapore-56.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-56.webp",
+      "hash": "bc96b1ff9fd27e808d5f25ffbda62f3eb65db30f507e6ac084ed7df064482020",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 745190,
+      "originalKey": "media/assets/photos/singapore/singapore-56.1330w.69872338ba40.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-56.1330w.69872338ba40.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBQCdASoUACQAPvFsqE6ppqQiNVv4ATAeCWUAxelMAt8DZ3BelcmxdHJeVNyJNYPTv3AA/q7hZjbbhJvxW4QZ/m3rxI92Ajfj1mGct+yHt4M8lejxzi2Kvkr/cP6nnnMNf18t37IfD3TKLEKInPOa8XJAAAAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-56.thumb.a9ded2a16ef7.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-56.thumb.a9ded2a16ef7.webp",
+        "bytes": 41354
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-56.480w.4fb1aaf89fbf.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-56.480w.4fb1aaf89fbf.webp",
+          "bytes": 96084
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-56.768w.07adb6095682.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-56.768w.07adb6095682.webp",
+          "bytes": 223164
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-56.1200w.07b87127dfb3.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-56.1200w.07b87127dfb3.webp",
+          "bytes": 501146
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-56.1330w.69872338ba40.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-56.1330w.69872338ba40.webp",
+          "bytes": 742544
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:16.882Z"
+    },
+    "/assets/photos/singapore/singapore-53.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-53.webp",
+      "hash": "7d0dcc1c6b561b8501dee4702fc2269ed00817df29cd4e38058a1aa1a14d3823",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 438016,
+      "originalKey": "media/assets/photos/singapore/singapore-53.1330w.f307e7cef56d.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-53.1330w.f307e7cef56d.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACwBQCdASoUACQAPwFsrU+rJiQiKqwBYCAJYwC9/7aBM+QeQ6xC/bp1xtLzFOYYC/LFPbsI/iAA/c5Ed6/j/byjPXA0TG4qOZl3bHAq4NkHZuJ7DcZsoul030jsZdXn/kAbnX3ffTFxmBw+IKqRxm3346flaHkDJ9gAAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-53.thumb.b3e280290f95.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-53.thumb.b3e280290f95.webp",
+        "bytes": 28210
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-53.480w.f898f6c20217.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-53.480w.f898f6c20217.webp",
+          "bytes": 60298
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-53.768w.6e1e75483a29.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-53.768w.6e1e75483a29.webp",
+          "bytes": 128698
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-53.1200w.67c4f47493e5.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-53.1200w.67c4f47493e5.webp",
+          "bytes": 279760
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-53.1330w.f307e7cef56d.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-53.1330w.f307e7cef56d.webp",
+          "bytes": 431370
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:27.520Z"
+    },
+    "/assets/photos/singapore/singapore-58.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-58.webp",
+      "hash": "9e880fb83687c1d1b7cc881b97626015b75626ec58fbc445ca8322f7705333a0",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 324644,
+      "originalKey": "media/assets/photos/singapore/singapore-58.1330w.3c1d38207e88.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-58.1330w.3c1d38207e88.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBQCdASoUACQAPwFwrVArJqQisBVaqWAgCWMAvkgLNrLvhS/lrXooXa4WD/cb7lwfkAD9yKCFji4O9a+bN1r/ri5siCaJEz64d+YpJCAQDTeT9dKlDdfuvD/FN+ZoR5w5LnB6gc7COMkKAAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-58.thumb.311cb40eb616.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-58.thumb.311cb40eb616.webp",
+        "bytes": 19876
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-58.480w.3e11dcdafaa8.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-58.480w.3e11dcdafaa8.webp",
+          "bytes": 42908
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-58.768w.382e3b566a1a.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-58.768w.382e3b566a1a.webp",
+          "bytes": 93412
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-58.1200w.3869fd22ed95.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-58.1200w.3869fd22ed95.webp",
+          "bytes": 206336
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-58.1330w.3c1d38207e88.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-58.1330w.3c1d38207e88.webp",
+          "bytes": 316794
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:28.580Z"
+    },
+    "/assets/photos/singapore/singapore-62.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-62.webp",
+      "hash": "c753a69cf7a286b7bf1664940a4207a9543bcfc0e2c9e939701a379a47ac46c3",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 700092,
+      "originalKey": "media/assets/photos/singapore/singapore-62.1330w.e86af0a5e981.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-62.1330w.e86af0a5e981.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwBQCdASoUACQAPu1ip06ppaOiNUgBMB2JZQC+SCzXiv5v8aAlnikw8xeljupB66gMEAD+rxBUhglYgvdUHJCxUFrrlchnnUIVJZDOHrOcSsRSj80JoGp/yjJtefggmyJfr+GqTdIXYAAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-62.thumb.4f94bd89f719.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-62.thumb.4f94bd89f719.webp",
+        "bytes": 34854
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-62.480w.3363ae596b15.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-62.480w.3363ae596b15.webp",
+          "bytes": 79026
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-62.768w.a83630a6728d.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-62.768w.a83630a6728d.webp",
+          "bytes": 184320
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-62.1200w.59583c338d6d.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-62.1200w.59583c338d6d.webp",
+          "bytes": 447242
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-62.1330w.e86af0a5e981.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-62.1330w.e86af0a5e981.webp",
+          "bytes": 696996
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:31.837Z"
+    },
+    "/assets/photos/singapore/singapore-61.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-61.webp",
+      "hash": "da2eacb8a74ef5bdc8c432ae0bedc3fdf96cc2eb08b719c148dff69debd24944",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 412824,
+      "originalKey": "media/assets/photos/singapore/singapore-61.1330w.43566a58b354.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-61.1330w.43566a58b354.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACQBQCdASoUACQAPu1gp06ppaOiOrZoATAdiWcAw+gPYVnOt4/E4xcBUYXr11PNmFYu0HzgQAD+7qGOJwv+SGYdC+A/Ei/1ObqylsOqoSNsCRlWrgN6uAbNrWZXykkcbh9iPPXLSLjfcOzpN0b9H5U5njDH5oGv5m0JbjVgHJrHTPmJCI0MD4AA",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-61.thumb.6eee0ef36951.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-61.thumb.6eee0ef36951.webp",
+        "bytes": 23158
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-61.480w.1c765c76c55a.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-61.480w.1c765c76c55a.webp",
+          "bytes": 51314
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-61.768w.25ddeb1b51ae.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-61.768w.25ddeb1b51ae.webp",
+          "bytes": 112278
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-61.1200w.3b8f9bb45625.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-61.1200w.3b8f9bb45625.webp",
+          "bytes": 257052
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-61.1330w.43566a58b354.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-61.1330w.43566a58b354.webp",
+          "bytes": 405022
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:32.133Z"
+    },
+    "/assets/photos/singapore/singapore-59.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-59.webp",
+      "hash": "5847f653c294bb5d177a12fcc363a2b8bd7cdda040d46fed73d5868146f5a209",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 852022,
+      "originalKey": "media/assets/photos/singapore/singapore-59.1330w.f7f7d0e34417.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-59.1330w.f7f7d0e34417.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABwBQCdASoUACQAPvFopU6ppqOiNVgMATAeCWMAv+xFbRw3j250HoBuQIJjZjdges0WSlIAAP70Ky+W1KbJdZin+NLd21V9fz/7ZUPyVsuF5RpuScu2+aEHdpW+h3/aLyReAA/A3cCzHdiaG0Jmm3iZQq90xfJ0AAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-59.thumb.e84626c4d6d8.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-59.thumb.e84626c4d6d8.webp",
+        "bytes": 44078
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-59.480w.526f49cbaf01.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-59.480w.526f49cbaf01.webp",
+          "bytes": 98806
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-59.768w.0a82b199aad9.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-59.768w.0a82b199aad9.webp",
+          "bytes": 231102
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-59.1200w.834faf5c6535.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-59.1200w.834faf5c6535.webp",
+          "bytes": 540684
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-59.1330w.f7f7d0e34417.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-59.1330w.f7f7d0e34417.webp",
+          "bytes": 847392
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:32.538Z"
+    },
+    "/assets/photos/singapore/singapore-63.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-63.webp",
+      "hash": "c2547989988a9cdf966a727056ab34461da073b0449d151ea7daee947390588b",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 640496,
+      "originalKey": "media/assets/photos/singapore/singapore-63.1330w.61149c7eb8a7.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-63.1330w.61149c7eb8a7.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACwBQCdASoUACQAPuVcpk6pJSOiOrmYASAciUAW9wMbOI09Elwb8lvIvtBDe1t7rGtb3mntbYAA/udIRNzTzGmv6eAkn0QTdR7TUC64UeVWEfSatpbz8xwZIpqKSbJKrVmQJjMaR6IZJuBFjaZ7wicWqtnXK6Y6qvIri9484jHWsU0AAMBVHaV3RtynlhGwPkFdX4aEAAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-63.thumb.9b365c55f130.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-63.thumb.9b365c55f130.webp",
+        "bytes": 40236
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-63.480w.2d0edaf42d82.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-63.480w.2d0edaf42d82.webp",
+          "bytes": 84480
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-63.768w.4c4451fdb9a4.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-63.768w.4c4451fdb9a4.webp",
+          "bytes": 179208
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-63.1200w.4f22b261496a.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-63.1200w.4f22b261496a.webp",
+          "bytes": 405834
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-63.1330w.61149c7eb8a7.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-63.1330w.61149c7eb8a7.webp",
+          "bytes": 631028
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:32.667Z"
+    },
+    "/assets/photos/singapore/singapore-64.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-64.webp",
+      "hash": "a639dd17dec23d757ea695422a9f490223dfab3c253b80838508906355440ad6",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 1071478,
+      "originalKey": "media/assets/photos/singapore/singapore-64.1330w.fa2e5a9c66d6.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-64.1330w.fa2e5a9c66d6.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADQBQCdASoUACQAPt1gok6opiMiOrzIARAbiWMAxvQh82x6ujD62pjC8550nlMngXmmeaJO/y0QAP6mTus8kLvgLKf9B4KDyVQ/YNawrG86z5gaqI9/gfxz8Rv72+8dcNYfYpai6Um8uGGLwCJYbHWk0cn0FLbFPuuLwEAj17UiZgAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-64.thumb.24f99e2b1440.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-64.thumb.24f99e2b1440.webp",
+        "bytes": 48418
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-64.480w.2b88860bd9c6.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-64.480w.2b88860bd9c6.webp",
+          "bytes": 113938
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-64.768w.681a616eefcd.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-64.768w.681a616eefcd.webp",
+          "bytes": 280346
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-64.1200w.d8675f37a2f1.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-64.1200w.d8675f37a2f1.webp",
+          "bytes": 699916
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-64.1330w.fa2e5a9c66d6.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-64.1330w.fa2e5a9c66d6.webp",
+          "bytes": 1077780
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:43.143Z"
+    },
+    "/assets/photos/singapore/singapore-60.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-60.webp",
+      "hash": "135b350622485010ab5f0f33c234e1c8a5484f19439f0a4e32092f3c1f779e25",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 567628,
+      "originalKey": "media/assets/photos/singapore/singapore-60.1330w.b155c9a974aa.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-60.1330w.b155c9a974aa.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBQCdASoUACQAPv1kqk6rJSOiNVgIAWAfiUAYIfrAR3z0hiT3B+/fp2pP3MPsRXmlG0QXAAD+2l5P1t3OOw9mLX5CllesNVrTnG+zLR+GYEUhfn9iBz1DSwFkA+a5LpAIMM622L5JUFl1zc2NLYb9Ly/N6gYjQ2biTE2do1iXKM0AAAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-60.thumb.38d6eb8f6b58.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-60.thumb.38d6eb8f6b58.webp",
+        "bytes": 31292
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-60.480w.d8ab8f2dc3e0.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-60.480w.d8ab8f2dc3e0.webp",
+          "bytes": 70780
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-60.768w.d152ab236795.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-60.768w.d152ab236795.webp",
+          "bytes": 159504
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-60.1200w.270851538bd8.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-60.1200w.270851538bd8.webp",
+          "bytes": 355756
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-60.1330w.b155c9a974aa.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-60.1330w.b155c9a974aa.webp",
+          "bytes": 563916
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:43.512Z"
+    },
+    "/assets/photos/singapore/singapore-69.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-69.webp",
+      "hash": "1b538c1edbe70906d25b42a70e26f69f4e2bf00b77060f5b4928fd80f53ffb5b",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 579788,
+      "originalKey": "media/assets/photos/singapore/singapore-69.1330w.64dd3fd5d0f8.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-69.1330w.64dd3fd5d0f8.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwBQCdASoUACQAPv1kqk6rJSOiNVgIAWAfiUAXYAJJh/zmgcJhyDuV2AOSYvNUeG2siuCCI3PkEAD+6eqTtLaW/GTLxQTlVrHa1E/pWcZp73a1Lw3ILziEQ++ddZXrkWPKd2r2EenofUW1Ta6NU0+tVcnidsahf5XlP9/VBoZE5yAJyTkA0uyAAAA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-69.thumb.164dbe53341d.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-69.thumb.164dbe53341d.webp",
+        "bytes": 35084
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-69.480w.3f88a7141aa1.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-69.480w.3f88a7141aa1.webp",
+          "bytes": 75032
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-69.768w.5b011e1b97e4.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-69.768w.5b011e1b97e4.webp",
+          "bytes": 159200
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-69.1200w.e6ee2f0e098f.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-69.1200w.e6ee2f0e098f.webp",
+          "bytes": 354068
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-69.1330w.64dd3fd5d0f8.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-69.1330w.64dd3fd5d0f8.webp",
+          "bytes": 570752
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:46.836Z"
+    },
+    "/assets/photos/singapore/singapore-67.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-67.webp",
+      "hash": "0239bb0b9db9423b20ae4590de4b54f0ae872a390c481fe438830459afbd5fb0",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 829922,
+      "originalKey": "media/assets/photos/singapore/singapore-67.1330w.6def509a3a75.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-67.1330w.6def509a3a75.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQBQCdASoUACQAPulipk6pJaOiOrZoASAdCWcAzFgUOjX3ZO287illsw3MmjYAeEP5K1kQqADh4dDhTr7CLY4IDOozYicRpredgY/f9HUNJHxKM25o8Derw6qKd0AW52FQ+de44Pjr2RiqHyxsL2GiujMQAAAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-67.thumb.e6a29e25429b.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-67.thumb.e6a29e25429b.webp",
+        "bytes": 51012
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-67.480w.503b42fec758.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-67.480w.503b42fec758.webp",
+          "bytes": 109598
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-67.768w.af603bc83a66.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-67.768w.af603bc83a66.webp",
+          "bytes": 236462
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-67.1200w.14baacdafc3c.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-67.1200w.14baacdafc3c.webp",
+          "bytes": 532640
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-67.1330w.6def509a3a75.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-67.1330w.6def509a3a75.webp",
+          "bytes": 833610
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:47.222Z"
+    },
+    "/assets/photos/singapore/singapore-70.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-70.webp",
+      "hash": "0eba013cb04a5feb654cf16b7202569fbb6b5acc3f680d749f5120c2274ac349",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 340356,
+      "originalKey": "media/assets/photos/singapore/singapore-70.1330w.74af0773e9bd.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-70.1330w.74af0773e9bd.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBQCdASoUACQAPvFeqU6ppKQiOrZoATAeCWMAwNwT4zZ8EzpyoEL8XN4JBpjZLwPgjgAA+NJnJdPDzbFLBaBKWnj+rWVbTyF1tiob5Kvy84LD39UZ8X36hPQu9eKAChpR7aEHAxXo9UG0ndWyw8ibG22Ugnspe90gHOMuLslTEAAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-70.thumb.ae101bfca99c.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-70.thumb.ae101bfca99c.webp",
+        "bytes": 20124
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-70.480w.dd17a5cfbef8.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-70.480w.dd17a5cfbef8.webp",
+          "bytes": 43238
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-70.768w.e5aeb4830f57.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-70.768w.e5aeb4830f57.webp",
+          "bytes": 92948
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-70.1200w.1ba750d9039f.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-70.1200w.1ba750d9039f.webp",
+          "bytes": 211502
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-70.1330w.74af0773e9bd.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-70.1330w.74af0773e9bd.webp",
+          "bytes": 333908
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:47.222Z"
+    },
+    "/assets/photos/singapore/singapore-68.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-68.webp",
+      "hash": "4fe13bd70abb6f761d1d916be0b6462b31c748d112c0d26a33dfd82a71c64701",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 855100,
+      "originalKey": "media/assets/photos/singapore/singapore-68.1330w.9b92a6616df7.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-68.1330w.9b92a6616df7.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBQCdASoUACQAPvVgqE6qpSOiNVgMAVAeiUAWWYISxukXYleN/japs9F9BBB+i21lP8IAAOJw1/NUj0ZmPx5BCaPSFkecCgp0OLAvL+qW0fnruV+FSqCkDhHFqiqPDply/V9PEu2qIUgcy9VU5DxybNC1PtDIDABIQawWbZAO03I6nAB3M1e7OCcR1rYK74AAAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-68.thumb.90b4d78bfe64.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-68.thumb.90b4d78bfe64.webp",
+        "bytes": 42340
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-68.480w.7d99c6e652b7.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-68.480w.7d99c6e652b7.webp",
+          "bytes": 97256
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-68.768w.e142446192c7.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-68.768w.e142446192c7.webp",
+          "bytes": 229796
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-68.1200w.8e123cbb61de.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-68.1200w.8e123cbb61de.webp",
+          "bytes": 547030
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-68.1330w.9b92a6616df7.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-68.1330w.9b92a6616df7.webp",
+          "bytes": 859734
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:47.464Z"
+    },
+    "/assets/photos/singapore/singapore-66.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-66.webp",
+      "hash": "11f45d1d9ab4e3f6bda458bce7820c7a1b0c821f5bf6f479104d291cb292e9ac",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 620298,
+      "originalKey": "media/assets/photos/singapore/singapore-66.1330w.d5456d7210a0.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-66.1330w.d5456d7210a0.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwBACdASoUACQAPulapk6pJSOiOrmYASAdCWUAuwACpkhO7Cztgmo9pKgBovQAAP3wSaGUMW3OVLxD5TpPQVScO9bR9CUVdKvTGVSnwcUoUXP+h9GxsB3rRn4GT+8ZB1XXl/0NCB8z7bpTu4jPY4pMo67ETwe9j24Lzh5W2TKBoYWkEAgAAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-66.thumb.40fc839537c9.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-66.thumb.40fc839537c9.webp",
+        "bytes": 40176
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-66.480w.65c512071f0d.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-66.480w.65c512071f0d.webp",
+          "bytes": 86794
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-66.768w.42f2f66dfff7.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-66.768w.42f2f66dfff7.webp",
+          "bytes": 184970
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-66.1200w.bf8aa05a95aa.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-66.1200w.bf8aa05a95aa.webp",
+          "bytes": 405744
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-66.1330w.d5456d7210a0.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-66.1330w.d5456d7210a0.webp",
+          "bytes": 616834
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:58:48.085Z"
+    },
+    "/assets/photos/singapore/singapore-65.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-65.webp",
+      "hash": "2bddc27d60aceed83cee2a50fc575d0356136110db0a0d670c70aaa8771caec8",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 882716,
+      "originalKey": "media/assets/photos/singapore/singapore-65.1330w.ae5953b0dd2c.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-65.1330w.ae5953b0dd2c.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBgCdASoUACQAPwFysVErJqSiqqoBYCAJQBibAaphCu9U6hLwRGy2hK2fNYJAUA449ANLMVVIcBsAAP5w3LNvOK5o6RLILdWAbCdZtri8wqUqTrPwd35e7xzAgqnVLteCp80UwP9YrZ/zPJBPjI5qXrykfJzBNevtL3lPy1AAAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-65.thumb.34bf5ad47a9b.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-65.thumb.34bf5ad47a9b.webp",
+        "bytes": 48142
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-65.480w.f05bfb4ee66b.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-65.480w.f05bfb4ee66b.webp",
+          "bytes": 112322
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-65.768w.ee0b275f23cc.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-65.768w.ee0b275f23cc.webp",
+          "bytes": 263510
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-65.1200w.61813e3e8901.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-65.1200w.61813e3e8901.webp",
+          "bytes": 595750
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-65.1330w.ae5953b0dd2c.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-65.1330w.ae5953b0dd2c.webp",
+          "bytes": 889480
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:59:10.321Z"
+    },
+    "/assets/photos/singapore/singapore-72.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-72.webp",
+      "hash": "51c2e0f7ef558ec0713da04dc74979d9d3512b8ac02a832cb34f33547b334dac",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 307068,
+      "originalKey": "media/assets/photos/singapore/singapore-72.1330w.afc4ca454ef9.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-72.1330w.afc4ca454ef9.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBgCdASoUACQAPvlmqU6qpaOiNVgIAVAfCUAXFQHy/8QCHsXldg9Gzh/zTUkfFifu3TjtZFk7CQAA/p7MrMFsWM83IlENCpfFE/pPDwNKIjHlbaG1regho1U0t+78fRdrNkQJVL8AOMVXbWRWysv4Fu0BWGLz7Dg+3ovKy6fJ3u70SIAAAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-72.thumb.10709adf95d1.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-72.thumb.10709adf95d1.webp",
+        "bytes": 22042
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-72.480w.06dc77bd0530.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-72.480w.06dc77bd0530.webp",
+          "bytes": 46676
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-72.768w.c0a8949f6545.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-72.768w.c0a8949f6545.webp",
+          "bytes": 95270
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-72.1200w.2cd34157e4a6.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-72.1200w.2cd34157e4a6.webp",
+          "bytes": 197464
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-72.1330w.afc4ca454ef9.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-72.1330w.afc4ca454ef9.webp",
+          "bytes": 298832
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:59:13.534Z"
+    },
+    "/assets/photos/singapore/singapore-71.webp": {
+      "sourcePath": "/assets/photos/singapore/singapore-71.webp",
+      "hash": "812235abe3ec8a2f1bbd61a71175368b55d535a92667e5990a9f7b301225a3ee",
+      "width": 1330,
+      "height": 2364,
+      "aspectRatio": 0.5626,
+      "contentType": "image/webp",
+      "bytes": 384416,
+      "originalKey": "media/assets/photos/singapore/singapore-71.1330w.89334d5fda75.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/singapore/singapore-71.1330w.89334d5fda75.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwBQCdASoUACQAPvVkq06qpaQiMBqtUVAeiWUAwggQVopSCvHjrLvtrjniKTETsaMcfivLRp2wAAD+2fXl985CDzYPCYZWJ9EvH21YN4dnTZ0LLrXK+pJIGRSZAe794K1kORWGgJ+6FrEaDzKtdMsoOYjfNTzrrILGEitussIAAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 569,
+        "format": "webp",
+        "key": "media/assets/photos/singapore/singapore-71.thumb.0e6acaadb64a.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-71.thumb.0e6acaadb64a.webp",
+        "bytes": 22720
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 853,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-71.480w.c6252e89a6a4.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-71.480w.c6252e89a6a4.webp",
+          "bytes": 48948
+        },
+        {
+          "width": 768,
+          "height": 1365,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-71.768w.60b6d9c96f51.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-71.768w.60b6d9c96f51.webp",
+          "bytes": 105194
+        },
+        {
+          "width": 1200,
+          "height": 2133,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-71.1200w.e32b8980cb53.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-71.1200w.e32b8980cb53.webp",
+          "bytes": 236052
+        },
+        {
+          "width": 1330,
+          "height": 2364,
+          "format": "webp",
+          "key": "media/assets/photos/singapore/singapore-71.1330w.89334d5fda75.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/singapore/singapore-71.1330w.89334d5fda75.webp",
+          "bytes": 377154
+        }
+      ],
+      "verifiedAt": "2026-12-21T19:59:26.121Z"
     }
   }
 }
