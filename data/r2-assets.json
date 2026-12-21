@@ -46437,6 +46437,620 @@
         }
       ],
       "verifiedAt": "2026-12-18T08:26:07.273Z"
+    },
+    "/assets/photos/hong-kong/hong-kong-68.webp": {
+      "sourcePath": "/assets/photos/hong-kong/hong-kong-68.webp",
+      "hash": "336ec07b9571bc63136e7d02462f0aff58954fdc0603ae7a84e0727e23b8a549",
+      "width": 1707,
+      "height": 2560,
+      "aspectRatio": 0.6668,
+      "contentType": "image/webp",
+      "bytes": 341088,
+      "originalKey": "media/assets/photos/hong-kong/hong-kong-68.1707w.8d80565216b0.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-68.1707w.8d80565216b0.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwBACdASoUAB4APwFysVIrJqSiqAqpYCAJZAC7ADTvszrCgNvWnYiS3LV4ElHxmgAA/vdzPD6jeWqQ6vu1gJUPnRzKH6AhCT1QDP+h4TKqH5ZZHuRzWXaEqHf7waznEsdL2JEl39uLLR7LNWA3GgAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 480,
+        "format": "webp",
+        "key": "media/assets/photos/hong-kong/hong-kong-68.thumb.12489459bd1a.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-68.thumb.12489459bd1a.webp",
+        "bytes": 16072
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 720,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-68.480w.5b63997599f2.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-68.480w.5b63997599f2.webp",
+          "bytes": 31124
+        },
+        {
+          "width": 768,
+          "height": 1152,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-68.768w.3ad9aba05d70.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-68.768w.3ad9aba05d70.webp",
+          "bytes": 61810
+        },
+        {
+          "width": 1200,
+          "height": 1800,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-68.1200w.663d7f4721d7.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-68.1200w.663d7f4721d7.webp",
+          "bytes": 147350
+        },
+        {
+          "width": 1707,
+          "height": 2560,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-68.1707w.8d80565216b0.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-68.1707w.8d80565216b0.webp",
+          "bytes": 318802
+        }
+      ],
+      "verifiedAt": "2026-12-20T15:52:03.192Z"
+    },
+    "/assets/photos/hong-kong/hong-kong-73.webp": {
+      "sourcePath": "/assets/photos/hong-kong/hong-kong-73.webp",
+      "hash": "30a9c8a42b12c9c0d174b3b09b62c72260c9867597cb6576486083c14794f229",
+      "width": 2560,
+      "height": 1708,
+      "aspectRatio": 1.4988,
+      "contentType": "image/webp",
+      "bytes": 274636,
+      "originalKey": "media/assets/photos/hong-kong/hong-kong-73.2560w.69bf06b9ec6d.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-73.2560w.69bf06b9ec6d.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAwCdASoUAA0APwFqrE8rJiQiMAgBYCAJZQDE2CHXbRu8PFlvcXQAAP7wxBNELyYbDOWpw1hGpQAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 214,
+        "format": "webp",
+        "key": "media/assets/photos/hong-kong/hong-kong-73.thumb.6ab850569bdd.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-73.thumb.6ab850569bdd.webp",
+        "bytes": 6918
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 320,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-73.480w.63e9af4a10f4.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-73.480w.63e9af4a10f4.webp",
+          "bytes": 14938
+        },
+        {
+          "width": 768,
+          "height": 512,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-73.768w.265f6cd599e1.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-73.768w.265f6cd599e1.webp",
+          "bytes": 34392
+        },
+        {
+          "width": 1200,
+          "height": 801,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-73.1200w.e657e672c350.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-73.1200w.e657e672c350.webp",
+          "bytes": 81902
+        },
+        {
+          "width": 1920,
+          "height": 1281,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-73.1920w.3e4d70014662.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-73.1920w.3e4d70014662.webp",
+          "bytes": 184308
+        },
+        {
+          "width": 2560,
+          "height": 1708,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-73.2560w.69bf06b9ec6d.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-73.2560w.69bf06b9ec6d.webp",
+          "bytes": 283146
+        }
+      ],
+      "verifiedAt": "2026-12-20T15:52:04.330Z"
+    },
+    "/assets/photos/hong-kong/hong-kong-71.webp": {
+      "sourcePath": "/assets/photos/hong-kong/hong-kong-71.webp",
+      "hash": "824b9b5fecf562350476fdd51ae90365f90810144885bae8e029d9c4c97feeb8",
+      "width": 2560,
+      "height": 1707,
+      "aspectRatio": 1.4997,
+      "contentType": "image/webp",
+      "bytes": 342794,
+      "originalKey": "media/assets/photos/hong-kong/hong-kong-71.2560w.a7a5555e799a.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-71.2560w.a7a5555e799a.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAwCdASoUAA0APwFurU6rJqQiMAgBYCAJZQAAW/BsaPBDPV4AAAD+8quivxAnVAX5WKr33Pfcm5YCoj7AAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 213,
+        "format": "webp",
+        "key": "media/assets/photos/hong-kong/hong-kong-71.thumb.a455573261ae.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-71.thumb.a455573261ae.webp",
+        "bytes": 10480
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 320,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-71.480w.727324323545.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-71.480w.727324323545.webp",
+          "bytes": 21884
+        },
+        {
+          "width": 768,
+          "height": 512,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-71.768w.b14f2dc89f7b.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-71.768w.b14f2dc89f7b.webp",
+          "bytes": 46618
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-71.1200w.5f142ef0485b.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-71.1200w.5f142ef0485b.webp",
+          "bytes": 106210
+        },
+        {
+          "width": 1920,
+          "height": 1280,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-71.1920w.5671c4db15f1.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-71.1920w.5671c4db15f1.webp",
+          "bytes": 230078
+        },
+        {
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-71.2560w.a7a5555e799a.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-71.2560w.a7a5555e799a.webp",
+          "bytes": 358290
+        }
+      ],
+      "verifiedAt": "2026-12-20T15:52:04.795Z"
+    },
+    "/assets/photos/hong-kong/hong-kong-70.webp": {
+      "sourcePath": "/assets/photos/hong-kong/hong-kong-70.webp",
+      "hash": "3302822015af9d44f2e37f2149f22918780e7a0d96e60a39f154740ef7d2c30e",
+      "width": 1707,
+      "height": 2560,
+      "aspectRatio": 0.6668,
+      "contentType": "image/webp",
+      "bytes": 183226,
+      "originalKey": "media/assets/photos/hong-kong/hong-kong-70.1707w.0e0726db598e.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-70.1707w.0e0726db598e.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQBQCdASoUAB4APwFqsFErJaSisBgIAWAgCWYAwzQ0b+CakXDENKnjRSdig2Im+CDHKJnw3gD+9oEAXg05fPWuz0T1M0/v2AaUj0HQxHvbT4RJaPRueWHyx2LypF69tfXn3C8Ds/bHKAAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 480,
+        "format": "webp",
+        "key": "media/assets/photos/hong-kong/hong-kong-70.thumb.470da8f47319.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-70.thumb.470da8f47319.webp",
+        "bytes": 12098
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 720,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-70.480w.8ebe357a1e32.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-70.480w.8ebe357a1e32.webp",
+          "bytes": 23772
+        },
+        {
+          "width": 768,
+          "height": 1152,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-70.768w.f832d9e3906e.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-70.768w.f832d9e3906e.webp",
+          "bytes": 45962
+        },
+        {
+          "width": 1200,
+          "height": 1800,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-70.1200w.a1ddfab7f224.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-70.1200w.a1ddfab7f224.webp",
+          "bytes": 96078
+        },
+        {
+          "width": 1707,
+          "height": 2560,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-70.1707w.0e0726db598e.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-70.1707w.0e0726db598e.webp",
+          "bytes": 178798
+        }
+      ],
+      "verifiedAt": "2026-12-20T15:52:14.725Z"
+    },
+    "/assets/photos/hong-kong/hong-kong-72.webp": {
+      "sourcePath": "/assets/photos/hong-kong/hong-kong-72.webp",
+      "hash": "574aa301b7d4f13d769856e45546129970b87b9e02f00be8ee4a562bf771739f",
+      "width": 2560,
+      "height": 1707,
+      "aspectRatio": 1.4997,
+      "contentType": "image/webp",
+      "bytes": 94790,
+      "originalKey": "media/assets/photos/hong-kong/hong-kong-72.2560w.a0aaa7a628a9.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-72.2560w.a0aaa7a628a9.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAABQAwCdASoUAA0APwFqrE6rJiQiMAgBYCAJaQAAW+uMW+8OAAD+8qgypHq22hrsMQAAAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 213,
+        "format": "webp",
+        "key": "media/assets/photos/hong-kong/hong-kong-72.thumb.e9feb633adf6.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-72.thumb.e9feb633adf6.webp",
+        "bytes": 2962
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 320,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-72.480w.fad44fb71a6b.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-72.480w.fad44fb71a6b.webp",
+          "bytes": 5898
+        },
+        {
+          "width": 768,
+          "height": 512,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-72.768w.76c61e648db0.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-72.768w.76c61e648db0.webp",
+          "bytes": 12154
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-72.1200w.299bb0099aaf.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-72.1200w.299bb0099aaf.webp",
+          "bytes": 26922
+        },
+        {
+          "width": 1920,
+          "height": 1280,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-72.1920w.ddef6f4d9ec3.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-72.1920w.ddef6f4d9ec3.webp",
+          "bytes": 60962
+        },
+        {
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-72.2560w.a0aaa7a628a9.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-72.2560w.a0aaa7a628a9.webp",
+          "bytes": 97206
+        }
+      ],
+      "verifiedAt": "2026-12-20T15:52:15.166Z"
+    },
+    "/assets/photos/hong-kong/hong-kong-69.webp": {
+      "sourcePath": "/assets/photos/hong-kong/hong-kong-69.webp",
+      "hash": "adbeb56f4c150f32066e92f58e5c9caf8db374b7b0eeea1dcca934a7644b979e",
+      "width": 2560,
+      "height": 1707,
+      "aspectRatio": 1.4997,
+      "contentType": "image/webp",
+      "bytes": 428858,
+      "originalKey": "media/assets/photos/hong-kong/hong-kong-69.2560w.e914840d1d64.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-69.2560w.e914840d1d64.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUAA0APwForE6rJaQiMAgBYCAJQBYdg3BHCZcFwf1cgAD+yDg/jxCP5nc3CJTrqLWhduLq/DP6IEqxVQCcWTVA9ahsAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 213,
+        "format": "webp",
+        "key": "media/assets/photos/hong-kong/hong-kong-69.thumb.d4a933e5aeec.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-69.thumb.d4a933e5aeec.webp",
+        "bytes": 14052
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 320,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-69.480w.0325d9e8a698.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-69.480w.0325d9e8a698.webp",
+          "bytes": 28768
+        },
+        {
+          "width": 768,
+          "height": 512,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-69.768w.abc1da117107.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-69.768w.abc1da117107.webp",
+          "bytes": 60262
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-69.1200w.22c153341b32.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-69.1200w.22c153341b32.webp",
+          "bytes": 130636
+        },
+        {
+          "width": 1920,
+          "height": 1280,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-69.1920w.31cc69e67fd0.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-69.1920w.31cc69e67fd0.webp",
+          "bytes": 283084
+        },
+        {
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-69.2560w.e914840d1d64.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-69.2560w.e914840d1d64.webp",
+          "bytes": 443474
+        }
+      ],
+      "verifiedAt": "2026-12-20T15:52:17.066Z"
+    },
+    "/assets/photos/hong-kong/hong-kong-77.webp": {
+      "sourcePath": "/assets/photos/hong-kong/hong-kong-77.webp",
+      "hash": "799cecc6ebc8a246ff2247694df6dbabd850eb9b7399d2f1dfda39fa5308dc21",
+      "width": 2560,
+      "height": 1699,
+      "aspectRatio": 1.5068,
+      "contentType": "image/webp",
+      "bytes": 312682,
+      "originalKey": "media/assets/photos/hong-kong/hong-kong-77.2560w.7811dc7b409f.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-77.2560w.7811dc7b409f.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAwAwCdASoUAA0APwFwrk+rJqQiMAgBYCAJZQAAWm5k5yF4AP5w3qldaUH3RWAnRUSOvi20NLwixBdoOr5ONNa9qvnp1AAA",
+      "thumbnail": {
+        "width": 320,
+        "height": 212,
+        "format": "webp",
+        "key": "media/assets/photos/hong-kong/hong-kong-77.thumb.eba03192bc13.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-77.thumb.eba03192bc13.webp",
+        "bytes": 15336
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 319,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-77.480w.42561fd2c157.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-77.480w.42561fd2c157.webp",
+          "bytes": 28846
+        },
+        {
+          "width": 768,
+          "height": 510,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-77.768w.73ac300aed1b.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-77.768w.73ac300aed1b.webp",
+          "bytes": 52778
+        },
+        {
+          "width": 1200,
+          "height": 796,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-77.1200w.0bb238e44cf8.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-77.1200w.0bb238e44cf8.webp",
+          "bytes": 105030
+        },
+        {
+          "width": 1920,
+          "height": 1274,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-77.1920w.0ac6d8d525ac.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-77.1920w.0ac6d8d525ac.webp",
+          "bytes": 208950
+        },
+        {
+          "width": 2560,
+          "height": 1699,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-77.2560w.7811dc7b409f.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-77.2560w.7811dc7b409f.webp",
+          "bytes": 323160
+        }
+      ],
+      "verifiedAt": "2026-12-20T15:52:21.221Z"
+    },
+    "/assets/photos/hong-kong/hong-kong-74.webp": {
+      "sourcePath": "/assets/photos/hong-kong/hong-kong-74.webp",
+      "hash": "ae0dce4ada1b09bfa70c3636d99fdd9f8d3022e60c285a97ce5a55b286e00959",
+      "width": 2560,
+      "height": 1700,
+      "aspectRatio": 1.5059,
+      "contentType": "image/webp",
+      "bytes": 463672,
+      "originalKey": "media/assets/photos/hong-kong/hong-kong-74.2560w.b8e896fa835d.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-74.2560w.b8e896fa835d.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoUAA0ALsGAwGAjqysrCwDASxgFiGGyMUWjHSQWPHbS5v1QAPwh8nGwDumh0ey2/UsnVhH9aO/NIMhdHpw2AhKZz8Q3P6XrrUAAAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 213,
+        "format": "webp",
+        "key": "media/assets/photos/hong-kong/hong-kong-74.thumb.9e9a3897aeb5.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-74.thumb.9e9a3897aeb5.webp",
+        "bytes": 15638
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 319,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-74.480w.e9760ab31fd9.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-74.480w.e9760ab31fd9.webp",
+          "bytes": 33808
+        },
+        {
+          "width": 768,
+          "height": 510,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-74.768w.10f62775ad41.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-74.768w.10f62775ad41.webp",
+          "bytes": 72088
+        },
+        {
+          "width": 1200,
+          "height": 797,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-74.1200w.a8995377180a.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-74.1200w.a8995377180a.webp",
+          "bytes": 154904
+        },
+        {
+          "width": 1920,
+          "height": 1275,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-74.1920w.21a9694bdca7.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-74.1920w.21a9694bdca7.webp",
+          "bytes": 343072
+        },
+        {
+          "width": 2560,
+          "height": 1700,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-74.2560w.b8e896fa835d.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-74.2560w.b8e896fa835d.webp",
+          "bytes": 484254
+        }
+      ],
+      "verifiedAt": "2026-12-20T15:52:22.036Z"
+    },
+    "/assets/photos/hong-kong/hong-kong-75.webp": {
+      "sourcePath": "/assets/photos/hong-kong/hong-kong-75.webp",
+      "hash": "ffcff61ed9162c31d5ed60460e1c8e480ad2ee133827ec4def893a05ecf3a7be",
+      "width": 2560,
+      "height": 1700,
+      "aspectRatio": 1.5059,
+      "contentType": "image/webp",
+      "bytes": 310060,
+      "originalKey": "media/assets/photos/hong-kong/hong-kong-75.2560w.f9da37b6e37c.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-75.2560w.f9da37b6e37c.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoUAA0APwFqrk6rJiQiMAgBYCAJYwCsAB5vUQA56I6RFoAA/uNNJwGQQwG0YSUiLqlDtmtcMzhT89l9sT9lNzyK4AA=",
+      "thumbnail": {
+        "width": 320,
+        "height": 213,
+        "format": "webp",
+        "key": "media/assets/photos/hong-kong/hong-kong-75.thumb.103e6a192b5e.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-75.thumb.103e6a192b5e.webp",
+        "bytes": 10676
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 319,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-75.480w.6bbc1f64c1f0.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-75.480w.6bbc1f64c1f0.webp",
+          "bytes": 21950
+        },
+        {
+          "width": 768,
+          "height": 510,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-75.768w.ccf12a1c107c.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-75.768w.ccf12a1c107c.webp",
+          "bytes": 44548
+        },
+        {
+          "width": 1200,
+          "height": 797,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-75.1200w.6d64251c2b48.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-75.1200w.6d64251c2b48.webp",
+          "bytes": 95330
+        },
+        {
+          "width": 1920,
+          "height": 1275,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-75.1920w.a1383ded6c2c.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-75.1920w.a1383ded6c2c.webp",
+          "bytes": 207536
+        },
+        {
+          "width": 2560,
+          "height": 1700,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-75.2560w.f9da37b6e37c.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-75.2560w.f9da37b6e37c.webp",
+          "bytes": 318860
+        }
+      ],
+      "verifiedAt": "2026-12-20T15:52:32.907Z"
+    },
+    "/assets/photos/hong-kong/hong-kong-76.webp": {
+      "sourcePath": "/assets/photos/hong-kong/hong-kong-76.webp",
+      "hash": "b951bcfce71f905fc9084ab2707a15605fb2cfc9bc3aaad24131204d3b7f52cb",
+      "width": 2560,
+      "height": 1700,
+      "aspectRatio": 1.5059,
+      "contentType": "image/webp",
+      "bytes": 218344,
+      "originalKey": "media/assets/photos/hong-kong/hong-kong-76.2560w.67cab38cfa74.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-76.2560w.67cab38cfa74.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAwCdASoUAA0APwFqrk8rJiQiMAgBYCAJQBOgBDeEaHyjEDoVRGAA/u8+PG3/tom98oeAgfVLaUUZ4+ZdnhF7OUHEjSRKD4IwAA==",
+      "thumbnail": {
+        "width": 320,
+        "height": 213,
+        "format": "webp",
+        "key": "media/assets/photos/hong-kong/hong-kong-76.thumb.57a5e7c081c5.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-76.thumb.57a5e7c081c5.webp",
+        "bytes": 9958
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 319,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-76.480w.64a96002f7ed.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-76.480w.64a96002f7ed.webp",
+          "bytes": 19608
+        },
+        {
+          "width": 768,
+          "height": 510,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-76.768w.1c2f47b1ba97.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-76.768w.1c2f47b1ba97.webp",
+          "bytes": 37736
+        },
+        {
+          "width": 1200,
+          "height": 797,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-76.1200w.7d7dec0d810a.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-76.1200w.7d7dec0d810a.webp",
+          "bytes": 74456
+        },
+        {
+          "width": 1920,
+          "height": 1275,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-76.1920w.582d50659e1b.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-76.1920w.582d50659e1b.webp",
+          "bytes": 152730
+        },
+        {
+          "width": 2560,
+          "height": 1700,
+          "format": "webp",
+          "key": "media/assets/photos/hong-kong/hong-kong-76.2560w.67cab38cfa74.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/hong-kong/hong-kong-76.2560w.67cab38cfa74.webp",
+          "bytes": 225814
+        }
+      ],
+      "verifiedAt": "2026-12-20T15:52:43.341Z"
     }
   }
 }
