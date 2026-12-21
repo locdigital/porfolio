@@ -130,7 +130,7 @@ export function SpotifyHeader({
           title="Phuc Loc"
         >
           <img
-            src="https://assets.loc.digital/media/images/about-photographer.thumb.61b6c4434c1e.webp"
+            src="https://assets.loc.digital/media/images/about-photographer.1707w.962fcfb89282.webp"
             alt="Phuc Loc"
             className="spotify-avatar-img"
             width={32}

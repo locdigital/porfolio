@@ -13,7 +13,7 @@
  *
  * Persistent outputs (commit these):
  *   data/writing-thumbnails.json            metadata per article
- *   public/images/writing/auto/*.webp       optimised 480/768/1200 variants + fallback.webp
+ *   public/images/writing/auto/*.webp       optimised responsive variants up to 2560px + fallback.webp
  * Disposable cache (git-ignored):
  *   .cache/pexels/                          API responses + last-run summary
  *
@@ -187,10 +187,10 @@ async function encodeWebp(pipelineFactory, maxBytes = MAX_BYTES) {
  * same graded master so all variants are identical apart from size.
  */
 async function buildVariants(master, slug, photoId) {
-  const heroWidth = THUMBNAIL_WIDTHS[THUMBNAIL_WIDTHS.length - 1];
+  const longEdge = Math.max(...THUMBNAIL_WIDTHS);
   const hero = await sharp(master, { failOn: "none" })
     .rotate()
-    .resize({ width: heroWidth, withoutEnlargement: true })
+    .resize(longEdge, longEdge, { fit: "inside" })
     .modulate({ saturation: 0.9 })
     .linear(1.03, -3)
     .png()
@@ -199,9 +199,12 @@ async function buildVariants(master, slug, photoId) {
 
   await mkdir(OUTPUT_DIR, { recursive: true });
   const variants = [];
-  for (const width of THUMBNAIL_WIDTHS.filter((w) => w <= masterWidth)) {
+  const widths = [...THUMBNAIL_WIDTHS.filter((width) => width < masterWidth), masterWidth];
+  for (const width of widths) {
     const height = Math.round((width * masterHeight) / masterWidth);
-    const encoded = await encodeWebp(() => sharp(hero).resize(width, height));
+    const encoded = width === masterWidth
+      ? { data: await sharp(hero).webp({ quality: 90, effort: 5, smartSubsample: true }).toBuffer(), quality: 90 }
+      : await encodeWebp(() => sharp(hero).resize(width, height));
     const fileName = variantFileName(slug, photoId, width);
     await writeFile(path.join(OUTPUT_DIR, fileName), encoded.data);
     variants.push({ width, height, src: `${PUBLIC_PREFIX}/${fileName}`, bytes: encoded.data.length, quality: encoded.quality });
@@ -390,7 +393,7 @@ async function runSync({ refresh = false } = {}) {
       if (!REBUILD && entry?.pexelsId === photo.id && entryFilesExist(entry)) {
         variants = entry.variants; // Same photo, assets present: never download again.
       } else {
-        const sourceUrl = masterImageUrl(photo);
+        const sourceUrl = masterImageUrl(photo, Math.max(...THUMBNAIL_WIDTHS));
         const master = await client.download(sourceUrl);
         variants = await buildVariants(master, article.slug, photo.id);
         if (photo.fromCdn) Object.assign(photo, await describeMaster(master));
@@ -406,7 +409,7 @@ async function runSync({ refresh = false } = {}) {
         slug: article.slug,
         pexelsId: photo.id,
         photoUrl: photo.url,
-        sourceUrl: masterImageUrl(photo),
+        sourceUrl: masterImageUrl(photo, Math.max(...THUMBNAIL_WIDTHS)),
         src: hero.src,
         width: hero.width,
         height: hero.height,

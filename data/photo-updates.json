@@ -1,110 +1,110 @@
 {
   "bali": {
-    "updatedAt": "2026-11-27T14:40:06.001Z",
-    "contentHash": "c94b4cde8388a8034e8447bbbf6a92e93c23f2eb2535d08d216483d3ee796bcb"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "10cb7693f4b7ac2e7df7bd1452aadad9c307d27bbe63c986889182dabeac3450"
   },
   "bu-gia-map": {
-    "updatedAt": "2026-11-27T14:40:06.001Z",
-    "contentHash": "c2826b4466336bcd858e89e57c3a7a915076a5e849571b734765cde4fbb61611"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "2f5dd17bbe209d7b0a01a52489799e036565d3f7f71fc54e2bcb6742c8027375"
   },
   "da-lat": {
-    "updatedAt": "2026-11-27T14:40:06.001Z",
-    "contentHash": "2e76e003c00bdba69ad81f1322d48dfd1ebb564dc061d03b074a2de34eca4f7f"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "fdacf6b12dedebeb1a8f718a50d46adeba6005f4bda44dc9102a9ec3306e619e"
   },
   "da-nang": {
-    "updatedAt": "2026-12-16T16:09:36.355Z",
-    "contentHash": "15f8d8d082c2a940f3e74609c11ee034f7f48b16b027f7fc39ce087fce7d52e7"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "9391530201ca93a209a979739fef3d23fed8de4f84e998683716eb5179db68c6"
   },
   "ha-giang": {
-    "updatedAt": "2026-11-14T18:13:19.883Z",
-    "contentHash": "ae86c0ac88fbec17f556c09f460501e9e7df63032c22647c8485cc93082b09d8"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "8c06d11806161b357df45451dfba291987a7e79a0c42144d74b7e33af981d594"
   },
   "ha-long-bay": {
-    "updatedAt": "2026-12-16T16:08:12.266Z",
-    "contentHash": "d330609c614dbed3077d0e3a3ee9a9b643d76eb83292bf1240b7fbc7f4e8fdfc"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "8e5a1fc030b76a9d77551bc25244b32263cde13484b3a7a81a9a2997f87f0c90"
   },
   "ha-noi": {
-    "updatedAt": "2026-11-27T14:40:06.001Z",
-    "contentHash": "302d3114443753b9f476e88ec2a7a2651bb4cdc9432360f2ed001f487aa6fb4c"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "ce7a23d61b8db8de17ab86a68a36e6c1e327f2041e2937f615c80b6c10a9e50c"
   },
   "hoi-an": {
-    "updatedAt": "2026-12-16T16:09:36.355Z",
-    "contentHash": "6413a77515ffd9147f342fd6c1bc247a434ea411b3c7fbb42c4b5ca63eeecc7a"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "38b954a2ccc1d58ee374930de95c533ebba429108cc5e345bbc7f66c0db2a045"
   },
   "hong-kong": {
     "updatedAt": "2026-12-20T15:51:39.180Z",
     "contentHash": "1136844b9593504ee516c1ececbad2e31e3a4e3612b2237b9f7f42ccf8824a8a"
   },
   "hue": {
-    "updatedAt": "2026-12-16T16:09:36.355Z",
-    "contentHash": "e31320fa96241746da0742b7ba022701b7689dc1c295fe27c5c92478cfebf83d"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "a631f6f18c842bfa4ee0c4edc214ee6abd07ee1ad97520ba77260536ff0104ef"
   },
   "kien-giang": {
-    "updatedAt": "2026-11-27T14:40:06.001Z",
-    "contentHash": "3e98b12931f3184b2facfa8bbb34a26d573c07355f34faafcc9d9eb931427a2e"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "22de7dff43cb9a4702655f579761938e4476c0f16f55fd53629ab73228bcd8ae"
   },
   "kuala-lumpur": {
-    "updatedAt": "2026-12-16T16:05:36.353Z",
-    "contentHash": "6b637bc344de17212859e62c9dddfd667dea498ba3dd10a6f639f4aa6a995892"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "a0a48b090b27bcbf8af6c82ecbc91c4301daecf4cb41711d4043de87d37e70c4"
   },
   "malacca": {
-    "updatedAt": "2026-11-27T14:40:06.001Z",
-    "contentHash": "390a8bae60bc9493f61788194d0876a316d156c906e96c2af8cafc50c0f37571"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "84b9c16f839b7eca7d31f7c4cc058f8bd21f9301660904f36d305f3b849b5238"
   },
   "my-tho": {
-    "updatedAt": "2026-12-16T16:08:12.266Z",
-    "contentHash": "753682ed673877fd2bf36f089c6d55cde5d3ef74a15b25464bb5687438ce881b"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "a4a2a06ea8494680b5b05e667474b1adfa866b61243dc7ac630d59e5299fa252"
   },
   "nha-trang": {
-    "updatedAt": "2026-11-27T14:40:06.001Z",
-    "contentHash": "b672ea4f37d43c830e2f52148e598aa4b8a972c0582ca18bc43b104eeb22444e"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "753a60db2b059502f180c5c52edc343b3a34a56ee7fd4bba22c21f3d918d31d4"
   },
   "phu-quy": {
-    "updatedAt": "2026-11-27T14:40:06.001Z",
-    "contentHash": "7245643aefb5af881b9b5f343d820d5bbe4fc77c577fb08044bbcbacd5a29922"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "3fd910fcb68fffff1b0f12ea28cc2238da30c563abd0565c0dc466bee698816c"
   },
   "phu-yen": {
-    "updatedAt": "2026-11-27T14:40:06.001Z",
-    "contentHash": "396870fa8ec35a0313302a48eb3397c40abe8e61ca9b338f14692db841a4624f"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "a9064ae27378357789f3afa99877cee0c380f574b8ae565b4947b7bd4bdbfaa9"
   },
   "quy-nhon": {
-    "updatedAt": "2026-11-27T21:13:15.262Z",
-    "contentHash": "9ce9f4927569e9f45a8f02ea073003a878a225a57db76f0b7030244ccd499474"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "3a9746a7a12ac8df6f8c8d34ac44944a2447569d36c59e6a1a00ccd3d2693051"
   },
   "sa-pa": {
-    "updatedAt": "2026-11-27T15:56:24.811Z",
-    "contentHash": "10ab5af2887560b4da24b71a3f3a3eaff8361f0ec44a3f932a72e47122ab01b8"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "c978b2e8fc325a8a30dff0c1e7996953176c3dbab7627d3739838484fed81204"
   },
   "sai-gon": {
-    "updatedAt": "2026-12-16T16:08:12.266Z",
-    "contentHash": "939862da9bdcd5b2db904cc68a4ec6091b6ec2828889cb17a64e1b38f1030b3d"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "bbaf6b6a4e2175432f2f66e5918eab865b84e69d07a5e304b9be6b69bd1affdc"
   },
   "singapore": {
-    "updatedAt": "2026-11-27T14:40:06.001Z",
-    "contentHash": "89e2f21c3e1a8b21377027c614e8611341a2421207171062d8abbf063ba32cc2"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "75a2051399165bdb5e54da607dbff450edecc0de6a5ceb72adc4feafa7108600"
   },
   "ta-chi-nhu": {
-    "updatedAt": "2026-12-16T16:08:12.266Z",
-    "contentHash": "d3763772b2e9400c1a5feef76f94270eeada7dcf8b7eb86e7fb9782cd6077d0c"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "193517f1020d0aa9804bd194535b2863dcf815a60dac423b5aa4687939ba27d3"
   },
   "tam-coc-hoa-lu": {
-    "updatedAt": "2026-11-27T14:40:06.001Z",
-    "contentHash": "0b49c3c4d75f4620c59bfcbe17fc81838a0c223a96fb07f084ddff9efb80e803"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "a2c0c9dd78b8c9093ddc2632ede538bcb7eb3781585c4e70bb501bcfdc2dff01"
   },
   "thai-lan": {
-    "updatedAt": "2026-11-27T14:40:06.001Z",
-    "contentHash": "9ed25f665f0632d9ac6da04fd9cc50f376f998e8bd946fbbc175b26d7033c0c3"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "15ce8e907be9ad310c6ad03f9a2627c4846e8a407c245cc6093fbedcd845e5b9"
   },
   "thung-ui": {
-    "updatedAt": "2026-11-27T14:40:06.001Z",
-    "contentHash": "0112984cb34c44a8a7996748a18ec758e92aec9c79e6ae3ecb50072f2afbc57e"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "eeeeec768b146f7c0db3c1d2397a67a7f3d21eeb1b32b988bc91252517a0a988"
   },
   "trang-an": {
-    "updatedAt": "2026-11-27T14:40:06.001Z",
-    "contentHash": "87e87d9aa7aa476cdc5a7d28d073292292a69e66b060e2f71e3a8fe02cba8bc9"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "2f87de30c90129764bd776cf00f51c99ada73d8ac72d8dde56cf2478c09bbef0"
   },
   "vung-tau": {
-    "updatedAt": "2026-12-12T15:04:50.383Z",
-    "contentHash": "3eeb951c3c375d9e073b4ba0ebc1d361f215a4a50a2652310c66b7835207834b"
+    "updatedAt": "2026-12-20T07:01:59.424Z",
+    "contentHash": "4298c99f20580ce36d220fd700f43bc3d8b40b716bf2ba7026c9b1520d18c6ca"
   }
 }

@@ -195,8 +195,6 @@ export interface UiCopy {
       wouldReturn: string;
       gallery: string;
       updated: string;
-      fieldNotesKicker: string;
-      fieldNotesHeading: (place: string) => string;
       favoriteDetails: string;
       whatIWouldDoAgain: string;
       whoItSuits: string;
@@ -445,8 +443,6 @@ export const UI_COPY: UiCopy = {
       wouldReturn: "Would Return",
       gallery: "Gallery",
       updated: "Updated",
-      fieldNotesKicker: "First-Hand Field Notes",
-      fieldNotesHeading: (place) => `Trip notes & practical planning for ${place}`,
       favoriteDetails: "Favorite Details",
       whatIWouldDoAgain: "What I Would Do Again",
       whoItSuits: "Who It Suits",

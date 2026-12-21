@@ -16,6 +16,8 @@ interface Props {
 }
 import A from "@/components/next/A";
 import "./PhotoDetailPage.styles.css";
+import "../../styles/photo-viewer.css";
+import type { ViewerPhoto } from "../../scripts/photo-viewer";
 import PhotoDetailPageScript from "./PhotoDetailPage.script";
 
 type PhotoLocationItem = Awaited<ReturnType<typeof getPhotoLocations>>[number];
@@ -48,11 +50,41 @@ const sourcePhotos = (location.photos as GalleryPhoto[]).map((photo, index) => (
 }));
 
 const photos = await optimizePhotos(sourcePhotos, {
-  previewWidth: 960,
-  previewWidths: [320, 360, 480, 640, 720, 960, 1280],
+  previewWidth: 1200,
+  previewWidths: [320, 480, 768, 1200, 1920, 2560],
   previewSizes:
     "(max-width: 640px) calc(100vw - 32px), (max-width: 768px) calc((100vw - 48px) / 2), (max-width: 1023px) calc((100vw - 64px) / 2), (max-width: 1279px) calc((94vw - 334px) / 2), (max-width: 1376px) calc((94vw - 350px) / 2), 472px",
 });
+
+const viewerPhotos: ViewerPhoto[] = photos.map((p, idx) => {
+  const source = sourcePhotos[idx];
+  const file = /([^/]+?)\.([a-z0-9]+)(?:[?#].*)?$/i.exec(source?.sourceSrc || "");
+  return {
+    src: p.fullSrc || p.previewSrc,
+    thumb: p.previewSrc,
+    alt: p.alt,
+    w: p.fullWidth || p.w,
+    h: p.fullHeight || p.h,
+    title: source?.title,
+    story: source?.story || source?.caption,
+    capturedAt: source?.capturedAt,
+    timeZone: source?.capturedTimeZone,
+    location: source?.location,
+    album: locationTitle,
+    fileName: file?.[1],
+    format: file?.[2]?.toUpperCase(),
+    camera: source?.camera,
+    lens: source?.lens,
+    focalLength: source?.focalLength,
+    aperture: source?.aperture,
+    shutterSpeed: source?.shutterSpeed,
+    iso: source?.iso,
+  };
+});
+const viewerJson = JSON.stringify(viewerPhotos)
+  .replace(/</g, "\\u003c")
+  .replace(/\u2028/g, "\\u2028")
+  .replace(/\u2029/g, "\\u2029");
 
 const seoTitle = location.seoTitle
   ? `${location.seoTitle} — Phuc Loc Nguyen`
@@ -229,6 +261,7 @@ const wouldReturnDisplay = location.wouldReturn
 
   
   <section className="page-section" aria-label="Photo stream" data-scope-rtn5n72f="">
+    <script id="photo-viewer-data" type="application/json" dangerouslySetInnerHTML={{ __html: viewerJson }} />
     <div id="photo-stream-gallery" className="dash-gallery photo-stream-gallery" data-scope-rtn5n72f="">
       {photos.map((p, index) => (
         <PixelFlipPhoto key={index} id={`photo-${location.slug}-${index + 1}`} imageUrl={p.previewSrc} srcset={p.previewSrcSet} avifSrcSet={p.avifSrcSet} sizes={p.previewSizes} alt={p.alt} width={p.w} height={p.h} eager={index < 4} photoNumber={index + 1} />
@@ -238,14 +271,7 @@ const wouldReturnDisplay = location.wouldReturn
 
   
   {hasPlanningDetails && (
-    <section className="page-section page-section--divided editorial-section" aria-labelledby="heading-field-notes" data-scope-rtn5n72f="">
-      <div className="editorial-label-row" data-scope-rtn5n72f="">
-        <span className="editorial-kicker" data-scope-rtn5n72f="">{detailUi.fieldNotesKicker}</span>
-      </div>
-      <h2 id="heading-field-notes" className="section-title" style={{"margin":"0"} as React.CSSProperties} data-scope-rtn5n72f="">
-        {detailUi.fieldNotesHeading(locationTitle)}
-      </h2>
-
+    <section className="page-section page-section--divided editorial-section" aria-label="Field notes" data-scope-rtn5n72f="">
       {location.overview && (
         <div className="editorial-prose" data-scope-rtn5n72f="">
           {location.overview.split(/\n{2,}/).map((para: string, __key: number) => (

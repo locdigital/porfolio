@@ -232,6 +232,7 @@
 /* Apple TV Epic Stage Hero Banner */
 .tv-hero {
   position: relative;
+  cursor: pointer;
   min-height: 356px;
   height: auto;
   display: flex;

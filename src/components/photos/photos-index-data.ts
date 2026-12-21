@@ -7,6 +7,35 @@ import photoUpdates from "../../../data/photo-updates.json";
 import { PHOTO_REGION_ORDER, resolvePhotoRegion } from "@/constants/regions";
 import { getUiCopy } from "../../i18n/ui";
 
+type ViewerSource = {
+  sourceSrc?: string;
+  capturedTimeZone?: string;
+  camera?: string;
+  lens?: string;
+  focalLength?: string;
+  aperture?: string;
+  shutterSpeed?: string;
+  iso?: number | string;
+};
+
+/** Photo-viewer extras for /api/photos-index.json; empty fields are left out to keep it small. */
+function compactViewerFields(source: ViewerSource | undefined) {
+  if (!source) return {};
+  const fileMatch = /([^/]+?)\.([a-z0-9]+)(?:[?#].*)?$/i.exec(source.sourceSrc || "");
+  const entries: [string, string | number | undefined][] = [
+    ["fn", fileMatch?.[1]],
+    ["fx", fileMatch?.[2]?.toUpperCase()],
+    ["tz", source.capturedTimeZone],
+    ["cm", source.camera],
+    ["ln", source.lens],
+    ["fl", source.focalLength],
+    ["ap", source.aperture],
+    ["sh", source.shutterSpeed],
+    ["is", source.iso],
+  ];
+  return Object.fromEntries(entries.filter(([, value]) => value !== undefined && value !== "")) as Record<string, string | number>;
+}
+
 /** Album and grid data for the Photos library, shared by the page and /api/photos-index.json. */
 async function build() {
   const photosUi = getUiCopy().photosUi;
@@ -66,6 +95,14 @@ async function build() {
         caption: p.caption,
         location: p.location || name,
         capturedAt: p.capturedAt,
+        capturedTimeZone: p.capturedTimeZone,
+        sourceSrc: p.sourceSrc,
+        camera: p.camera,
+        lens: p.lens,
+        focalLength: p.focalLength,
+        aperture: p.aperture,
+        shutterSpeed: p.shutterSpeed,
+        iso: p.iso,
       }));
 
       // Representative image = the album's cover (heroImage / isCover), not simply the lowest-order photo.
@@ -74,9 +111,9 @@ async function build() {
 
       const optimizedSample = await optimizePhotos(sampleSource, {
         previewWidth: 480,
-        previewWidths: [320, 480, 768],
+        previewWidths: [320, 480, 768, 1200],
         previewSizes: "(max-width: 640px) 48vw, (max-width: 820px) 32vw, 20vw",
-        fullWidth: 1600,
+        fullWidth: 2560,
       });
 
       const dateLocale = "en-GB";
@@ -131,8 +168,11 @@ async function build() {
         samplePhotos: optimizedSample.map((photo, idx) => {
           const photoTs = Date.parse(sampleSource[idx]?.capturedAt || "") || firstCapturedTs;
           const rawSearch = `${name} ${region} ${displayRegion} ${displayCountry} ${sampleSource[idx]?.title || ""} ${sampleSource[idx]?.location || ""} ${loc.slug}`;
+          const source = sampleSource[idx];
           return {
             ...photo,
+            capturedAt: source?.capturedAt,
+            viewer: compactViewerFields(source),
             id: `${loc.slug}-${idx}`,
             detailId: `photo-${loc.slug}-${idx + 1}`,
             slug: loc.slug,
@@ -195,6 +235,13 @@ async function build() {
     ht: photo.previewHeight,
     al: photo.alt,
     q: photo.normSearch,
+    fs: photo.fullSrc,
+    fw: photo.fullWidth,
+    fh: photo.fullHeight,
+    ...(photo.title && photo.title !== photo.albumName ? { t: photo.title } : {}),
+    ...(photo.location && photo.location !== photo.albumName ? { l: photo.location } : {}),
+    ...(photo.capturedAt ? { c: photo.capturedAt } : {}),
+    ...photo.viewer,
   }));
 
   const availableRegions = PHOTO_REGION_ORDER.filter((r) =>

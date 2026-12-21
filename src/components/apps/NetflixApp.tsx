@@ -329,10 +329,6 @@ export function NetflixApp({ initialUrl, onUrlChange }: NetflixAppProps = {}) {
     setSelectedGenre("All");
   };
 
-  const prevHero = () =>
-    setHeroIndex((i) => (i - 1 + heroMovies.length) % heroMovies.length);
-  const nextHero = () => setHeroIndex((i) => (i + 1) % heroMovies.length);
-
   return (
     <div className="media-app media-app--netflix tv-app">
       {/* Persistent Apple TV style Top Navigation Header */}
@@ -392,6 +388,11 @@ export function NetflixApp({ initialUrl, onUrlChange }: NetflixAppProps = {}) {
         <section
           className="tv-hero"
           aria-label="Featured title"
+          onClick={(e) => {
+            // Clicking the artwork opens the title; buttons/links keep their own action.
+            if ((e.target as HTMLElement).closest("a, button")) return;
+            openMovie(activeHero);
+          }}
           style={{
             background: activeHero.backdropSrc
               ? `url(${activeHero.backdropSrc}) center 22% / cover no-repeat`
@@ -399,24 +400,6 @@ export function NetflixApp({ initialUrl, onUrlChange }: NetflixAppProps = {}) {
           }}
         >
           <div className="tv-hero__scrim" aria-hidden="true" />
-
-          {/* Apple TV edge chevron paddles */}
-          <button
-            type="button"
-            className="tv-paddle tv-paddle--hero tv-paddle--left"
-            onClick={prevHero}
-            aria-label="Previous featured title"
-          >
-            <ApplePaddleChevron direction="left" />
-          </button>
-          <button
-            type="button"
-            className="tv-paddle tv-paddle--hero tv-paddle--right"
-            onClick={nextHero}
-            aria-label="Next featured title"
-          >
-            <ApplePaddleChevron direction="right" />
-          </button>
 
           {/* Bottom-left metadata stack */}
           <div className="tv-hero__content">

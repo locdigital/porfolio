@@ -59,7 +59,7 @@ tags: [analytics, growth]           # also feeds query generation
   - penalties for corporate or promotional stock, such as meetings, laptops, text and neon
 
   A photo already used by another article is excluded. If no candidate scores above zero, the article keeps the fallback.
-- **Images**: Sharp keeps the photo's full frame, with no crop, and applies a light muted grade. It then writes 480, 768 and 1200 px WebP files, each under 150 KB where possible. Each layout crops in CSS: archive cards use a 16:9 box with `object-fit: cover`, and the article page shows the whole image. File names include the Pexels ID, so a refresh never serves a stale cached image. To re-encode existing picks after changing the processing, run `node scripts/thumbnails.mjs refresh --all --rebuild`.
+- **Images**: Sharp keeps the photo's full frame, with no crop, and applies a light muted grade. It writes a full-size WebP with a 2560 px long edge and smaller previews at 480, 768 and 1200 px wide when those widths fit. The previews target 150 KB each. Each layout crops in CSS: archive cards use a 16:9 box with `object-fit: cover`, and the article page shows the whole image. File names include the Pexels ID, so a refresh never serves a stale cached image. To re-encode existing picks after changing the processing, run `node scripts/thumbnails.mjs refresh --all --rebuild`.
 
 ## Files
 

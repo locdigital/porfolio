@@ -47,7 +47,7 @@ const navSections: NavSection[] = [
         label: copy.nav.about,
         href: "/about",
         icon: "finger-print",
-        iconSrc: "https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/78/61/b9/7861b9d5-8999-25f6-303d-08bf6112f2ce/f26de0fd-1ba0-4cbf-8c76-33fb0fbfeb16.png/40x40bb.webp",
+        iconSrc: "/assets/dock/about-sidebar.webp",
       },
       { label: copy.nav.work, href: "/work", icon: "work-stack" },
       { label: copy.nav.services, href: "/services", icon: "cog-8-tooth" },

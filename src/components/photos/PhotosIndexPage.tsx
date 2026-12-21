@@ -4,6 +4,7 @@ import { canonicalUrl, collectionPageSchema } from "../../lib/seo";
 import { styleAttr } from "@/lib/jsx-helpers";
 import A from "@/components/next/A";
 import "./PhotosIndexPage.styles.css";
+import "../../styles/photo-viewer.css";
 import PhotosIndexPageScript from "./PhotosIndexPage.script";
 
 
@@ -63,9 +64,9 @@ const scriptI18n = {
         </button>
 
         <div className="mp-zoom-control" aria-label={photosUi.thumbnailSizeAria} data-scope-jzwtrvud="">
-          <button type="button" id="mp-zoom-out" className="mp-zoom-btn" aria-label={photosUi.smallerThumbnails} data-scope-jzwtrvud="">−</button>
+          <button type="button" id="mp-zoom-out" className="mp-zoom-btn" aria-label={photosUi.smallerThumbnails} data-scope-jzwtrvud=""><svg viewBox="0 0 82.666015625 13.0380859375" width="9.97" height="1.57" fill="currentColor" aria-hidden="true" data-scope-jzwtrvud=""><g transform="matrix(1 0 0 1 -12.451152343749982 41.7490234375)" data-scope-jzwtrvud=""><path d="M 18.8477 -28.7109 L 88.7207 -28.7109 C 92.1387 -28.7109 95.1172 -31.6406 95.1172 -35.2051 C 95.1172 -38.7207 92.1387 -41.6992 88.7207 -41.6992 L 18.8477 -41.6992 C 15.5273 -41.6992 12.4512 -38.7207 12.4512 -35.2051 C 12.4512 -31.6406 15.5273 -28.7109 18.8477 -28.7109 Z" data-scope-jzwtrvud="" /></g></svg></button>
           <input id="mp-zoom-slider" type="range" min="3" max="7" defaultValue="5" aria-label={photosUi.gridColumnsAria} data-scope-jzwtrvud="" />
-          <button type="button" id="mp-zoom-in" className="mp-zoom-btn" aria-label={photosUi.largerThumbnails} data-scope-jzwtrvud="">+</button>
+          <button type="button" id="mp-zoom-in" className="mp-zoom-btn" aria-label={photosUi.largerThumbnails} data-scope-jzwtrvud=""><svg viewBox="0 0 82.8126220703125 82.8603515625" width="9.99" height="10" fill="currentColor" aria-hidden="true" data-scope-jzwtrvud=""><g transform="matrix(1 0 0 1 -12.451206054687418 76.66015625)" data-scope-jzwtrvud=""><path d="M 18.9453 -28.7598 L 47.3633 -28.7598 L 47.3633 -0.341797 C 47.3633 3.22266 50.293 6.15234 53.8574 6.15234 C 57.4219 6.15234 60.3516 3.22266 60.3516 -0.341797 L 60.3516 -28.7598 L 88.7695 -28.7598 C 92.334 -28.7598 95.2637 -31.6406 95.2637 -35.2539 C 95.2637 -38.8184 92.334 -41.748 88.7695 -41.748 L 60.3516 -41.748 L 60.3516 -70.166 C 60.3516 -73.7305 57.4219 -76.6602 53.8574 -76.6602 C 50.293 -76.6602 47.3633 -73.7305 47.3633 -70.166 L 47.3633 -41.748 L 18.9453 -41.748 C 15.3809 -41.748 12.4512 -38.8184 12.4512 -35.2539 C 12.4512 -31.6406 15.3809 -28.7598 18.9453 -28.7598 Z" data-scope-jzwtrvud="" /></g></svg></button>
         </div>
       </div>
 

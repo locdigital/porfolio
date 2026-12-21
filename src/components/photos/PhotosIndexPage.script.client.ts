@@ -4,6 +4,7 @@
   import type { MapDestination, MapMode, PhotosMapController } from "../../scripts/photos-map";
   import { PHOTO_REGION_ALIASES as REGION_ALIASES } from "@/constants/regions";
   import { getPhotosLibraryHash, parsePhotosLibraryHash } from "../../lib/app-routes";
+  import type { ViewerPhoto } from "../../scripts/photo-viewer";
 
   interface CompactPhoto {
     h: string;
@@ -22,7 +23,45 @@
     ht: number;
     al: string;
     q: string;
+    /** Viewer fields: full image, its size, title, location, capture time, file and EXIF. */
+    fs?: string;
+    fw?: number;
+    fh?: number;
+    t?: string;
+    l?: string;
+    c?: string;
+    tz?: string;
+    fn?: string;
+    fx?: string;
+    cm?: string;
+    ln?: string;
+    fl?: string;
+    ap?: string;
+    sh?: string;
+    is?: string | number;
   }
+
+  const toViewerPhoto = (photo: CompactPhoto): ViewerPhoto => ({
+    src: photo.fs || photo.p,
+    thumb: photo.p,
+    alt: photo.al,
+    w: photo.fw || photo.w,
+    h: photo.fh || photo.ht,
+    title: photo.t,
+    location: photo.l || photo.a,
+    album: photo.a,
+    href: photo.h,
+    capturedAt: photo.c,
+    timeZone: photo.tz,
+    fileName: photo.fn,
+    format: photo.fx,
+    camera: photo.cm,
+    lens: photo.ln,
+    focalLength: photo.fl,
+    aperture: photo.ap,
+    shutterSpeed: photo.sh,
+    iso: photo.is,
+  });
 
   interface PhotosScriptI18n {
     basePath: string;
@@ -241,10 +280,11 @@
     let masonryColHeights: number[] = [];
     let masonryActiveCols = 0;
 
-    const createCellNode = (photo: CompactPhoto, eager: boolean) => {
+    const createCellNode = (photo: CompactPhoto, eager: boolean, index: number) => {
       const a = document.createElement("a");
       a.href = photo.h;
       a.className = "mp-cell";
+      a.dataset.pvIndex = String(index);
 
       const media = document.createElement("div");
       media.className = "mp-cell-media";
@@ -285,7 +325,7 @@
         for (let c = 1; c < masonryColHeights.length; c++) {
           if (masonryColHeights[c] < masonryColHeights[shortest]) shortest = c;
         }
-        frags[shortest].appendChild(createCellNode(photo, i < 12));
+        frags[shortest].appendChild(createCellNode(photo, i < 12, i));
         masonryColHeights[shortest] += photo.ht / Math.max(1, photo.w);
       }
 
@@ -320,7 +360,8 @@
     };
 
     // ── Progressive Months Bento Engine ──────────────────────────────────────
-    let pendingMonths: [string, { sortKey: number; items: typeof indexedPhotos }][] = [];
+    let pendingMonths: [string, { sortKey: number; start: number; items: typeof indexedPhotos }][] = [];
+    let monthsFlat: typeof indexedPhotos = [];
     let monthsCursor = 0;
 
     const appendMonthsBatch = (count: number) => {
@@ -344,13 +385,14 @@
         const bento = document.createElement("div");
         bento.className = "mp-month-bento";
 
-        const ordered = [...group.items].sort((a, b) => a.ts - b.ts || b.f - a.f);
+        const ordered = group.items;
         const hasHero = ordered.length >= 3;
 
         ordered.forEach((photo, idx) => {
           const card = document.createElement("a");
           card.href = photo.h;
           card.className = `mp-month-card${hasHero && idx === 0 ? " mp-month-card--hero" : ""}`;
+          card.dataset.pvIndex = String(group.start + idx);
           card.setAttribute("aria-label", `${photo.a || photo.al} (${monthLabel})`);
 
           const img = document.createElement("img");
@@ -391,14 +433,20 @@
 
     const renderMonthsBento = (items: typeof indexedPhotos) => {
       if (!monthsView) return;
-      const grouped = new Map<string, { sortKey: number; items: typeof indexedPhotos }>();
+      const grouped = new Map<string, { sortKey: number; start: number; items: typeof indexedPhotos }>();
       items.forEach((item) => {
         const existing = grouped.get(item.d);
         if (existing) existing.items.push(item);
-        else grouped.set(item.d, { sortKey: item.ms, items: [item] });
+        else grouped.set(item.d, { sortKey: item.ms, start: 0, items: [item] });
       });
 
       pendingMonths = Array.from(grouped.entries()).sort((a, b) => b[1].sortKey - a[1].sortKey);
+      monthsFlat = [];
+      for (const [, group] of pendingMonths) {
+        group.items.sort((a, b) => a.ts - b.ts || b.f - a.f);
+        group.start = monthsFlat.length;
+        monthsFlat.push(...group.items);
+      }
       monthsCursor = 0;
       monthsView.replaceChildren();
       appendMonthsBatch(3);
@@ -1028,6 +1076,47 @@
       },
       { signal },
     );
+
+    // ── Photo viewer ─────────────────────────────────────────────────────────
+    // A photo opens in the viewer over the list it was clicked in; the link to its
+    // album stays for new-tab clicks, crawlers and the viewer's "Open album" button.
+    let viewerModule: Promise<typeof import("../../scripts/photo-viewer")> | null = null;
+    const loadViewer = () => (viewerModule ??= import("../../scripts/photo-viewer"));
+
+    const bindViewer = (container: HTMLElement | null, getList: () => CompactPhoto[]) => {
+      if (!container) return;
+      container.addEventListener(
+        "click",
+        (event) => {
+          if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const link = (event.target as HTMLElement).closest<HTMLAnchorElement>("a[data-pv-index]");
+          if (!link || !container.contains(link)) return;
+          const list = getList();
+          const index = Number(link.dataset.pvIndex);
+          if (!Number.isInteger(index) || !list[index]) return;
+          event.preventDefault();
+          void loadViewer().then(({ openPhotoViewer }) => {
+            if (signal.aborted) return;
+            openPhotoViewer({
+              photos: list.map(toViewerPhoto),
+              index,
+              onClose: (lastIndex) => {
+                const cell = container.querySelector<HTMLElement>(`a[data-pv-index="${lastIndex}"]`);
+                cell?.scrollIntoView({ block: "nearest" });
+              },
+            });
+          });
+        },
+        { signal },
+      );
+      container.addEventListener("pointerenter", () => void loadViewer(), { signal, once: true });
+    };
+
+    bindViewer(grid, () => masonryItems);
+    bindViewer(monthsView, () => monthsFlat);
+    signal.addEventListener("abort", () => {
+      void viewerModule?.then(({ closePhotoViewer }) => closePhotoViewer());
+    }, { once: true });
 
     applyHashFromLocation();
     applyState();

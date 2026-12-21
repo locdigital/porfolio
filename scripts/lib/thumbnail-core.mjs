@@ -438,7 +438,7 @@ export function rankCandidates(candidates, {
 // Misc helpers
 // ---------------------------------------------------------------------------
 
-export const THUMBNAIL_WIDTHS = [480, 768, 1200];
+export const THUMBNAIL_WIDTHS = [480, 768, 1200, 2560];
 export const THUMBNAIL_RATIO = 16 / 9;
 
 export function variantFileName(slug, photoId, width) {

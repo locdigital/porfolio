@@ -62,14 +62,14 @@ export interface ResponsiveImageResult {
 /**
  * Pure dual-CDN image delivery pipeline (zero duplicate raster assets emitted into the build output):
  * 1. Tier 1 — Cloudflare R2 (`assets.loc.digital`): pre-generated 320w thumbnails + responsive
- *    480w/768w/1200w/1920w WebP/AVIF variants with immutable caching.
+ *    480w/768w/1200w/1920w/2560w WebP/AVIF variants with immutable caching.
  * 2. Tier 2 — UploadThing (`65wv0vnolo.ufs.sh`): served directly from UploadThing CDN without
  *    build-time re-downloading or duplicating onto Vercel.
  * 3. Tier 3 — Local static UI icons/logos (`/assets/logos/*`, `/assets/dock/*`).
  */
 export async function responsiveImageAttributes(
   source: string,
-  { width, height, widths = [480, 768, 1200, 1920], sizes }: ResponsiveImageOptions,
+  { width, height, widths = [480, 768, 1200, 1920, 2560], sizes }: ResponsiveImageOptions,
 ): Promise<ResponsiveImageResult> {
   // Tier 1: Pre-generated responsive variants verified on Cloudflare R2.
   const r2Responsive = buildR2ResponsiveImage(source, { width, height, widths, sizes });

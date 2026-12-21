@@ -79,11 +79,11 @@ const visibleDividerWidth = Math.max(dividerWidth, 2);
 const defaultPair = {
   category: "Analytics & Growth Dashboard",
   before: {
-    src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
+    src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=2560&q=85",
     alt: "Baseline Analytics & Spend Dashboard",
   },
   after: {
-    src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
+    src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=2560&q=85",
     alt: "Scaled Conversion Engine & ROAS Dashboard",
   },
 };

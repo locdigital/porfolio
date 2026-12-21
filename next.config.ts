@@ -23,6 +23,11 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   trailingSlash: false,
   reactStrictMode: true,
+  // These routes read image EXIF during prerendering. Vercel serves public assets separately.
+  outputFileTracingExcludes: {
+    "/photos": ["./public/**/*"],
+    "/api/photos-index.json": ["./public/**/*"],
+  },
   // Hide the idle Next.js "N" badge in dev; errors still surface when they happen.
   devIndicators: false,
   env: {

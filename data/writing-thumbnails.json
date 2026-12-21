@@ -5,31 +5,38 @@
       "slug": "believe-in-yourself",
       "pexelsId": 4922626,
       "photoUrl": "https://www.pexels.com/photo/a-man-wearing-a-jacket-looking-at-the-mountains-4922626/",
-      "sourceUrl": "https://images.pexels.com/photos/4922626/pexels-photo-4922626.jpeg?auto=compress&cs=tinysrgb&w=2400",
-      "src": "/images/writing/auto/believe-in-yourself-4922626-1200.webp",
-      "width": 1200,
-      "height": 800,
+      "sourceUrl": "https://images.pexels.com/photos/4922626/pexels-photo-4922626.jpeg?auto=compress&cs=tinysrgb&w=2560&q=95",
+      "src": "/images/writing/auto/believe-in-yourself-4922626-2560.webp",
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
           "width": 480,
           "height": 320,
           "src": "/images/writing/auto/believe-in-yourself-4922626-480.webp",
-          "bytes": 20556,
+          "bytes": 19918,
           "quality": 80
         },
         {
           "width": 768,
           "height": 512,
           "src": "/images/writing/auto/believe-in-yourself-4922626-768.webp",
-          "bytes": 53414,
+          "bytes": 52570,
           "quality": 80
         },
         {
           "width": 1200,
           "height": 800,
           "src": "/images/writing/auto/believe-in-yourself-4922626-1200.webp",
-          "bytes": 140248,
+          "bytes": 139652,
           "quality": 80
+        },
+        {
+          "width": 2560,
+          "height": 1707,
+          "src": "/images/writing/auto/believe-in-yourself-4922626-2560.webp",
+          "bytes": 1143334,
+          "quality": 90
         }
       ],
       "alt": "Black-and-white photo of a lone figure standing before a wide mountain range",
@@ -55,31 +62,38 @@
       "slug": "bullshit-jobs",
       "pexelsId": 12526862,
       "photoUrl": "https://www.pexels.com/photo/empty-modern-interior-of-an-office-12526862/",
-      "sourceUrl": "https://images.pexels.com/photos/12526862/pexels-photo-12526862.jpeg?auto=compress&cs=tinysrgb&w=2400",
-      "src": "/images/writing/auto/bullshit-jobs-12526862-1200.webp",
-      "width": 1200,
-      "height": 792,
+      "sourceUrl": "https://images.pexels.com/photos/12526862/pexels-photo-12526862.jpeg?auto=compress&cs=tinysrgb&w=2560&q=95",
+      "src": "/images/writing/auto/bullshit-jobs-12526862-2560.webp",
+      "width": 2560,
+      "height": 1689,
       "variants": [
         {
           "width": 480,
           "height": 317,
           "src": "/images/writing/auto/bullshit-jobs-12526862-480.webp",
-          "bytes": 10162,
+          "bytes": 10068,
           "quality": 80
         },
         {
           "width": 768,
           "height": 507,
           "src": "/images/writing/auto/bullshit-jobs-12526862-768.webp",
-          "bytes": 18788,
+          "bytes": 18382,
           "quality": 80
         },
         {
           "width": 1200,
           "height": 792,
           "src": "/images/writing/auto/bullshit-jobs-12526862-1200.webp",
-          "bytes": 34038,
+          "bytes": 34128,
           "quality": 80
+        },
+        {
+          "width": 2560,
+          "height": 1689,
+          "src": "/images/writing/auto/bullshit-jobs-12526862-2560.webp",
+          "bytes": 226144,
+          "quality": 90
         }
       ],
       "alt": "Empty open-plan office with cubicles and idle desks in cool light",
@@ -103,31 +117,38 @@
       "slug": "fake-it-till-you-make-it",
       "pexelsId": 19658083,
       "photoUrl": "https://www.pexels.com/photo/illuminated-stage-of-an-empty-theater-19658083/",
-      "sourceUrl": "https://images.pexels.com/photos/19658083/pexels-photo-19658083.jpeg?auto=compress&cs=tinysrgb&w=2400",
-      "src": "/images/writing/auto/fake-it-till-you-make-it-19658083-1200.webp",
-      "width": 1200,
-      "height": 799,
+      "sourceUrl": "https://images.pexels.com/photos/19658083/pexels-photo-19658083.jpeg?auto=compress&cs=tinysrgb&w=2560&q=95",
+      "src": "/images/writing/auto/fake-it-till-you-make-it-19658083-2560.webp",
+      "width": 2560,
+      "height": 1703,
       "variants": [
         {
           "width": 480,
-          "height": 320,
+          "height": 319,
           "src": "/images/writing/auto/fake-it-till-you-make-it-19658083-480.webp",
-          "bytes": 14300,
+          "bytes": 14600,
           "quality": 80
         },
         {
           "width": 768,
           "height": 511,
           "src": "/images/writing/auto/fake-it-till-you-make-it-19658083-768.webp",
-          "bytes": 29786,
+          "bytes": 29954,
           "quality": 80
         },
         {
           "width": 1200,
-          "height": 799,
+          "height": 798,
           "src": "/images/writing/auto/fake-it-till-you-make-it-19658083-1200.webp",
-          "bytes": 57456,
+          "bytes": 55008,
           "quality": 80
+        },
+        {
+          "width": 2560,
+          "height": 1703,
+          "src": "/images/writing/auto/fake-it-till-you-make-it-19658083-2560.webp",
+          "bytes": 281476,
+          "quality": 90
         }
       ],
       "alt": "View from a lit stage out over the rows of an empty theater",
@@ -151,31 +172,38 @@
       "slug": "from-curiosity-to-creation",
       "pexelsId": 36598106,
       "photoUrl": "https://www.pexels.com/photo/open-notebook-with-blue-pen-in-natural-light-36598106/",
-      "sourceUrl": "https://images.pexels.com/photos/36598106/pexels-photo-36598106.jpeg?auto=compress&cs=tinysrgb&w=2400",
-      "src": "/images/writing/auto/from-curiosity-to-creation-36598106-1200.webp",
-      "width": 1200,
-      "height": 925,
+      "sourceUrl": "https://images.pexels.com/photos/36598106/pexels-photo-36598106.jpeg?auto=compress&cs=tinysrgb&w=2560&q=95",
+      "src": "/images/writing/auto/from-curiosity-to-creation-36598106-2560.webp",
+      "width": 2560,
+      "height": 1973,
       "variants": [
         {
           "width": 480,
           "height": 370,
           "src": "/images/writing/auto/from-curiosity-to-creation-36598106-480.webp",
-          "bytes": 9784,
+          "bytes": 9648,
           "quality": 80
         },
         {
           "width": 768,
           "height": 592,
           "src": "/images/writing/auto/from-curiosity-to-creation-36598106-768.webp",
-          "bytes": 18542,
+          "bytes": 18378,
           "quality": 80
         },
         {
           "width": 1200,
           "height": 925,
           "src": "/images/writing/auto/from-curiosity-to-creation-36598106-1200.webp",
-          "bytes": 36116,
+          "bytes": 35076,
           "quality": 80
+        },
+        {
+          "width": 2560,
+          "height": 1973,
+          "src": "/images/writing/auto/from-curiosity-to-creation-36598106-2560.webp",
+          "bytes": 242460,
+          "quality": 90
         }
       ],
       "alt": "Open notebook and blue pen crossed by bands of natural light",
@@ -199,31 +227,38 @@
       "slug": "just-keep-buying",
       "pexelsId": 434645,
       "photoUrl": "https://www.pexels.com/photo/white-stairs-wallpaper-434645/",
-      "sourceUrl": "https://images.pexels.com/photos/434645/pexels-photo-434645.jpeg?auto=compress&cs=tinysrgb&w=2400",
-      "src": "/images/writing/auto/just-keep-buying-434645-1200.webp",
-      "width": 1200,
-      "height": 900,
+      "sourceUrl": "https://images.pexels.com/photos/434645/pexels-photo-434645.jpeg?auto=compress&cs=tinysrgb&w=2560&q=95",
+      "src": "/images/writing/auto/just-keep-buying-434645-2560.webp",
+      "width": 2560,
+      "height": 1920,
       "variants": [
         {
           "width": 480,
           "height": 360,
           "src": "/images/writing/auto/just-keep-buying-434645-480.webp",
-          "bytes": 7380,
+          "bytes": 7288,
           "quality": 80
         },
         {
           "width": 768,
           "height": 576,
           "src": "/images/writing/auto/just-keep-buying-434645-768.webp",
-          "bytes": 13466,
+          "bytes": 13210,
           "quality": 80
         },
         {
           "width": 1200,
           "height": 900,
           "src": "/images/writing/auto/just-keep-buying-434645-1200.webp",
-          "bytes": 24724,
+          "bytes": 24672,
           "quality": 80
+        },
+        {
+          "width": 2560,
+          "height": 1920,
+          "src": "/images/writing/auto/just-keep-buying-434645-2560.webp",
+          "bytes": 152896,
+          "quality": 90
         }
       ],
       "alt": "Minimal white staircase climbing steadily along a bare wall",
@@ -247,31 +282,38 @@
       "slug": "my-first-100k",
       "pexelsId": 18452802,
       "photoUrl": "https://www.pexels.com/photo/a-city-is-covered-in-fog-and-the-sun-is-rising-18452802/",
-      "sourceUrl": "https://images.pexels.com/photos/18452802/pexels-photo-18452802.jpeg?auto=compress&cs=tinysrgb&w=2400",
-      "src": "/images/writing/auto/my-first-100k-18452802-1200.webp",
-      "width": 1200,
-      "height": 799,
+      "sourceUrl": "https://images.pexels.com/photos/18452802/pexels-photo-18452802.jpeg?auto=compress&cs=tinysrgb&w=2560&q=95",
+      "src": "/images/writing/auto/my-first-100k-18452802-2560.webp",
+      "width": 2560,
+      "height": 1703,
       "variants": [
         {
           "width": 480,
-          "height": 320,
+          "height": 319,
           "src": "/images/writing/auto/my-first-100k-18452802-480.webp",
-          "bytes": 16792,
+          "bytes": 16632,
           "quality": 80
         },
         {
           "width": 768,
           "height": 511,
           "src": "/images/writing/auto/my-first-100k-18452802-768.webp",
-          "bytes": 38184,
+          "bytes": 37778,
           "quality": 80
         },
         {
           "width": 1200,
-          "height": 799,
+          "height": 798,
           "src": "/images/writing/auto/my-first-100k-18452802-1200.webp",
-          "bytes": 83328,
+          "bytes": 81018,
           "quality": 80
+        },
+        {
+          "width": 2560,
+          "height": 1703,
+          "src": "/images/writing/auto/my-first-100k-18452802-2560.webp",
+          "bytes": 453804,
+          "quality": 90
         }
       ],
       "alt": "City skyline rising above a sea of fog at sunrise",
@@ -297,31 +339,38 @@
       "slug": "phoenix",
       "pexelsId": 31716802,
       "photoUrl": "https://www.pexels.com/photo/breathtaking-mountain-sunrise-over-misty-valley-31716802/",
-      "sourceUrl": "https://images.pexels.com/photos/31716802/pexels-photo-31716802.jpeg?auto=compress&cs=tinysrgb&w=2400",
-      "src": "/images/writing/auto/phoenix-31716802-1200.webp",
-      "width": 1200,
-      "height": 800,
+      "sourceUrl": "https://images.pexels.com/photos/31716802/pexels-photo-31716802.jpeg?auto=compress&cs=tinysrgb&w=2560&q=95",
+      "src": "/images/writing/auto/phoenix-31716802-2560.webp",
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
           "width": 480,
           "height": 320,
           "src": "/images/writing/auto/phoenix-31716802-480.webp",
-          "bytes": 8378,
+          "bytes": 8374,
           "quality": 80
         },
         {
           "width": 768,
           "height": 512,
           "src": "/images/writing/auto/phoenix-31716802-768.webp",
-          "bytes": 15402,
+          "bytes": 15244,
           "quality": 80
         },
         {
           "width": 1200,
           "height": 800,
           "src": "/images/writing/auto/phoenix-31716802-1200.webp",
-          "bytes": 28394,
+          "bytes": 27302,
           "quality": 80
+        },
+        {
+          "width": 2560,
+          "height": 1707,
+          "src": "/images/writing/auto/phoenix-31716802-2560.webp",
+          "bytes": 153546,
+          "quality": 90
         }
       ],
       "alt": "Sunrise breaking through clouds over a misty mountain valley",
@@ -345,31 +394,38 @@
       "slug": "reasons-to-stay-alive",
       "pexelsId": 8353689,
       "photoUrl": "https://www.pexels.com/photo/sunlight-shining-through-the-window-curtains-8353689/",
-      "sourceUrl": "https://images.pexels.com/photos/8353689/pexels-photo-8353689.jpeg?auto=compress&cs=tinysrgb&w=2400",
-      "src": "/images/writing/auto/reasons-to-stay-alive-8353689-1200.webp",
-      "width": 1200,
-      "height": 797,
+      "sourceUrl": "https://images.pexels.com/photos/8353689/pexels-photo-8353689.jpeg?auto=compress&cs=tinysrgb&w=2560&q=95",
+      "src": "/images/writing/auto/reasons-to-stay-alive-8353689-2560.webp",
+      "width": 2560,
+      "height": 1700,
       "variants": [
         {
           "width": 480,
           "height": 319,
           "src": "/images/writing/auto/reasons-to-stay-alive-8353689-480.webp",
-          "bytes": 10564,
+          "bytes": 10412,
           "quality": 80
         },
         {
           "width": 768,
           "height": 510,
           "src": "/images/writing/auto/reasons-to-stay-alive-8353689-768.webp",
-          "bytes": 21066,
+          "bytes": 21026,
           "quality": 80
         },
         {
           "width": 1200,
           "height": 797,
           "src": "/images/writing/auto/reasons-to-stay-alive-8353689-1200.webp",
-          "bytes": 48886,
+          "bytes": 47426,
           "quality": 80
+        },
+        {
+          "width": 2560,
+          "height": 1700,
+          "src": "/images/writing/auto/reasons-to-stay-alive-8353689-2560.webp",
+          "bytes": 668894,
+          "quality": 90
         }
       ],
       "alt": "Soft morning sunlight shining through window curtains in a dark room",
@@ -395,31 +451,38 @@
       "slug": "sa-pa",
       "pexelsId": 247599,
       "photoUrl": "https://www.pexels.com/photo/scenic-view-of-rice-paddy-247599/",
-      "sourceUrl": "https://images.pexels.com/photos/247599/pexels-photo-247599.jpeg?auto=compress&cs=tinysrgb&w=2400",
-      "src": "/images/writing/auto/sa-pa-247599-1200.webp",
-      "width": 1200,
-      "height": 801,
+      "sourceUrl": "https://images.pexels.com/photos/247599/pexels-photo-247599.jpeg?auto=compress&cs=tinysrgb&w=2560&q=95",
+      "src": "/images/writing/auto/sa-pa-247599-2560.webp",
+      "width": 2560,
+      "height": 1709,
       "variants": [
         {
           "width": 480,
           "height": 320,
           "src": "/images/writing/auto/sa-pa-247599-480.webp",
-          "bytes": 18846,
+          "bytes": 18534,
           "quality": 80
         },
         {
           "width": 768,
           "height": 513,
           "src": "/images/writing/auto/sa-pa-247599-768.webp",
-          "bytes": 46560,
+          "bytes": 45430,
           "quality": 80
         },
         {
           "width": 1200,
           "height": 801,
           "src": "/images/writing/auto/sa-pa-247599-1200.webp",
-          "bytes": 114992,
+          "bytes": 111634,
           "quality": 80
+        },
+        {
+          "width": 2560,
+          "height": 1709,
+          "src": "/images/writing/auto/sa-pa-247599-2560.webp",
+          "bytes": 813882,
+          "quality": 90
         }
       ],
       "alt": "Terraced rice fields curving down a hillside in soft mountain light",
@@ -445,31 +508,38 @@
       "slug": "work-smarter-not-harder",
       "pexelsId": 37365487,
       "photoUrl": "https://www.pexels.com/photo/minimalist-home-office-desk-setup-with-natural-light-37365487/",
-      "sourceUrl": "https://images.pexels.com/photos/37365487/pexels-photo-37365487.jpeg?auto=compress&cs=tinysrgb&w=2400",
-      "src": "/images/writing/auto/work-smarter-not-harder-37365487-1200.webp",
-      "width": 1200,
-      "height": 801,
+      "sourceUrl": "https://images.pexels.com/photos/37365487/pexels-photo-37365487.jpeg?auto=compress&cs=tinysrgb&w=2560&q=95",
+      "src": "/images/writing/auto/work-smarter-not-harder-37365487-2560.webp",
+      "width": 2560,
+      "height": 1708,
       "variants": [
         {
           "width": 480,
           "height": 320,
           "src": "/images/writing/auto/work-smarter-not-harder-37365487-480.webp",
-          "bytes": 7532,
+          "bytes": 7494,
           "quality": 80
         },
         {
           "width": 768,
-          "height": 513,
+          "height": 512,
           "src": "/images/writing/auto/work-smarter-not-harder-37365487-768.webp",
-          "bytes": 15722,
+          "bytes": 15130,
           "quality": 80
         },
         {
           "width": 1200,
           "height": 801,
           "src": "/images/writing/auto/work-smarter-not-harder-37365487-1200.webp",
-          "bytes": 31374,
+          "bytes": 30986,
           "quality": 80
+        },
+        {
+          "width": 2560,
+          "height": 1708,
+          "src": "/images/writing/auto/work-smarter-not-harder-37365487-2560.webp",
+          "bytes": 286248,
+          "quality": 90
         }
       ],
       "alt": "Minimal desk with a lamp and computer beside a sunlit window",
@@ -493,31 +563,38 @@
       "slug": "youth-without-regrets",
       "pexelsId": 4573063,
       "photoUrl": "https://www.pexels.com/photo/photo-of-a-person-standing-on-the-edge-of-a-cliff-4573063/",
-      "sourceUrl": "https://images.pexels.com/photos/4573063/pexels-photo-4573063.jpeg?auto=compress&cs=tinysrgb&w=2400",
-      "src": "/images/writing/auto/youth-without-regrets-4573063-1200.webp",
-      "width": 1200,
-      "height": 801,
+      "sourceUrl": "https://images.pexels.com/photos/4573063/pexels-photo-4573063.jpeg?auto=compress&cs=tinysrgb&w=2560&q=95",
+      "src": "/images/writing/auto/youth-without-regrets-4573063-2560.webp",
+      "width": 2560,
+      "height": 1708,
       "variants": [
         {
           "width": 480,
           "height": 320,
           "src": "/images/writing/auto/youth-without-regrets-4573063-480.webp",
-          "bytes": 17852,
+          "bytes": 17586,
           "quality": 80
         },
         {
           "width": 768,
-          "height": 513,
+          "height": 512,
           "src": "/images/writing/auto/youth-without-regrets-4573063-768.webp",
-          "bytes": 43988,
+          "bytes": 43164,
           "quality": 80
         },
         {
           "width": 1200,
           "height": 801,
           "src": "/images/writing/auto/youth-without-regrets-4573063-1200.webp",
-          "bytes": 101470,
+          "bytes": 100520,
           "quality": 80
+        },
+        {
+          "width": 2560,
+          "height": 1708,
+          "src": "/images/writing/auto/youth-without-regrets-4573063-2560.webp",
+          "bytes": 572860,
+          "quality": 90
         }
       ],
       "alt": "Tiny figure standing on the edge of a rocky cliff against a pale sky",

@@ -15,19 +15,19 @@ export const UPLOADTHING_CDN_ORIGIN = `https://${UPLOADTHING_CDN_HOST}`;
 /**
  * Standard responsive derivative widths generated for Cloudflare R2 asset delivery.
  */
-export const R2_RESPONSIVE_WIDTHS = [480, 768, 1200, 1920] as const;
+export const R2_RESPONSIVE_WIDTHS = [480, 768, 1200, 1920, 2560] as const;
 
 /**
  * Responsive display breakpoints matching actual layout containers:
  * 320px (thumbnails), 480px (mobile), 640px/768px (tablet & 2-col masonry),
  * 960px/1200px/1280px (desktop content), 1920px (large desktop & photography preview),
- * 2560px (high-resolution photography viewer).
+ * 2560px (2K QHD high-resolution display & photography viewer).
  */
 export const RESPONSIVE_IMAGE_WIDTHS = {
   thumbnail: [320, 480],
   card: [480, 768, 1200],
-  gallery: [480, 768, 1200],
-  hero: [480, 768, 1200, 1920],
+  gallery: [480, 768, 1200, 1920],
+  hero: [480, 768, 1200, 1920, 2560],
   viewer: [480, 768, 1200, 1920, 2560],
 } as const;
 
