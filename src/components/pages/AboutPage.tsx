@@ -29,7 +29,7 @@ const aboutParagraphs = [
     { label: "About" },
   ]} maxWidthVariant="default" pageType="ProfilePage" ogType="profile" schema={aboutSchema}>
   <header className="page-header" data-scope-kcwciaab="">
-    <h1 id="about-heading" className="page-title" data-scope-kcwciaab="">Hey, Loc here!</h1>
+    <h1 id="about-heading" className="page-title" data-scope-kcwciaab="">Hey, Loc (aka Henry) here!</h1>
     <p className="page-lead" data-scope-kcwciaab="">A little more about me.</p>
   </header>
   <div className="about-layout" data-scope-kcwciaab="">
