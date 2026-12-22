@@ -648,13 +648,13 @@
   }
 
   .pv-info {
-    top: auto;
+    top: calc(var(--pv-bar-h) + 6px);
     right: 8px;
     left: 8px;
-    bottom: calc(var(--pv-strip-h) + 8px);
+    bottom: auto;
     width: auto;
-    max-height: 55%;
-    transform-origin: bottom center;
+    max-height: calc(100% - var(--pv-bar-h) - var(--pv-strip-h) - 20px);
+    transform-origin: top center;
   }
 }
 
