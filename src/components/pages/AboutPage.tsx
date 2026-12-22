@@ -17,7 +17,7 @@ const aboutSchema = pageSchema({
 });
 
 const aboutParagraphs = [
-  "I’m Loc, also known as Henry. Born in My Tho and now based in Sai Gon, I work in digital media, bringing together creative thinking, performance marketing, and data.",
+  "I’m Loc, aka Henry. Born in My Tho and now based in Sai Gon, I work in digital media, bringing together creative thinking, performance marketing, and data.",
   "I started on social media in ninth grade and was selling Facebook pages by the end of high school, learning marketing before I knew its name. Graphic Design at Arena and Digital Marketing at FPT University later gave those skills some structure.",
   "Since then, I’ve worked across entertainment, education, coworking, and FMCG, growing TikTok Shop businesses and running campaigns on Google, Meta, and TikTok. I start with one question, what’s holding growth back, then work on the creative, the campaigns, and what happens after the click. Lately that includes AI tools and vibe-coded websites.",
   "Outside work, I take photos, cycle, plan treks, and spend too much time on my desk setup. Photography started with framing scenes between my fingers as a kid; now it’s my reason to travel slowly and notice more.",
@@ -30,7 +30,7 @@ const aboutParagraphs = [
   ]} maxWidthVariant="default" pageType="ProfilePage" ogType="profile" schema={aboutSchema}>
   <header className="page-header" data-scope-kcwciaab="">
     <h1 id="about-heading" className="page-title" data-scope-kcwciaab="">Hey, Loc here!</h1>
-    <p className="page-lead" data-scope-kcwciaab="">aka Henry</p>
+    <p className="page-lead" data-scope-kcwciaab="">A little more about me.</p>
   </header>
   <div className="about-layout" data-scope-kcwciaab="">
     <article className="about-story" aria-labelledby="about-heading" data-scope-kcwciaab="">
