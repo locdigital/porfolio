@@ -194,9 +194,8 @@ const scriptI18n = {
                 </button>
               ))}
 
-              <div className="mp-menu-divider" role="separator" data-scope-jzwtrvud="" />
-
-              <div className="mp-menu-scroll" data-scope-jzwtrvud="">
+              {/* Album entries stay in the DOM (hidden) so #album/<slug> links still resolve and label the filter. */}
+              <div className="mp-menu-scroll" hidden data-scope-jzwtrvud="">
                 {enhancedLocations.map((loc, __key: number) => (
                   <button key={__key} type="button" className="mp-menu-item" role="menuitemradio" aria-checked="false" data-filter-val={`album:${loc.slug}`} data-filter-text={loc.displayName} data-scope-jzwtrvud="">
                     <span className="mp-menu-check" aria-hidden="true" data-scope-jzwtrvud="">✓</span>
