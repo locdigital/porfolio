@@ -11,6 +11,7 @@ import PhotosIndexPageScript from "./PhotosIndexPage.script";
 import { getPhotosIndexData } from "./photos-index-data";
 export default async function PhotosIndexPage(props: Record<string, any> & { children?: React.ReactNode; currentPath?: string }) {
 const { photosUi, photosBasePath, regionLabel, normalizeSearchServer, locations, enhancedLocations, initialGridPhotos, availableRegions, mapDestinations } = await getPhotosIndexData();
+const folderDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "Asia/Ho_Chi_Minh" });
 
 const safeInlineJson = (data: unknown) =>
   JSON.stringify(data).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
@@ -239,11 +240,19 @@ const scriptI18n = {
 
         
         <div id="mp-albums-view" className="mp-albums-view" hidden data-scope-jzwtrvud="">
+          <div className="finder-list-head" aria-hidden="true" data-scope-jzwtrvud="">
+            <span data-scope-jzwtrvud="">Name</span>
+            <span data-scope-jzwtrvud="">Date Added</span>
+          </div>
           <div id="mp-folders-grid" className="glass-folder-grid" data-scope-jzwtrvud="">
             {enhancedLocations.map((loc, __key: number) => (
               <A key={__key} className="glass-folder-item" href={`${photosBasePath}/${loc.slug}`} data-region={loc.region} data-search={normalizeSearchServer(`${loc.displayName} ${loc.region} ${loc.displayRegion} ${loc.displayCountry} ${loc.displayHeadline} ${loc.slug}`)} data-href={`${photosBasePath}/${loc.slug}`} data-scope-jzwtrvud="">
                 <FinderFolderIcon className="glass-folder-icon" />
                 <span className="finder-folder-name" data-scope-jzwtrvud="">{loc.displayName}</span>
+                <span className="finder-folder-row-meta" data-scope-jzwtrvud="">
+                  <span className="finder-folder-count" data-scope-jzwtrvud="">{loc.photoCount} {loc.photoCount === 1 ? "photo" : "photos"}</span>
+                  {loc.updatedTimestamp > 0 && <span className="finder-folder-date" data-scope-jzwtrvud="">{folderDate.format(new Date(loc.updatedTimestamp))}</span>}
+                </span>
               </A>
             ))}
           </div>
