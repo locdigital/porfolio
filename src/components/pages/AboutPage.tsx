@@ -19,7 +19,7 @@ const aboutSchema = pageSchema({
 const aboutParagraphs = [
   "I’m Loc, aka Henry. Born in My Tho and now based in Sai Gon, I work in digital media, bringing together creative thinking, performance marketing, and data.",
   "I started on social media in ninth grade and was selling Facebook pages by the end of high school, learning marketing before I knew its name. Graphic Design at Arena and Digital Marketing at FPT University later gave those skills some structure.",
-  "Since then, I’ve worked across entertainment, education, coworking, and FMCG, growing TikTok Shop businesses and running campaigns on Google, Meta, and TikTok. I start with one question, what’s holding growth back, then work on the creative, the campaigns, and what happens after the click. Lately that includes AI tools and vibe-coded websites.",
+  "Since then, I’ve worked across entertainment, education, coworking, and FMCG, growing TikTok Shop businesses and running campaigns on Google, Meta, and TikTok. I start with one question, what’s holding growth back, then work on the creative, the campaigns, and what happens after the click.",
   "Outside work, I take photos, cycle, plan treks, and spend too much time on my desk setup. Photography started with framing scenes between my fingers as a kid; now it’s my reason to travel slowly and notice more.",
 ];
 

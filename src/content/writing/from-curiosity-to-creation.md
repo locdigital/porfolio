@@ -42,8 +42,6 @@ Every campaign, landing page, and tracking dashboard became another iteration of
 
 The same thread runs through the things I do outside client work. Long before I owned a camera, I used to make a rectangle with my fingers to frame whatever caught my eye. Eventually that habit pushed me to save up for my first camera, and today photography and highland trekking still give me a reason to slow down and pay attention.
 
-Lately, that curiosity has pulled me into AI tools and building websites through vibe coding. Even when the tools change, the process feels familiar: start small, stay close to the details, figure out why something feels off, and keep refining until it works cleanly.
-
 > You rarely have everything figured out at the beginning. Most meaningful work is just curiosity, stayed with long enough to become something real.
 
 Looking back, none of those steps felt dramatic on the day they happened. Taken together, they turned into a way of working—one built around staying curious enough to start, and patient enough to make things work one step at a time.
