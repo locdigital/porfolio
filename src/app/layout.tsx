@@ -11,6 +11,7 @@ import { EXTENSION_GUARD_SCRIPT } from "@/components/shell/extension-guard";
 import DesktopShellHost from "@/components/shell/DesktopShellHost";
 import RouteEvents from "@/components/shell/RouteEvents";
 import { Analytics } from "@vercel/analytics/next";
+import AwayTabTitle from "@/components/shell/AwayTabTitle";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -97,6 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
           {children}
         </div>
+        <AwayTabTitle />
         <Analytics />
       </body>
     </html>
