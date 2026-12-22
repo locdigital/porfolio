@@ -16,7 +16,7 @@ export interface ViewerPhoto {
   timeZone?: string;
   location?: string;
   album?: string;
-  /** Album page link, shown as "Open album" (left out on the album page itself). */
+  /** Album page link, used by "Copy link" (falls back to the current page). */
   href?: string;
   fileName?: string;
   format?: string;
@@ -61,6 +61,8 @@ const ICONS = {
   prev: '<path d="m15 18-6-6 6-6"/>',
   cloud: '<path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12.5 3.5 3.5 0 0 0 7 19h10.5Z"/><path d="m9 14 2 2 4-4"/>',
   pin: '<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
 };
 
 /**
@@ -121,10 +123,6 @@ const GLYPHS = {
     t: [-8.740268554687418, 95.8994140625],
     size: [20.37, 19.8],
     d: "M 85.9375 -14.209 L 85.9375 -4.44336 L 108.838 -4.44336 C 124.17 -4.44336 133.545 -13.5254 133.545 -25.9277 C 133.545 -36.2793 127.637 -44.6289 117.92 -48.4863 C 117.969 -70.5566 102.051 -86.4746 81.5918 -86.4746 C 68.6035 -86.4746 58.8379 -79.7852 52.7344 -70.9473 C 41.0645 -73.8281 27.2949 -64.9902 26.8066 -51.2207 C 15.625 -49.3164 8.74023 -40.0391 8.74023 -28.2227 C 8.74023 -15.0879 18.75 -4.44336 35.0098 -4.44336 L 56.1523 -4.44336 L 56.1523 -14.209 L 35.0098 -14.209 C 24.3652 -14.209 18.6035 -20.5566 18.6035 -28.418 C 18.6035 -37.5488 24.6094 -43.9453 34.5703 -43.9453 C 35.3027 -43.9453 35.5957 -44.3359 35.5469 -45.0195 C 35.2539 -59.5703 45.6543 -64.2578 56.1523 -61.1816 C 56.7871 -61.0352 57.1777 -61.1328 57.4707 -61.6699 C 62.1582 -70.2148 69.4336 -76.7578 81.543 -76.7578 C 96.875 -76.7578 107.812 -64.5996 108.545 -50.3906 C 108.691 -47.8027 108.496 -44.9219 108.301 -42.5781 C 108.203 -41.8945 108.496 -41.5039 109.131 -41.4062 C 118.066 -39.6973 123.682 -34.5215 123.682 -26.3672 C 123.682 -19.2383 118.701 -14.209 108.643 -14.209 Z M 71.0449 25.4395 C 72.2656 25.4395 73.291 25 74.5117 23.877 L 90.918 8.44727 C 91.7969 7.66602 92.2363 6.73828 92.2363 5.56641 C 92.2363 3.27148 90.3809 1.61133 88.1348 1.61133 C 87.0117 1.61133 85.8887 2.09961 85.0586 2.97852 L 78.2715 9.81445 L 75.1465 13.4277 L 75.6348 6.20117 L 75.6348 -35.6934 C 75.6348 -38.0859 73.584 -40.1855 71.0449 -40.1855 C 68.5547 -40.1855 66.4551 -38.0859 66.4551 -35.6934 L 66.4551 6.20117 L 66.9922 13.4277 L 63.8184 9.81445 L 57.0312 2.97852 C 56.2012 2.09961 55.0781 1.61133 53.9551 1.61133 C 51.709 1.61133 49.9023 3.27148 49.9023 5.56641 C 49.9023 6.73828 50.293 7.66602 51.1719 8.44727 L 67.5781 23.877 C 68.7988 25 69.873 25.4395 71.0449 25.4395 Z",
-  },
-  more: {
-    ...CIRCLE_BOX,
-    d: `${CIRCLE_RING} M 36.5234 -27.8809 C 40.5762 -27.8809 43.8965 -31.1523 43.8965 -35.2539 C 43.8965 -39.3066 40.5273 -42.627 36.5234 -42.627 C 32.4219 -42.627 29.1016 -39.3066 29.1016 -35.2539 C 29.1016 -31.1523 32.4219 -27.8809 36.5234 -27.8809 Z M 59.1797 -27.8809 C 63.2324 -27.8809 66.5527 -31.1523 66.5527 -35.2539 C 66.5527 -39.3066 63.2324 -42.627 59.1797 -42.627 C 55.127 -42.627 51.8066 -39.3066 51.8066 -35.2539 C 51.8066 -31.1523 55.127 -27.8809 59.1797 -27.8809 Z M 81.8359 -27.8809 C 85.9375 -27.8809 89.209 -31.1523 89.209 -35.2539 C 89.209 -39.3066 85.9375 -42.627 81.8359 -42.627 C 77.7832 -42.627 74.4629 -39.3066 74.4629 -35.2539 C 74.4629 -31.1523 77.7832 -27.8809 81.8359 -27.8809 Z`,
   },
 } satisfies Record<string, Glyph>;
 
@@ -261,25 +259,8 @@ export function openPhotoViewer({ photos, index: startIndex, author = "Phuc Loc 
   const infoBtn = iconButton("Get info about this photo", GLYPHS.info);
   infoBtn.setAttribute("aria-pressed", "false");
   const downloadBtn = iconButton("Download", GLYPHS.download);
-  const moreWrap = el("div", "pv-more");
-  const moreBtn = iconButton("More…", GLYPHS.more);
-  moreBtn.setAttribute("aria-haspopup", "menu");
-  moreBtn.setAttribute("aria-expanded", "false");
-  const moreMenu = el("div", "pv-menu");
-  moreMenu.setAttribute("role", "menu");
-  moreMenu.hidden = true;
-  const menuItem = (label: string) => {
-    const item = el("button", "pv-menu-item", label);
-    item.type = "button";
-    item.setAttribute("role", "menuitem");
-    return item;
-  };
-  const albumItem = menuItem("Open album");
-  const originalItem = menuItem("Open original");
-  const copyItem = menuItem("Copy link");
-  moreMenu.append(albumItem, originalItem, copyItem);
-  moreWrap.append(moreBtn, moreMenu);
-  barRight.append(infoBtn, downloadBtn, moreWrap);
+  const copyBtn = iconButton("Copy link", ICONS.link);
+  barRight.append(infoBtn, downloadBtn, copyBtn);
   bar.append(barLeft, barCenter, barRight);
 
   const stage = el("div", "pv-stage");
@@ -583,7 +564,6 @@ export function openPhotoViewer({ photos, index: startIndex, author = "Phuc Loc 
 
     titleEl.textContent = formatTitle(photo);
     countEl.textContent = `${index + 1} of ${photos.length}`;
-    albumItem.hidden = !photo.href;
     prevBtn.hidden = index === 0;
     nextBtn.hidden = index === photos.length - 1;
 
@@ -637,49 +617,22 @@ export function openPhotoViewer({ photos, index: startIndex, author = "Phuc Loc 
     { signal },
   );
 
-  const setMenu = (open: boolean) => {
-    moreMenu.hidden = !open;
-    moreBtn.setAttribute("aria-expanded", String(open));
-    moreBtn.classList.toggle("is-active", open);
-    if (open) moreMenu.querySelector<HTMLElement>(".pv-menu-item:not([hidden])")?.focus();
-  };
-  moreBtn.addEventListener("click", () => setMenu(moreMenu.hidden), { signal });
-  document.addEventListener(
-    "pointerdown",
-    (event) => {
-      if (!moreMenu.hidden && !moreWrap.contains(event.target as Node)) setMenu(false);
-    },
-    { signal },
-  );
-  albumItem.addEventListener(
-    "click",
-    () => {
-      const href = photos[index].href;
-      if (!href) return;
-      close();
-      window.location.assign(href);
-    },
-    { signal },
-  );
-  originalItem.addEventListener(
-    "click",
-    () => {
-      setMenu(false);
-      window.open(photos[index].src, "_blank", "noopener");
-    },
-    { signal },
-  );
-  copyItem.addEventListener(
+  let copiedTimer = 0;
+  copyBtn.addEventListener(
     "click",
     () => {
       const photo = photos[index];
       const link = new URL(photo.href || window.location.href, window.location.href).toString();
       void navigator.clipboard?.writeText(link).catch(() => {});
-      copyItem.textContent = "Copied";
-      window.setTimeout(() => {
-        copyItem.textContent = "Copy link";
-        setMenu(false);
-      }, 900);
+      copyBtn.replaceChildren(icon(ICONS.check));
+      copyBtn.setAttribute("aria-label", "Link copied");
+      copyBtn.title = "Link copied";
+      window.clearTimeout(copiedTimer);
+      copiedTimer = window.setTimeout(() => {
+        copyBtn.replaceChildren(icon(ICONS.link));
+        copyBtn.setAttribute("aria-label", "Copy link");
+        copyBtn.title = "Copy link";
+      }, 1200);
     },
     { signal },
   );
@@ -708,12 +661,6 @@ export function openPhotoViewer({ photos, index: startIndex, author = "Phuc Loc 
       const target = event.target as HTMLElement | null;
       if (target?.tagName === "INPUT" && target !== zoomSlider) return;
       if (event.key === "Escape") {
-        if (!moreMenu.hidden) {
-          event.preventDefault();
-          setMenu(false);
-          moreBtn.focus();
-          return;
-        }
         if (document.fullscreenElement) return; // the browser leaves full screen first
         event.preventDefault();
         close();
