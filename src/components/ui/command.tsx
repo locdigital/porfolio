@@ -37,13 +37,13 @@ export interface CommandDialogProps extends DialogProps {
 const CommandDialog = ({
   children,
   title = "Command palette",
-  description = "Search pages, work, writing, growth playbooks, and photography.",
+  description = "Search pages, work, writing, tools, and photography.",
   commandProps,
   ...props
 }: CommandDialogProps) => {
   return (
     <Dialog {...props}>
-      <DialogContent className="top-[max(1rem,env(safe-area-inset-top))] max-h-[calc(100dvh-2rem-env(safe-area-inset-top))] w-[calc(100%-1.5rem)] max-w-[680px] translate-y-0 overflow-hidden rounded-2xl p-0 shadow-2xl shadow-black/20 sm:top-1/2 sm:max-h-[calc(100%-3rem)] sm:w-[calc(100%-2rem)] sm:-translate-y-1/2 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5 sm:[&>button:last-child]:hidden">
+      <DialogContent overlayClassName="motion-palette-overlay" className="motion-palette top-[max(1rem,env(safe-area-inset-top))] max-h-[calc(100dvh-2rem-env(safe-area-inset-top))] w-[calc(100%-1.5rem)] max-w-[680px] translate-y-0 overflow-hidden rounded-2xl p-0 shadow-2xl shadow-black/20 sm:top-1/2 sm:max-h-[calc(100%-3rem)] sm:w-[calc(100%-2rem)] sm:-translate-y-1/2 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5 sm:[&>button:last-child]:hidden">
         <DialogTitle className="sr-only">{title}</DialogTitle>
         <DialogDescription className="sr-only">{description}</DialogDescription>
         <Command
@@ -63,12 +63,13 @@ const CommandDialog = ({
 export interface CommandInputProps
   extends React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input> {
   wrapperClassName?: string;
+  searchIcon?: React.ComponentType<{ size: number; className?: string }>;
 }
 
 const CommandInput = React.forwardRef<
   React.ComponentRef<typeof CommandPrimitive.Input>,
   CommandInputProps
->(({ className, wrapperClassName, ...props }, ref) => (
+>(({ className, wrapperClassName, searchIcon: SearchIcon = Search, ...props }, ref) => (
   <div
     className={cn(
       "flex items-center border-0 border-b border-solid border-input px-3",
@@ -76,7 +77,7 @@ const CommandInput = React.forwardRef<
     )}
     cmdk-input-wrapper=""
   >
-    <Search
+    <SearchIcon
       size={16}
       aria-hidden="true"
       className="me-2.5 shrink-0 text-muted-foreground/80"

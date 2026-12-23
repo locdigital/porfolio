@@ -47,7 +47,7 @@ describe("Dock configuration", () => {
 
 describe("WindowManager state transitions", () => {
   it("keeps the Dock reachable after repeated app selections without changing stack order", () => {
-    let state = createInitialWindowState("/growth");
+    let state = createInitialWindowState("/work");
     state = windowManagerReducer(state, { type: "OPEN_APP", id: "spotify" });
     state = windowManagerReducer(state, { type: "TOGGLE_PIN_APP", id: "spotify" });
     for (let i = 0; i < 100; i++) {
@@ -65,7 +65,7 @@ describe("WindowManager state transitions", () => {
   });
 
   it("focuses without resizing, then maximizes and restores the same window position", () => {
-    let state = createInitialWindowState("/growth");
+    let state = createInitialWindowState("/work");
     state = windowManagerReducer(state, { type: "OPEN_APP", id: "netflix" });
     state = windowManagerReducer(state, { type: "MOVE_WINDOW", id: "netflix", offsetX: 80, offsetY: 40 });
     state = windowManagerReducer(state, { type: "OPEN_APP", id: "spotify" });
@@ -82,7 +82,7 @@ describe("WindowManager state transitions", () => {
   });
 
   it("raises the selected app above widgets and restores their order when refocused", () => {
-    let state = createInitialWindowState("/growth");
+    let state = createInitialWindowState("/work");
     state = windowManagerReducer(state, { type: "OPEN_APP", id: "spotify" });
     state = windowManagerReducer(state, { type: "TOGGLE_PIN_APP", id: "spotify" });
     state = windowManagerReducer(state, { type: "OPEN_APP", id: "netflix" });
@@ -127,6 +127,16 @@ describe("WindowManager state transitions", () => {
     expect(getWindowZIndex(restored.windows.netflix)).toBeGreaterThan(
       getWindowZIndex(restored.windows.workspace),
     );
+  });
+
+  it("fills apps missing from an older saved state on RESTORE_STATE", () => {
+    const initial = createInitialWindowState("/work");
+    const { notes: _notes, ...olderWindows } = initial.windows;
+    const saved = { ...initial, windows: olderWindows } as unknown as typeof initial;
+
+    const restored = windowManagerReducer(initial, { type: "RESTORE_STATE", state: saved });
+    expect(restored.windows.notes).toMatchObject({ id: "notes", isOpen: false, isPinned: false });
+    expect(restored.windows.workspace.isOpen).toBe(true);
   });
 
   it("resolves dedicated routes and subpaths to their matching app", () => {

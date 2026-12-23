@@ -3,6 +3,7 @@ import "../styles/global.css";
 import "../styles/dashboard.css";
 import "../styles/motion-tokens.css";
 import "../styles/page-transitions.css";
+import "../styles/motion-layer.css";
 import "../components/dock/dock.styles.css";
 import { GTM_CONTAINER_ID, WORKSPACE_WALLPAPER } from "@/config/site";
 import { SITE_URL } from "@/lib/seo";

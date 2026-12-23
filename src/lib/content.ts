@@ -1,5 +1,5 @@
 // Portfolio content is read from the local content collections (src/lib/collections.tsx) at build time.
-import { getCollection, type CollectionEntry } from "@/lib/collections";
+import { getCollection } from "@/lib/collections";
 import { resolveAssetUrl } from "./assets";
 import { resolvePhotoAlt } from "./photo-alt";
 
@@ -305,20 +305,4 @@ export async function getGear(): Promise<GearData | undefined> {
       })),
     })),
   };
-}
-
-export async function getGrowthPlaybooks(): Promise<CollectionEntry<"growth">[]> {
-  try {
-    const entries = await getCollection(
-      "growth",
-      ({ data }) => !data.draft && data.status === "published",
-    );
-    return entries.sort(
-      (a, b) =>
-        (b.data.updatedAt ?? b.data.publishedAt).getTime() -
-        (a.data.updatedAt ?? a.data.publishedAt).getTime(),
-    );
-  } catch {
-    return [];
-  }
 }

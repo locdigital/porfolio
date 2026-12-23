@@ -18,6 +18,7 @@ import {
   windowManagerReducer,
 } from "./window-manager";
 import { readHostWindowState } from "../../lib/host-window-state";
+import { getHostAppForPath, isStandaloneHostApp } from "../../lib/host-apps";
 import { getUiCopy } from "../../i18n/ui";
 
 const DesktopWidget = lazy(() => import("./DesktopWidget").then((module) => ({ default: module.DesktopWidget })));
@@ -163,8 +164,7 @@ function DesktopShellInner({ initialPath = typeof window !== "undefined" ? windo
           }
         }
       }
-      const currentHostApp: AppId =
-        getDefaultAppForPath(window.location.pathname) === "photos" ? "photos" : "workspace";
+      const currentHostApp: AppId = getHostAppForPath(window.location.pathname);
       const hostSaved = readHostWindowState(sessionStorage, currentHostApp);
       if (hostSaved.closed) {
         dispatch({ type: "CLOSE_APP", id: currentHostApp });
@@ -228,8 +228,7 @@ function DesktopShellInner({ initialPath = typeof window !== "undefined" ? windo
 
   const syncDocumentTitle = useCallback((activeApp: AppId | null) => {
     if (typeof document === "undefined") return;
-    const hostApp: AppId =
-      getDefaultAppForPath(hostPathnameRef.current) === "photos" ? "photos" : "workspace";
+    const hostApp: AppId = getHostAppForPath(hostPathnameRef.current);
     const nextTitle =
       !activeApp || activeApp === hostApp
         ? hostTitleRef.current
@@ -325,7 +324,7 @@ function DesktopShellInner({ initialPath = typeof window !== "undefined" ? windo
     syncDocumentTitle(state.activeApp);
   }, [state.activeApp, hostPathname, syncDocumentTitle]);
 
-  const hostWindowApp: AppId = getDefaultAppForPath(hostPathname) === "photos" ? "photos" : "workspace";
+  const hostWindowApp: AppId = getHostAppForPath(hostPathname);
 
   // Pin Mode: every bento app open + pinned. pinLayout[0] is the large centre
   // window; the rest fill the widget column in order.
@@ -652,7 +651,7 @@ function DesktopShellInner({ initialPath = typeof window !== "undefined" ? windo
         typeof window !== "undefined" &&
         getDefaultAppForPath(hostPathnameRef.current) === id &&
         id !== "workspace" &&
-        id !== "photos"
+        !isStandaloneHostApp(id)
       ) {
         void navigate("/");
       }

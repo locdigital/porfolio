@@ -48,7 +48,7 @@ flowchart TB
 
 The site is a Next.js 16 App Router app (see `docs/ARCHITECTURE.md`):
 
-- **Prerendered pages (all public routes, static or `generateStaticParams`):** `/`, `/about`, `/work`, `/work/[slug]`, `/services`, `/writing`, `/writing/[slug]`, `/writing/category/[category]`, `/growth`, `/growth/[slug]`, `/growth/automation`, `/growth/google-ads`, `/growth/meta-ads`, `/growth/metrics`, `/growth/tiktok-shop`, `/photos`, `/photos/[slug]`, `/gear`, `/privacy`, `/notes`, `/music/spotify`, `/entertainment/netflix`, plus a static 404.
+- **Prerendered pages (all public routes, static or `generateStaticParams`):** `/`, `/about`, `/work`, `/work/[slug]`, `/services`, `/writing`, `/writing/[slug]`, `/writing/category/[category]`, `/photos`, `/photos/[slug]`, `/gear`, `/privacy`, `/notes`, `/music/spotify`, `/entertainment/netflix`, plus a static 404.
 - **Prerendered public JSON (`force-static` route handlers):**
   - `/api/photos.json` (full photo feed with EXIF/camera/story metadata)
   - `/api/photos-widget.json` (compact 320px thumbnail feed for the macOS Photos widget)

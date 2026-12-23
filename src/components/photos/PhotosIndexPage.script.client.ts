@@ -5,6 +5,8 @@
   import { PHOTO_REGION_ALIASES as REGION_ALIASES } from "@/constants/regions";
   import { getPhotosLibraryHash, parsePhotosLibraryHash } from "../../lib/app-routes";
   import type { ViewerPhoto } from "../../scripts/photo-viewer";
+  import { flipLayout } from "../../scripts/motion/layout-flip";
+  import { loadFlip, motionFeatures } from "../../lib/motion/config";
 
   interface CompactPhoto {
     h: string;
@@ -108,6 +110,7 @@
   });
 
   function setupPhotosApp(app: HTMLElement, allPhotos: CompactPhoto[], signal: AbortSignal) {
+    if (motionFeatures.photoTransitions) void loadFlip();
 
     let i18n: PhotosScriptI18n = {
       basePath: "/photos",
@@ -285,6 +288,7 @@
       a.href = photo.h;
       a.className = "mp-cell";
       a.dataset.pvIndex = String(index);
+      a.dataset.flipId = photo.h;
 
       const media = document.createElement("div");
       media.className = "mp-cell-media";
@@ -392,6 +396,7 @@
           const card = document.createElement("a");
           card.href = photo.h;
           card.className = `mp-month-card${hasHero && idx === 0 ? " mp-month-card--hero" : ""}`;
+          card.dataset.flipId = photo.h;
           card.dataset.pvIndex = String(group.start + idx);
           card.setAttribute("aria-label", `${photo.a || photo.al} (${monthLabel})`);
 
@@ -593,6 +598,7 @@
         const card = document.createElement("button");
         card.type = "button";
         card.className = "mp-year-card";
+        if (cover) card.dataset.flipId = cover.h;
         card.setAttribute("aria-label", `${i18n.openYearPrefix} ${yearLabel} (${yearItems.length} ${i18n.photosUnit})`);
         card.addEventListener("click", () => {
           activeTimeValue = yearLabel;
@@ -962,7 +968,7 @@
             activeNav = "library";
           }
           scrollToTop();
-          applyState();
+          flipLayout(app, applyState);
         },
         { signal },
       );
@@ -1009,7 +1015,7 @@
           syncFilterControls();
           closeFilterMenu();
           scrollToTop();
-          applyState();
+          flipLayout(app, applyState);
         },
         { signal },
       );
@@ -1104,6 +1110,7 @@
                 const cell = container.querySelector<HTMLElement>(`a[data-pv-index="${lastIndex}"]`);
                 cell?.scrollIntoView({ block: "nearest" });
               },
+              origin: (i) => container.querySelector<HTMLElement>(`a[data-pv-index="${i}"]`),
             });
           });
         },

@@ -7,7 +7,7 @@
  * Also runs the small per-page layout fixes that used to run after a page swap.
  */
 import { shuffleGearGrid } from "../lib/gear-shuffle";
-import { PAGE_EVENTS } from "../lib/navigation";
+import { PAGE_EVENTS, onHistoryTraverse } from "../lib/navigation";
 
 type ScrollPosition = { top: number; left: number };
 type ScrollPositions = Record<string, ScrollPosition>;
@@ -93,7 +93,8 @@ document.addEventListener(
   { capture: true, passive: true },
 );
 
-window.addEventListener("popstate", () => {
+// Next.js renders a Back/Forward page before "popstate" fires; see onHistoryTraverse.
+onHistoryTraverse(() => {
   traversing = true;
 });
 

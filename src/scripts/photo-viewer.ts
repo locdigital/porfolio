@@ -1,6 +1,9 @@
 // Full-screen photo viewer in the style of Photos for the web: toolbar with date and
 // "n of N", zoom slider, Info panel, prev/next arrows and a filmstrip. Shared by the
 // Photos library grid and the album pages.
+import { dismissTransientOverlays } from "../lib/motion/config";
+import { NOTIFY_MESSAGES, copyToClipboard, notify } from "../lib/notify";
+import { animateViewerClose, animateViewerOpen } from "./motion/viewer-transition";
 
 export interface ViewerPhoto {
   /** Large image shown in the stage. */
@@ -34,6 +37,8 @@ export interface ViewerOptions {
   author?: string;
   /** Called with the photo index when the viewer closes, e.g. to scroll it into view. */
   onClose?: (index: number) => void;
+  /** The thumbnail of a photo, for the shared-element open/close transition. */
+  origin?: (index: number) => HTMLElement | null;
 }
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -205,7 +210,7 @@ const initials = (name: string) =>
 
 let activeViewer: { close: () => void } | null = null;
 
-export function openPhotoViewer({ photos, index: startIndex, author = "Phuc Loc Nguyen", onClose }: ViewerOptions) {
+export function openPhotoViewer({ photos, index: startIndex, author = "Phuc Loc Nguyen", onClose, origin }: ViewerOptions) {
   if (photos.length === 0) return;
   activeViewer?.close();
 
@@ -623,16 +628,20 @@ export function openPhotoViewer({ photos, index: startIndex, author = "Phuc Loc 
     () => {
       const photo = photos[index];
       const link = new URL(photo.href || window.location.href, window.location.href).toString();
-      void navigator.clipboard?.writeText(link).catch(() => {});
-      copyBtn.replaceChildren(icon(ICONS.check));
-      copyBtn.setAttribute("aria-label", "Link copied");
-      copyBtn.title = "Link copied";
-      window.clearTimeout(copiedTimer);
+      void copyToClipboard(link).then((ok) => {
+        // Confirm only what the clipboard actually accepted.
+        notify(ok ? { type: "success", message: NOTIFY_MESSAGES.linkCopied } : { type: "error", message: NOTIFY_MESSAGES.linkCopyFailed });
+        if (!ok || !root.isConnected) return;
+        copyBtn.replaceChildren(icon(ICONS.check));
+        copyBtn.setAttribute("aria-label", "Link copied");
+        copyBtn.title = "Link copied";
+        window.clearTimeout(copiedTimer);
       copiedTimer = window.setTimeout(() => {
         copyBtn.replaceChildren(icon(ICONS.link));
         copyBtn.setAttribute("aria-label", "Copy link");
         copyBtn.title = "Copy link";
       }, 1200);
+      });
     },
     { signal },
   );
@@ -710,7 +719,10 @@ export function openPhotoViewer({ photos, index: startIndex, author = "Phuc Loc 
     else window.setTimeout(finish, 180);
     if (activeViewer === handle) activeViewer = null;
     previousFocus?.focus?.({ preventScroll: true });
+    cancelOpenTransition();
     onClose?.(index);
+    // After onClose has scrolled the thumbnail into view, fly the photo back to it.
+    if (zoom <= 1.001) animateViewerClose(frame, image, origin?.(index));
   }
   closeBtn.addEventListener("click", close, { signal });
 
@@ -718,9 +730,11 @@ export function openPhotoViewer({ photos, index: startIndex, author = "Phuc Loc 
   activeViewer = handle;
 
   setInfo(infoOpen);
+  dismissTransientOverlays();
   document.body.style.overflow = "hidden";
   document.body.appendChild(root);
   show(index);
+  const cancelOpenTransition = animateViewerOpen(frame, origin?.(index));
   requestAnimationFrame(() => {
     root.classList.add("is-open");
     root.focus({ preventScroll: true });

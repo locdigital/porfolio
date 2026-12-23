@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown } from "lucide-react";
+import { Check as DefaultCheck, ChevronDown as DefaultChevron } from "lucide-react";
 import { PAGE_EVENTS } from "../../lib/navigation";
 import * as React from "react";
 
@@ -30,7 +30,10 @@ export interface SelectWithSearchOption {
   disabled?: boolean;
 }
 
+type SelectIcon = React.ComponentType<{ size: number; className?: string }>;
+
 export interface SelectWithSearchProps {
+  icons?: { Check: SelectIcon; ChevronDown: SelectIcon; Search: SelectIcon };
   id?: string;
   name?: string;
   dataKey?: string;
@@ -46,6 +49,10 @@ export interface SelectWithSearchProps {
   onValueChange?: (value: string) => void;
   allowDeselect?: boolean;
   disabled?: boolean;
+  /** Show the search field. Short lists can hide it; it stays focusable for keyboard use. */
+  searchable?: boolean;
+  /** Accessible name for the trigger when there is no visible label. */
+  ariaLabel?: string;
   align?: "start" | "center" | "end";
   className?: string;
   triggerClassName?: string;
@@ -53,6 +60,7 @@ export interface SelectWithSearchProps {
 }
 
 export function SelectWithSearch({
+  icons,
   id,
   name,
   dataKey,
@@ -68,11 +76,14 @@ export function SelectWithSearch({
   onValueChange,
   allowDeselect = true,
   disabled = false,
+  searchable = true,
+  ariaLabel,
   align = "start",
   className,
   triggerClassName,
   contentClassName,
 }: SelectWithSearchProps) {
+  const { Check = DefaultCheck, ChevronDown = DefaultChevron } = icons ?? {};
   const generatedId = React.useId();
   const triggerId = id ? `${id}-trigger` : generatedId;
   const isControlled = controlledValue !== undefined;
@@ -176,6 +187,7 @@ export function SelectWithSearch({
             variant="outline"
             role="combobox"
             aria-expanded={open}
+            aria-label={ariaLabel}
             disabled={disabled}
             data-active={currentValue ? "true" : "false"}
             className={cn(
@@ -193,7 +205,6 @@ export function SelectWithSearch({
             </span>
             <ChevronDown
               size={16}
-              strokeWidth={2}
               className={cn(
                 "ms-2 shrink-0 text-muted-foreground/80 transition-transform duration-150",
                 open && "rotate-180 text-foreground",
@@ -213,12 +224,15 @@ export function SelectWithSearch({
           align={align}
         >
           <Command
+            defaultValue={isControlled && selectedOption ? `${selectedOption.label} :: ${selectedOption.value}` : undefined}
             filter={filterCommandItem}
             loop
             className="command-search-results [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]]:p-1.5 [&_[cmdk-item]]:px-3 [&_[cmdk-item]]:py-2"
           >
             <CommandInput
+              searchIcon={icons?.Search}
               className="text-[length:var(--text-body-sm)]"
+              wrapperClassName={searchable ? undefined : "sr-only"}
               value={search}
               onValueChange={setSearch}
               placeholder={searchPlaceholder}
@@ -263,8 +277,7 @@ export function SelectWithSearch({
                       </div>
                       {isSelected && (
                         <Check
-                          size={15}
-                          strokeWidth={2}
+                          size={icons ? 16 : 15}
                           className="ms-auto shrink-0 text-foreground"
                           aria-hidden="true"
                         />

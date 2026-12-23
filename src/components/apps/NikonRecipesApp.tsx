@@ -225,11 +225,15 @@ export function NikonRecipesApp({ initialUrl, onUrlChange }: NikonRecipesAppProp
             <button
               type="button"
               onClick={() => handleCopyNotes(selectedRecipe)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.08] text-xs font-medium text-[#1d1d1f] hover:bg-black/[0.03] cursor-pointer transition shrink-0"
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition shrink-0 ${
+                copiedId === selectedRecipe.id
+                  ? "bg-[#286747] border-[#286747] text-white"
+                  : "bg-white border-black/[0.08] text-[#1d1d1f] hover:bg-black/[0.03]"
+              }`}
             >
               {copiedId === selectedRecipe.id ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                  <Check className="w-3.5 h-3.5" />
                   <span>Copied</span>
                 </>
               ) : (

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import type { AppId } from "../dock/dock.config";
+import { getHostAppForPath } from "../../lib/host-apps";
 
 interface EmbeddedRouteAppProps {
   appId: AppId;
@@ -66,8 +67,9 @@ export function EmbeddedRouteApp({
     const syncUrl = () => {
       const cleanUrl = readCleanIframeUrl(win);
       if (!cleanUrl) return;
-      if (appId === "photos" && !cleanUrl.startsWith("/photos")) return;
-      if (appId === "workspace" && cleanUrl.startsWith("/photos")) return;
+      // Each embedded window only reports URLs of its own app.
+      const urlApp = getHostAppForPath(new URL(cleanUrl, window.location.origin).pathname);
+      if ((appId === "photos" || appId === "workspace") && urlApp !== appId) return;
       onUrlChangeRef.current?.(cleanUrl, doc.title || undefined);
     };
 

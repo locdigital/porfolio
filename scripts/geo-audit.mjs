@@ -101,11 +101,9 @@ async function runAudit() {
   );
 
   const llmsTxt = (await getText("/llms.txt")).text;
-  check(llmsTxt.includes("https://loc.digital/growth"), "llms.txt missing /growth hub link");
-  check(llmsTxt.includes("https://loc.digital/growth/metrics"), "llms.txt missing /growth/metrics link");
   check(!llmsTxt.includes("current three articles"), "llms.txt still contains outdated 'three articles' text");
 
-  const redirectTargets = { "/contact": "/about", "/service": "/services", "/experience": "/about" };
+  const redirectTargets = { "/contact": "/about", "/service": "/services", "/experience": "/about", "/growth": "/", "/growth/metrics": "/" };
   const redirectSources = new Set(Object.keys(redirectTargets));
   for (const [source, target] of Object.entries(redirectTargets)) {
     const res = await get(source);
@@ -188,8 +186,6 @@ async function runAudit() {
     "/about",
     "/work",
     "/services",
-    "/growth",
-    "/growth/metrics",
     "/photos",
     "/writing",
     "/gear",
@@ -382,8 +378,6 @@ async function runAudit() {
   check(pageReports.get("/services")?.types.has("Service"), "/services missing Service schema");
   check(pageReports.get("/work")?.types.has("CollectionPage"), "/work missing CollectionPage schema");
   check(pageReports.get("/work/playah")?.types.has("CreativeWork"), "/work/playah missing CreativeWork schema");
-  check(pageReports.get("/growth")?.types.has("CollectionPage"), "/growth missing CollectionPage schema");
-  check(pageReports.get("/growth/metrics")?.types.has("TechArticle"), "/growth/metrics missing TechArticle schema");
   check(pageReports.get("/photos")?.types.has("CollectionPage"), "/photos missing CollectionPage schema");
   check(pageReports.get("/photos/trang-an")?.types.has("ImageGallery"), "/photos/trang-an missing ImageGallery schema");
   check(pageReports.get("/photos/trang-an")?.types.has("Place"), "/photos/trang-an missing Place schema");

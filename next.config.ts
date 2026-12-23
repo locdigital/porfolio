@@ -49,6 +49,8 @@ const nextConfig: NextConfig = {
       { source: "/contact", destination: "/about", permanent: true },
       { source: "/service", destination: "/services", permanent: true },
       { source: "/experience", destination: "/about", permanent: true },
+      { source: "/growth", destination: "/", permanent: true },
+      { source: "/growth/:path*", destination: "/", permanent: true },
     ];
   },
   async headers() {

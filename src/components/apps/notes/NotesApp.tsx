@@ -1,6 +1,6 @@
 import "./notes.css";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { ChevronLeft, Folder, LayoutGrid, List, PanelLeft, Search, Share, X } from "lucide-react";
+import { Check, ChevronLeft, Folder, LayoutGrid, List, PanelLeft, Search, Share, X } from "lucide-react";
 import {
   NOTES_ACCOUNT,
   NOTE_FOLDERS,
@@ -513,13 +513,13 @@ export function NotesApp({ initialUrl, onUrlChange }: NotesAppProps = {}) {
           <div className="notes-toolbar__trail">
             <button
               type="button"
-              className="notes-tool"
+              className={`notes-tool${copied ? " is-copied" : ""}`}
               onClick={handleShare}
               disabled={!showsNote}
-              aria-label="Copy link to this note"
+              aria-label={copied ? "Link copied" : "Copy link to this note"}
               title={copied ? "Link copied" : "Copy link"}
             >
-              <Share size={19} strokeWidth={1.5} />
+              {copied ? <Check size={19} strokeWidth={1.8} /> : <Share size={19} strokeWidth={1.5} />}
             </button>
             <label className="notes-search">
               <Search size={15} strokeWidth={1.8} aria-hidden="true" />
@@ -548,11 +548,6 @@ export function NotesApp({ initialUrl, onUrlChange }: NotesAppProps = {}) {
               )}
             </label>
           </div>
-          {copied && (
-            <div className="notes-toast" role="status">
-              Link copied
-            </div>
-          )}
         </header>
 
         <div className="notes-content">

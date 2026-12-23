@@ -16,6 +16,8 @@ interface NavItem {
   icon: HeroiconName;
   iconSrc?: string;
   exact?: boolean;
+  /** Other path prefixes that also mark this item active (e.g. localized routes). */
+  alsoActive?: string[];
 }
 
 interface NavSection {
@@ -62,7 +64,8 @@ const navSections: NavSection[] = [
   },
 ];
 
-const isItemActive = (href: string, exact?: boolean) => {
+const isItemActive = (href: string, exact?: boolean, alsoActive: string[] = []) => {
+  if (alsoActive.some((prefix) => activePath === prefix || activePath.startsWith(`${prefix}/`))) return true;
   const normHref = normalizePath(href);
   if (exact || normHref === "/") {
     return activePath === normHref;
@@ -105,7 +108,7 @@ const isCurrentPage = (href: string) => activePath === normalizePath(href);
             <div className="dash-nav-heading">{section.group}</div>
             <ul className="dash-nav-list" aria-label={section.group}>
               {section.items.map((item, __key: number) => {
-                const active = isItemActive(item.href, item.exact);
+                const active = isItemActive(item.href, item.exact, item.alsoActive);
                 const current = isCurrentPage(item.href);
                 return (
                   <li key={item.href}>

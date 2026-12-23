@@ -32,7 +32,6 @@ export interface UiCopy {
     work: string;
     services: string;
     writing: string;
-    growth: string;
     gear: string;
     privacy: string;
     photos: string;
@@ -66,7 +65,6 @@ export interface UiCopy {
       work: string;
       services: string;
       writing: string;
-      growth: string;
       metrics: string;
       gear: string;
       privacy: string;
@@ -262,7 +260,6 @@ export const UI_COPY: UiCopy = {
     work: "Work",
     services: "Services",
     writing: "Writing",
-    growth: "Growth Hub",
     gear: "Gear",
     privacy: "Privacy",
     photos: "Photos",
@@ -271,7 +268,7 @@ export const UI_COPY: UiCopy = {
     triggerLabel: "Search",
     placeholder: "Search pages, work, writing, photos...",
     dialogTitle: "Search workspace",
-    dialogDescription: "Search pages, case studies, writing, growth playbooks, and photography.",
+    dialogDescription: "Search pages, case studies, writing, and photography.",
     empty: "No results found. Try another title, topic, or place.",
     quickActionsHeading: "Quick actions",
     copyEmail: "Copy email address",
@@ -296,7 +293,6 @@ export const UI_COPY: UiCopy = {
       work: "Selected performance marketing case studies",
       services: "Growth and performance marketing services",
       writing: "Essays, notes, and field observations",
-      growth: "Playbooks, systems, and marketing formulas",
       metrics: "ROAS, MER, CAC, CVR, AOV, and contribution profit",
       gear: "Cameras, computers, and everyday tools",
       privacy: "How browsing data, storage, and contact inquiries are handled",

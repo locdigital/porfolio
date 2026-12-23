@@ -47,3 +47,34 @@
     --motion-ease-spring: linear(0, 0.0391 4.2%, 0.1283 8.3%, 0.2381 12.5%, 0.3512 16.7%, 0.4581 20.8%, 0.5541 25%, 0.6373 29.2%, 0.7079 33.3%, 0.7666 37.5%, 0.8147 41.7%, 0.8538 45.8%, 0.8852 50%, 0.9102 54.2%, 0.9301 58.3%, 0.9457 62.5%, 0.958 66.7%, 0.9676 70.8%, 0.975 75%, 0.9808 79.2%, 0.9853 83.3%, 0.9887 87.5%, 0.9914 91.7%, 0.9934 95.8%, 1);
   }
 }
+
+/* ── GSAP motion layer ─────────────────────────────────────────────────────
+   CSS mirror of lib/motion/config.ts for the entrances that must start at first
+   paint, before any JavaScript (text mask reveal, homepage intro, command palette).
+   The cubic-béziers match GSAP's power eases. */
+:root {
+  --motion-ease-power2-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --motion-ease-power3-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --motion-ease-power4-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --motion-ease-power2-in: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+
+  --motion-heading-duration: 460ms;
+  --motion-heading-intro-duration: 620ms;
+  --motion-support-duration: 320ms;
+  --motion-support-distance: 8px;
+  --motion-group-stagger: 45ms;
+
+  --motion-palette-in: 280ms;
+  --motion-palette-out: 170ms;
+  --motion-backdrop-in: 200ms;
+
+  --z-motion-preview: 95;
+  /* Above the photo viewer (2147483000): confirmations from the viewer must stay visible. */
+  --z-motion-island: 2147483001;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --motion-support-distance: 5px;
+  }
+}

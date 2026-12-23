@@ -36,7 +36,13 @@ interface Props {
   robots?: string;
   /** Path of the page (for canonical and Markdown alternate URLs). */
   path: string;
+  /** Content language (BCP 47). Defaults to English. */
+  lang?: string;
+  /** Language alternates (hreflang), as site paths. Include the page itself and x-default. */
+  alternates?: { hrefLang: string; path: string }[];
 }
+
+const OG_LOCALE: Record<string, string> = { en: "en_US", vi: "vi_VN" };
 
 export default function SiteHead(props: Props & { children?: React.ReactNode }) {
 
@@ -56,6 +62,8 @@ const {
   dateModified,
   noindex = false,
   robots,
+  lang = "en",
+  alternates = [],
 } = props;
 
 const canonicalHref = canonicalUrl(props.path);
@@ -84,6 +92,7 @@ const autoWebPageNode =
         primaryImageUrl: resolvedOgImage,
         datePublished,
         dateModified,
+        lang,
         breadcrumbId: breadcrumbNode?.["@id"] as string | undefined,
       })
     : null;
@@ -106,7 +115,12 @@ const jsonLd = !noindex ? safeJsonLd(graphSchema(graphNodes)) : "";
       <meta property="og:image:alt" content={ogImageAlt} />
       {!noindex && <meta property="og:url" content={canonicalHref} />}
       <meta property="og:type" content={ogType} />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content={OG_LOCALE[lang] ?? "en_US"} />
+      {alternates
+        .filter((alt) => alt.hrefLang !== lang && alt.hrefLang !== "x-default" && OG_LOCALE[alt.hrefLang])
+        .map((alt) => (
+          <meta key={`og-alt-${alt.hrefLang}`} property="og:locale:alternate" content={OG_LOCALE[alt.hrefLang]} />
+        ))}
       <meta property="og:site_name" content={siteName} />
       {ogType === "article" && datePublished && <meta property="article:published_time" content={datePublished} />}
       {ogType === "article" && dateModified && <meta property="article:modified_time" content={dateModified} />}
@@ -120,6 +134,10 @@ const jsonLd = !noindex ? safeJsonLd(graphSchema(graphNodes)) : "";
 
       {!noindex && <link rel="canonical" href={canonicalHref} />}
       {!noindex && <link rel="alternate" type="text/markdown" href={markdownUrl} title="Markdown version" />}
+      {!noindex &&
+        alternates.map((alt) => (
+          <link key={`hreflang-${alt.hrefLang}`} rel="alternate" hrefLang={alt.hrefLang} href={canonicalUrl(alt.path)} />
+        ))}
 
       {props.children}
       {!noindex && jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />}

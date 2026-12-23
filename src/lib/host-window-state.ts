@@ -1,3 +1,5 @@
+import { isStandaloneHostApp } from "./host-apps";
+
 export interface HostWindowState {
   closed: boolean;
   minimized: boolean;
@@ -5,7 +7,7 @@ export interface HostWindowState {
 }
 
 export function hostWindowStorageKey(app: string | undefined): string {
-  return `${app === "photos" ? "photos" : "workspace"}-window-state`;
+  return `${isStandaloneHostApp(app) ? app : "workspace"}-window-state`;
 }
 
 export function readHostWindowState(

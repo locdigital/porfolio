@@ -14,7 +14,6 @@ const workPath = "/work";
 const contactPath = "/about";
 const photosPath = "/photos";
 const servicesPath = "/services";
-const growthPath = "/growth";
 const publishedLocations = await getPhotoLocations();
 const galleryCount = publishedLocations.length;
 
@@ -61,12 +60,6 @@ const galleryCount = publishedLocations.length;
         <li>
           <A href={workPath} className="dash-link" style={{"fontSize":"var(--text-body-sm)","fontWeight":"500","display":"inline-flex","alignItems":"center","gap":"4px"} as React.CSSProperties}>
             <span>Work (6 case studies)</span>
-            <ArrowRight size={13} aria-hidden="true" />
-          </A>
-        </li>
-        <li>
-          <A href={growthPath} className="dash-link" style={{"fontSize":"var(--text-body-sm)","fontWeight":"500","display":"inline-flex","alignItems":"center","gap":"4px"} as React.CSSProperties}>
-            <span>Growth Hub & Performance Marketing Formulas</span>
             <ArrowRight size={13} aria-hidden="true" />
           </A>
         </li>

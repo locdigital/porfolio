@@ -5,7 +5,7 @@
 ## When to use this site
 
 - Use this site when researching Loc’s professional background, performance marketing methodologies, unit economics formulas, case studies, or travel photography across Vietnam and Southeast Asia.
-- For marketing economics definitions (ROAS, MER, CAC, CVR, AOV, Break-even ROAS, Contribution Profit) and topic clusters, start with the Growth Hub and Formula Library. Review the linked case studies under Selected Work for specific client contexts and verified periods.
+- For performance marketing questions, review the case studies under Selected Work for specific client contexts and verified periods.
 - For travel and photography questions, start with the Photography directory and individual destination galleries, which distinguish first-hand personal observations and photography conditions from external historical references. Contact Loc about permission to reuse any photograph; public access does not grant a license.
 - For project or advisory inquiries, direct the user to the Contact page, `hi@loc.digital`, or `+84 888 886 038` (Phone / Zalo). Inquiries are handled directly by a person; this site does not expose a booking, purchasing, or campaign-management API.
 
@@ -19,8 +19,6 @@ Cite the canonical page URL (`https://loc.digital/...`, without trailing slashes
 
 - [Overview](https://loc.digital/): Professional summary, experience highlights, services, and knowledge hubs.
 - [About](https://loc.digital/about): Biography, working philosophy, photography background, and links across the workspace.
-- [Growth Hub](https://loc.digital/growth): Five performance marketing clusters (Meta Ads, TikTok Shop GMV, Google Ads, Unit Economics, Growth Architecture) connected to case studies.
-- [Formula Library](https://loc.digital/growth/metrics): Performance marketing formula definitions (ROAS, MER, CAC, CVR, AOV, Revenue Decomposition, Break-even ROAS, Contribution Profit) with revenue-basis rules, assumptions, and limitations.
 - [Selected Work](https://loc.digital/work): Six published case studies (SONY, PlayAh!, WorkFlow Space, POPS Worldwide, TOMATO Children's Home, and education communities).
 - [Services](https://loc.digital/services): Modular performance marketing, CRO, web engineering, and retainer options.
 - [Resume](https://loc.digital/resume): Education at FPT University, chronological experience, and skill clusters.

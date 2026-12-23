@@ -1,0 +1,343 @@
+/* GSAP motion layer: styles for the temporary overlays and the CSS-driven entrances.
+   Every rule here either describes a temporary state (an animation that ends at the
+   original style) or an element that only exists while it is visible. Tokens live in
+   motion-tokens.css; behaviour in src/scripts/motion/*. */
+
+/* ── 02 · Text mask reveal ───────────────────────────────────────────────────
+   Page titles rise out of a mask at their own baseline; supporting text follows.
+   Pure CSS so it starts with the first paint (no JavaScript, no hidden content if
+   scripts fail, no LCP delay). The clip and the offset use the same percentage and
+   easing, so the mask edge stays fixed while the line moves. `backwards` fill: once
+   finished, no clip or offset remains on the heading. */
+:root {
+  --motion-stagger: var(--motion-group-stagger);
+}
+
+:is(.workspace-doc-main, .workspace-doc-main > .about-layout, .photos-detail-container) > .page-header {
+  animation: none;
+}
+
+:is(.workspace-doc-main, .workspace-doc-main > .about-layout, .photos-detail-container) > .page-header :is(h1.page-title) {
+  animation: motion-mask-rise var(--motion-heading-duration) var(--motion-ease-power4-out) backwards;
+}
+
+:is(.workspace-doc-main, .workspace-doc-main > .about-layout, .photos-detail-container) > .page-header > :not(.page-title):not(:has(.page-title)),
+:is(.workspace-doc-main, .workspace-doc-main > .about-layout, .photos-detail-container) > .page-header > :has(> .page-title) > :not(.page-title) {
+  animation: motion-fade-rise var(--motion-support-duration) var(--motion-ease-power3-out) 60ms backwards;
+}
+
+:is(.workspace-doc-main, .workspace-doc-main > .about-layout, .photos-detail-container) > .page-header > :not(.page-title):not(:has(.page-title)):nth-child(n + 3) {
+  animation-delay: 100ms;
+}
+
+@keyframes motion-mask-rise {
+  from {
+    translate: 0 100%;
+    clip-path: inset(0 -0.25em 100% -0.25em);
+  }
+  to {
+    translate: 0 0;
+    /* Room above and below for Vietnamese diacritics and descenders. */
+    clip-path: inset(-0.35em -0.25em -0.35em -0.25em);
+  }
+}
+
+@keyframes motion-fade-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--motion-support-distance);
+  }
+}
+
+/* Homepage, first visit of the session (boot-script.ts → <html data-home-intro>):
+   title, role, description, then the Work rows, overlapping into ~850ms. */
+html[data-home-intro] .workspace-doc-main > .page-header[data-motion-reveal] h1.page-title {
+  animation-duration: var(--motion-heading-intro-duration);
+}
+
+html[data-home-intro] .workspace-doc-main > .page-header[data-motion-reveal] > div > :nth-child(2) {
+  animation: motion-fade-rise 400ms var(--motion-ease-power3-out) 80ms backwards;
+}
+
+html[data-home-intro] .workspace-doc-main > .page-header[data-motion-reveal] > div > :nth-child(3) {
+  --motion-support-distance: 10px;
+  animation: motion-fade-rise 450ms var(--motion-ease-power3-out) 140ms backwards;
+}
+
+html[data-home-intro] .workspace-doc-main > section[data-motion-reveal] {
+  animation: none;
+}
+
+html[data-home-intro] .workspace-doc-main > section[data-motion-reveal] :is(.section-header-row, .home-exp-row) {
+  --motion-support-distance: 10px;
+  animation: motion-fade-rise 450ms var(--motion-ease-power3-out) 200ms backwards;
+}
+
+html[data-home-intro] .workspace-doc-main > section[data-motion-reveal] .home-exp-row:nth-child(1) { animation-delay: 250ms; }
+html[data-home-intro] .workspace-doc-main > section[data-motion-reveal] .home-exp-row:nth-child(2) { animation-delay: 300ms; }
+html[data-home-intro] .workspace-doc-main > section[data-motion-reveal] .home-exp-row:nth-child(3) { animation-delay: 350ms; }
+html[data-home-intro] .workspace-doc-main > section[data-motion-reveal] .home-exp-row:nth-child(n + 4) { animation-delay: 400ms; }
+
+/* Back/Forward restores a page as it was left: no entrance (scripts/motion/index.ts). */
+#main-content[data-motion-static] :is(.workspace-doc-main, .photos-detail-container) > *,
+#main-content[data-motion-static] :is(.workspace-doc-main, .photos-detail-container) > * > *,
+#main-content[data-motion-static] :is(.workspace-doc-main, .photos-detail-container) > .page-header * {
+  animation: none;
+}
+
+/* A shared-element flight lands on the album title: keep its header still meanwhile. */
+#main-content[data-motion-shared] .page-header,
+#main-content[data-motion-shared] .page-header * {
+  animation: none;
+}
+
+/* ── 01 · Sliding navigation indicator ───────────────────────────────────────
+   The host and layer are inert at rest (the layer is hidden); the item overrides
+   below only exist while the layer travels. */
+.motion-indicator-host {
+  position: relative;
+  isolation: isolate;
+}
+
+.motion-nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+}
+
+[data-motion-indicator-to],
+[data-motion-indicator-from] {
+  background-color: transparent !important;
+  transition-property: color !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #dash-sidebar .dash-nav-link .dash-nav-icon {
+    transition: translate 180ms var(--motion-ease-power3-out);
+  }
+
+  #dash-sidebar .dash-nav-link:not(.active):hover .dash-nav-icon {
+    translate: 1.5px 0;
+  }
+}
+
+/* ── 03 · Dynamic Island ─────────────────────────────────────────────────── */
+.motion-island {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: 50%;
+  z-index: var(--z-motion-island);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 42px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--dash-primary);
+  color: var(--dash-on-primary);
+  box-shadow: var(--shadow-overlay);
+  font-family: var(--font-family-base);
+  font-size: var(--text-body-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.35;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.motion-island-content {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-block: 11px;
+  max-width: calc(min(420px, 100vw - 32px) - 32px);
+}
+
+.motion-island-icon {
+  display: inline-flex;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.motion-island-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.motion-island-text {
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .motion-island {
+    min-height: 40px;
+    padding: 0 14px;
+  }
+
+  .motion-island-content {
+    padding-block: 10px;
+    max-width: calc(100vw - 32px - 28px);
+  }
+}
+
+.motion-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── 04 · Floating preview ───────────────────────────────────────────────── */
+.motion-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-motion-preview);
+  width: min(240px, 28vw);
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-card-sm);
+  overflow: hidden;
+  background: var(--dash-surface-subtle);
+  box-shadow: var(--shadow-window);
+  pointer-events: none;
+  visibility: hidden;
+  transform-origin: 50% 50%;
+}
+
+.motion-preview-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+
+/* ── 05 · Photos shared elements ─────────────────────────────────────────── */
+.motion-viewer-ghost,
+.motion-flip-ghost {
+  position: fixed;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.motion-viewer-ghost {
+  /* Same layer as the viewer (photo-viewer.css), appended after it. */
+  z-index: 2147483000;
+}
+
+.motion-flip-ghost {
+  z-index: 1;
+}
+
+.motion-viewer-ghost img,
+.motion-flip-ghost img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.motion-shared-text {
+  position: fixed;
+  z-index: var(--z-motion-preview);
+  margin: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+/* ── 06 · Command palette ────────────────────────────────────────────────────
+   Radix keeps the dialog mounted until these animations end, so they stay in CSS;
+   `translate`/`scale` compose with the dialog's own centring transform. */
+.motion-palette-overlay[data-state="open"] {
+  animation: motion-fade-in var(--motion-backdrop-in) var(--motion-ease-power2-out) both !important;
+}
+
+.motion-palette-overlay[data-state="closed"] {
+  animation: motion-fade-out var(--motion-palette-out) var(--motion-ease-power2-in) both !important;
+}
+
+.motion-palette[data-state="open"] {
+  animation: motion-palette-in var(--motion-palette-in) var(--motion-ease-power3-out) both !important;
+}
+
+.motion-palette[data-state="closed"] {
+  animation: motion-palette-out var(--motion-palette-out) var(--motion-ease-power2-in) both !important;
+}
+
+@keyframes motion-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes motion-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes motion-palette-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+    translate: 0 -10px;
+  }
+}
+
+@keyframes motion-palette-out {
+  to {
+    opacity: 0;
+    scale: 0.98;
+    translate: 0 -5px;
+  }
+}
+
+/* Sliding highlight behind the selected result (command-search.tsx). */
+[cmdk-list-sizer] {
+  position: relative;
+}
+
+.motion-command-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+[data-motion-highlight] [cmdk-item][data-selected="true"] {
+  background-color: transparent;
+}
+
+/* ── 08 · Reduced motion ─────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  :is(.workspace-doc-main, .workspace-doc-main > .about-layout, .photos-detail-container) > .page-header *,
+  html[data-home-intro] .workspace-doc-main > section[data-motion-reveal] * {
+    animation: none !important;
+  }
+
+  .motion-palette[data-state],
+  .motion-palette-overlay[data-state] {
+    animation: none !important;
+  }
+
+  #dash-sidebar .dash-nav-link .dash-nav-icon {
+    transition: none;
+  }
+}

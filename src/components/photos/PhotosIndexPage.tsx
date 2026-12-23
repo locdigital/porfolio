@@ -1,3 +1,4 @@
+import { ChevronDown, Filter, Folder, InfoCircle, Search, Sidebar } from "../icons/PhotosIcons";
 import FinderFolderIcon from "./FinderFolderIcon";
 import PhotosPage from "@/components/shell/PhotosPage";
 import { canonicalUrl, collectionPageSchema } from "../../lib/seo";
@@ -58,10 +59,7 @@ const scriptI18n = {
     <div className="mp-toolbar" role="toolbar" aria-label={photosUi.toolbarAria} data-scope-jzwtrvud="">
       <div className="mp-toolbar-left" data-scope-jzwtrvud="">
         <button type="button" id="mp-sidebar-toggle" className="mp-icon-btn" aria-label={photosUi.toggleSidebar} aria-pressed="true" title={photosUi.toggleSidebar} data-scope-jzwtrvud="">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-scope-jzwtrvud="">
-            <rect x="3" y="3" width="18" height="18" rx="2" data-scope-jzwtrvud="" />
-            <path d="M9 3v18" data-scope-jzwtrvud="" />
-          </svg>
+          <Sidebar data-scope-jzwtrvud="" />
         </button>
 
         <div className="mp-zoom-control" aria-label={photosUi.thumbnailSizeAria} data-scope-jzwtrvud="">
@@ -79,18 +77,11 @@ const scriptI18n = {
 
       <div className="mp-toolbar-right" data-scope-jzwtrvud="">
         <button type="button" id="mp-info-toggle" className="mp-icon-btn" aria-label={photosUi.showInfo} aria-pressed="false" title={photosUi.showInfo} data-scope-jzwtrvud="">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-scope-jzwtrvud="">
-            <circle cx="12" cy="12" r="9" data-scope-jzwtrvud="" />
-            <path d="M12 16v-4" data-scope-jzwtrvud="" />
-            <path d="M12 8h.01" data-scope-jzwtrvud="" />
-          </svg>
+          <InfoCircle data-scope-jzwtrvud="" />
         </button>
 
         <label className="mp-search" data-scope-jzwtrvud="">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-scope-jzwtrvud="">
-            <circle cx="11" cy="11" r="8" data-scope-jzwtrvud="" />
-            <path d="m21 21-4.3-4.3" data-scope-jzwtrvud="" />
-          </svg>
+          <Search size={13} data-scope-jzwtrvud="" />
           <input id="mp-search-input" type="search" placeholder={photosUi.searchPlaceholder} aria-label={photosUi.searchAria} autoComplete="off" data-scope-jzwtrvud="" />
         </label>
       </div>
@@ -122,9 +113,7 @@ const scriptI18n = {
             <span data-scope-jzwtrvud="">{photosUi.map}</span>
           </button>
           <button type="button" className="mp-nav-item" data-nav="albums" data-scope-jzwtrvud="">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-scope-jzwtrvud="">
-              <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" data-scope-jzwtrvud="" />
-            </svg>
+            <Folder size={15} data-scope-jzwtrvud="" />
             <span data-scope-jzwtrvud="">{photosUi.albums}</span>
           </button>
         </div>
@@ -143,10 +132,9 @@ const scriptI18n = {
           <div className="mp-filter-wrap" id="mp-filter-wrap" data-scope-jzwtrvud="">
             <button type="button" id="mp-filter-trigger" className="mp-filter-pill" aria-haspopup="menu" aria-expanded="false" data-scope-jzwtrvud="">
               <span className="mp-filter-prefix" data-scope-jzwtrvud="">{photosUi.filterBy}</span>
+              <Filter className="mp-filter-icon" data-scope-jzwtrvud="" />
               <strong id="mp-filter-label" data-scope-jzwtrvud="">{photosUi.allItems}</strong>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-scope-jzwtrvud="">
-                <path d="m6 9 6 6 6-6" data-scope-jzwtrvud="" />
-              </svg>
+              <ChevronDown className="mp-filter-chevron" size={12} data-scope-jzwtrvud="" />
             </button>
 
             <div id="mp-filter-menu" className="mp-popover-menu" role="menu" aria-label={photosUi.filterMenuAria} hidden data-scope-jzwtrvud="">
@@ -199,9 +187,7 @@ const scriptI18n = {
                 {enhancedLocations.map((loc, __key: number) => (
                   <button key={__key} type="button" className="mp-menu-item" role="menuitemradio" aria-checked="false" data-filter-val={`album:${loc.slug}`} data-filter-text={loc.displayName} data-scope-jzwtrvud="">
                     <span className="mp-menu-check" aria-hidden="true" data-scope-jzwtrvud="">✓</span>
-                    <svg className="mp-menu-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-scope-jzwtrvud="">
-                      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" data-scope-jzwtrvud="" />
-                    </svg>
+                    <Folder className="mp-menu-icon" size={14} data-scope-jzwtrvud="" />
                     <span data-scope-jzwtrvud="">{loc.displayName}</span>
                   </button>
                 ))}
@@ -247,7 +233,7 @@ const scriptI18n = {
             {enhancedLocations.map((loc, __key: number) => (
               <A key={__key} className="glass-folder-item" href={`${photosBasePath}/${loc.slug}`} data-region={loc.region} data-search={normalizeSearchServer(`${loc.displayName} ${loc.region} ${loc.displayRegion} ${loc.displayCountry} ${loc.displayHeadline} ${loc.slug}`)} data-href={`${photosBasePath}/${loc.slug}`} data-scope-jzwtrvud="">
                 <FinderFolderIcon className="glass-folder-icon" />
-                <span className="finder-folder-name" data-scope-jzwtrvud="">{loc.displayName}</span>
+                <span className="finder-folder-name" data-motion-share={`album-${loc.slug}`} data-scope-jzwtrvud="">{loc.displayName}</span>
                 <span className="finder-folder-row-meta" data-scope-jzwtrvud="">
                   <span className="finder-folder-count" data-scope-jzwtrvud="">{loc.photoCount} {loc.photoCount === 1 ? "photo" : "photos"}</span>
                   {loc.updatedTimestamp > 0 && <span className="finder-folder-date" data-scope-jzwtrvud="">{folderDate.format(new Date(loc.updatedTimestamp))}</span>}

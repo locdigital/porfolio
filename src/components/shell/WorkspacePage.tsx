@@ -30,6 +30,10 @@ export interface WorkspacePageProps {
   noindex?: boolean;
   robots?: string;
   fullBleed?: boolean;
+  /** Content language (BCP 47) when it differs from the site default (English). */
+  lang?: string;
+  /** hreflang alternates, as site paths. */
+  alternates?: { hrefLang: string; path: string }[];
   children?: React.ReactNode;
 }
 
@@ -53,6 +57,8 @@ export default function WorkspacePage(props: WorkspacePageProps) {
     noindex = false,
     robots,
     fullBleed = false,
+    lang,
+    alternates,
     children,
   } = props;
 
@@ -66,7 +72,7 @@ export default function WorkspacePage(props: WorkspacePageProps) {
     .join(" ");
 
   return (
-    <div className={contentClass}>
+    <div className={contentClass} lang={lang && lang !== "en" ? lang : undefined}>
       <SiteHead
         path={currentPath}
         title={title}
@@ -83,6 +89,8 @@ export default function WorkspacePage(props: WorkspacePageProps) {
         dateModified={dateModified}
         noindex={noindex}
         robots={robots}
+        lang={lang}
+        alternates={alternates}
       />
       <div className="workspace-doc-main">
         {breadcrumbs && breadcrumbs.length > 0 && (

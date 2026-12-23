@@ -16,12 +16,6 @@ const STATIC_PATHS = [
   "/gear",
   "/privacy",
   "/photos",
-  "/growth",
-  "/growth/metrics",
-  "/growth/meta-ads",
-  "/growth/google-ads",
-  "/growth/tiktok-shop",
-  "/growth/automation",
 ];
 
 function photoLastModified(): Map<string, string> {

@@ -3,8 +3,8 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { navigate, PAGE_EVENTS, registerRouter, resolvePendingNavigations } from "@/lib/navigation";
 import { hostWindowStorageKey, readHostWindowState } from "@/lib/host-window-state";
+import { getHostAppForPath } from "@/lib/host-apps";
 
-const isPhotosPath = (pathname: string) => pathname === "/photos" || pathname.startsWith("/photos/");
 
 /** The first element inside the host window's content area: replaced on every real navigation. */
 function currentPageNode() {
@@ -48,14 +48,14 @@ export default function RouteEvents() {
 
   useLayoutEffect(() => {
     const root = document.documentElement;
-    const app = isPhotosPath(pathname) ? "photos" : "workspace";
+    const app = getHostAppForPath(pathname);
     const previousApp = lastApp.current;
     lastApp.current = app;
 
     root.dataset.desktopApp = app;
     root.toggleAttribute("data-standalone-photos", app === "photos");
     document.body.classList.toggle("photos-standalone-body", app === "photos");
-    root.classList.toggle("mobile-lite", app !== "photos" && matchMedia("(max-width: 768px)").matches);
+    root.classList.toggle("mobile-lite", app === "workspace" && matchMedia("(max-width: 768px)").matches);
 
     if (previousApp && previousApp !== app && !root.classList.contains("is-embedded-window")) {
       // Switching host apps opens the other window fresh, keeping only its maximized state.

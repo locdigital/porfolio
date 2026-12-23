@@ -261,25 +261,10 @@
   color: #ffffff !important;
 }
 
-.notes-toast {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 16px;
-  z-index: 3;
-  padding: 6px 12px;
-  border-radius: 8px;
-  background: rgba(29, 29, 31, 0.86);
-  color: #ffffff;
-  font-size: 12px;
-  pointer-events: none;
-  animation: notes-toast-in 160ms ease-out;
-}
-
-@keyframes notes-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
+.notes-tool.is-copied,
+.notes-tool.is-copied:hover:not(:disabled) {
+  background: #286747;
+  color: #ffffff !important;
 }
 
 /* The floating window's traffic lights sit over the sidebar header (see

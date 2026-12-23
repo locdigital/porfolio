@@ -1,0 +1,237 @@
+/**
+ * Floating image preview for list items marked with data-preview-src (Work rows on the
+ * homepage). A single decorative layer follows the pointer with light inertia and a tilt
+ * from pointer velocity; it never takes pointer events and is only enabled for a precise,
+ * hovering pointer. Everything it shows is also available without hovering.
+ */
+import {
+  MOTION_EVENTS,
+  gsapReady,
+  hasFinePointer,
+  loadGsap,
+  motion,
+  motionFeatures,
+  prefersReducedMotion,
+} from "../../lib/motion/config";
+import { PAGE_EVENTS } from "../../lib/navigation";
+
+const ITEM_SELECTOR = "[data-preview-src]";
+const ENTER_DELAY_MS = 100;
+const OFFSET = 24;
+const EDGE = 16;
+const MAX_TILT = 3;
+
+type QuickTo = ReturnType<NonNullable<typeof gsapReady>["quickTo"]>;
+
+export function attachFloatingPreview(scope: HTMLElement, signal: AbortSignal) {
+  if (!motionFeatures.floatingPreview || !hasFinePointer()) return;
+  if (!scope.querySelector(ITEM_SELECTOR)) return;
+  void loadGsap();
+
+  let layer: HTMLDivElement | null = null;
+  let images: HTMLImageElement[] = [];
+  let front = 0;
+  let item: HTMLElement | null = null;
+  let shownSrc = "";
+  let visible = false;
+  let enterTimer = 0;
+  let settleTimer = 0;
+  let loadToken = 0;
+  let pointer = { x: 0, y: 0, t: 0 };
+  let velocity = 0;
+  let toX: QuickTo | null = null;
+  let toY: QuickTo | null = null;
+  let toRotation: QuickTo | null = null;
+  const failed = new Set<string>();
+
+  const ensureLayer = () => {
+    const gsap = gsapReady;
+    if (!gsap) return null;
+    if (layer?.isConnected) return layer;
+    layer = document.createElement("div");
+    layer.className = "motion-preview";
+    layer.setAttribute("aria-hidden", "true");
+    images = [0, 1].map(() => {
+      const img = document.createElement("img");
+      img.className = "motion-preview-img";
+      img.alt = "";
+      img.decoding = "async";
+      img.draggable = false;
+      layer!.appendChild(img);
+      return img;
+    });
+    document.body.appendChild(layer);
+    gsap.set(layer, { autoAlpha: 0, scale: 0.94, x: 0, y: 0 });
+    gsap.set(images, { autoAlpha: 0 });
+    toX = gsap.quickTo(layer, "x", { duration: 0.38, ease: motion.ease.smooth });
+    toY = gsap.quickTo(layer, "y", { duration: 0.38, ease: motion.ease.smooth });
+    // Rotation is a transform component quickTo cannot retarget directly: tween a proxy
+    // value and write it with a quickSetter instead (still one tween, no per-move tweens).
+    const tilt = { value: 0 };
+    const setRotation = gsap.quickSetter(layer, "rotation", "deg");
+    toRotation = gsap.quickTo(tilt, "value", {
+      duration: 0.5,
+      ease: motion.ease.smooth,
+      onUpdate: () => setRotation(tilt.value),
+    });
+    return layer;
+  };
+
+  /** Top-left of the layer for the current pointer: below-right, flipped near edges. */
+  const target = () => {
+    const width = layer?.offsetWidth ?? 240;
+    const height = layer?.offsetHeight ?? 160;
+    const viewportWidth = document.documentElement.clientWidth;
+    const viewportHeight = document.documentElement.clientHeight;
+    let x = pointer.x + OFFSET;
+    let y = pointer.y + OFFSET;
+    if (x + width > viewportWidth - EDGE) x = pointer.x - OFFSET - width;
+    if (y + height > viewportHeight - EDGE) y = pointer.y - OFFSET - height;
+    x = Math.min(Math.max(EDGE, x), Math.max(EDGE, viewportWidth - width - EDGE));
+    y = Math.min(Math.max(EDGE, y), Math.max(EDGE, viewportHeight - height - EDGE));
+    return { x, y };
+  };
+
+  const follow = (immediate: boolean) => {
+    const gsap = gsapReady;
+    if (!gsap || !layer) return;
+    const { x, y } = target();
+    if (immediate || prefersReducedMotion()) {
+      // Restart the quickTo tweens at the target so nothing drifts back afterwards.
+      toX?.(x, x);
+      toY?.(y, y);
+      toRotation?.(0);
+      return;
+    }
+    toX?.(x);
+    toY?.(y);
+    const tilt = gsap.utils.clamp(-MAX_TILT, MAX_TILT, velocity * 2.4);
+    toRotation?.(tilt);
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(() => {
+      velocity = 0;
+      toRotation?.(0);
+    }, 120);
+  };
+
+  const hide = () => {
+    window.clearTimeout(enterTimer);
+    window.clearTimeout(settleTimer);
+    loadToken++;
+    item = null;
+    if (!visible || !layer || !gsapReady) return;
+    visible = false;
+    const reduced = prefersReducedMotion();
+    toRotation?.(0);
+    gsapReady.to(layer, {
+      autoAlpha: 0,
+      scale: reduced ? 1 : 0.96,
+      duration: reduced ? motion.duration.instant : 0.2,
+      ease: motion.ease.standard,
+      overwrite: "auto",
+    });
+  };
+
+  /** Loads and decodes the image off-screen; stale results (pointer already moved on) are ignored. */
+  const present = async (src: string) => {
+    const gsap = gsapReady;
+    if (!gsap || !ensureLayer()) return;
+    const token = ++loadToken;
+    const back = images[1 - front];
+    if (src === shownSrc && visible) return;
+    if (back.getAttribute("src") !== src) back.src = src;
+    try {
+      await back.decode();
+    } catch {
+      failed.add(src);
+      if (token === loadToken) hide();
+      return;
+    }
+    if (token !== loadToken || !layer) return;
+    layer.style.aspectRatio = `${back.naturalWidth} / ${back.naturalHeight}`;
+    const reduced = prefersReducedMotion();
+    const previousFront = images[front];
+    front = 1 - front;
+    shownSrc = src;
+    gsap.set(back, { zIndex: 1 });
+    gsap.set(previousFront, { zIndex: 0 });
+
+    if (!visible) {
+      visible = true;
+      gsap.set(back, { autoAlpha: 1, scale: 1 });
+      gsap.set(previousFront, { autoAlpha: 0 });
+      follow(true);
+      gsap.fromTo(
+        layer,
+        { autoAlpha: 0, scale: reduced ? 1 : 0.94 },
+        { autoAlpha: 1, scale: 1, duration: reduced ? motion.duration.instant : motion.duration.fast, ease: motion.ease.smooth, overwrite: "auto" },
+      );
+      return;
+    }
+    // Already showing another item: crossfade in place, the layer keeps following.
+    gsap.fromTo(
+      back,
+      { autoAlpha: 0, scale: reduced ? 1 : 1.025 },
+      { autoAlpha: 1, scale: 1, duration: reduced ? motion.duration.instant : 0.22, ease: motion.ease.standard, overwrite: "auto" },
+    );
+    gsap.to(previousFront, { autoAlpha: 0, duration: 0.22, ease: motion.ease.standard, delay: 0.04, overwrite: "auto" });
+  };
+
+  const onPointerOver = (event: PointerEvent) => {
+    if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+    const next = (event.target as Element | null)?.closest<HTMLElement>(ITEM_SELECTOR);
+    if (!next || next === item || !scope.contains(next)) return;
+    const src = next.dataset.previewSrc ?? "";
+    if (!src || failed.has(src)) return;
+    item = next;
+    pointer = { x: event.clientX, y: event.clientY, t: event.timeStamp };
+    window.clearTimeout(enterTimer);
+    if (visible) {
+      void present(src);
+      return;
+    }
+    enterTimer = window.setTimeout(() => {
+      if (item === next) void present(src);
+    }, ENTER_DELAY_MS);
+  };
+
+  const onPointerOut = (event: PointerEvent) => {
+    if (!item) return;
+    const to = event.relatedTarget as Element | null;
+    if (to && to.closest(ITEM_SELECTOR) && scope.contains(to)) return; // moving to another item
+    if (to && item.contains(to)) return;
+    hide();
+  };
+
+  const onPointerMove = (event: PointerEvent) => {
+    if (!item) return;
+    const dt = Math.max(1, event.timeStamp - pointer.t);
+    const vx = (event.clientX - pointer.x) / dt; // px per ms
+    velocity = velocity * 0.75 + vx * 0.25;
+    pointer = { x: event.clientX, y: event.clientY, t: event.timeStamp };
+    if (visible) follow(false);
+  };
+
+  scope.addEventListener("pointerover", onPointerOver, { signal });
+  scope.addEventListener("pointerout", onPointerOut, { signal });
+  window.addEventListener("pointermove", onPointerMove, { signal, passive: true });
+  document.addEventListener("scroll", hide, { signal, capture: true, passive: true });
+  window.addEventListener("blur", hide, { signal });
+  window.addEventListener("resize", hide, { signal });
+  document.addEventListener("visibilitychange", () => document.hidden && hide(), { signal });
+  document.addEventListener(MOTION_EVENTS.dismissTransient, hide, { signal });
+  document.addEventListener(PAGE_EVENTS.beforeSwap, hide, { signal });
+
+  signal.addEventListener(
+    "abort",
+    () => {
+      window.clearTimeout(enterTimer);
+      window.clearTimeout(settleTimer);
+      loadToken++;
+      if (layer && gsapReady) gsapReady.killTweensOf([layer, ...images]);
+      layer?.remove();
+      layer = null;
+    },
+    { once: true },
+  );
+}

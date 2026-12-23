@@ -32,6 +32,7 @@
             const target = gallery.querySelector<HTMLElement>(`[data-pixel-photo][data-order="${lastIndex + 1}"]`);
             target?.scrollIntoView({ block: "nearest" });
           },
+          origin: (i) => gallery.querySelector<HTMLElement>(`[data-pixel-photo][data-order="${i + 1}"]`),
         });
       });
     };

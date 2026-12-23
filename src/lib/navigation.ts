@@ -47,3 +47,24 @@ export function navigate(href: string, options: NavigateOptions = {}): Promise<v
   else router.push(target);
   return done;
 }
+
+type NavigationLike = {
+  addEventListener: (type: "navigate", listener: (event: { navigationType: string }) => void) => void;
+};
+
+/**
+ * Runs `callback` when the visitor goes Back/Forward, while the previous page is still
+ * in the DOM. Next.js renders a traversal before "popstate" fires, so the Navigation API's
+ * "navigate" event is used where available; "popstate" (capture phase) is the fallback.
+ */
+export function onHistoryTraverse(callback: () => void) {
+  if (typeof window === "undefined") return;
+  const navigation = (window as Window & { navigation?: NavigationLike }).navigation;
+  if (navigation?.addEventListener) {
+    navigation.addEventListener("navigate", (event) => {
+      if (event.navigationType === "traverse") callback();
+    });
+  } else {
+    window.addEventListener("popstate", callback, { capture: true });
+  }
+}

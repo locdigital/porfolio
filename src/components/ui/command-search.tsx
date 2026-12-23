@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   Award,
   Briefcase,
-  Calculator,
   Camera,
   Check,
   Copy,
@@ -20,6 +19,7 @@ import {
   Music,
   PenLine,
   Search,
+  Share2,
   TrendingUp,
   User,
 } from "lucide-react";
@@ -47,12 +47,31 @@ import {
   filterCommandItem,
 } from "@/lib/command-search";
 import { cn } from "@/lib/utils";
+import { getHostAppForPath, isStandaloneHostApp } from "@/lib/host-apps";
 import { getUiCopy } from "@/i18n/ui";
+import { CommandMotion } from "@/components/ui/command-motion";
+import { dismissTransientOverlays } from "@/lib/motion/config";
+import { NOTIFY_MESSAGES, notify } from "@/lib/notify";
+import { sameAs } from "@/lib/seo";
 
 export const COMMAND_SEARCH_OPEN_EVENT = "workspace-command-search:open";
 export const COMMAND_SEARCH_TOGGLE_EVENT = "workspace-command-search:toggle";
 
 const CONTACT_EMAIL = "hi@loc.digital";
+
+/** Public profiles already listed in the site's structured data (lib/seo.ts). */
+const SOCIAL_LINKS = sameAs.map((href) => {
+  const host = new URL(href).hostname.replace(/^www\./, "");
+  const name =
+    host === "linkedin.com" ? "LinkedIn" : host === "instagram.com" ? "Instagram" : host === "x.com" ? "X" : host === "pexels.com" ? "Pexels" : host;
+  return { href, name, handle: new URL(href).pathname.replace(/^\/(in\/)?@?/, "@").replace(/\/$/, "") };
+});
+
+function isEditableTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  if (target.closest("[cmdk-root]")) return false; // the palette's own input toggles it
+  return target.isContentEditable || target.tagName === "TEXTAREA" || (target.tagName === "INPUT" && !["checkbox", "radio", "range", "button", "submit"].includes((target as HTMLInputElement).type));
+}
 
 const GROUP_ORDER: SearchItemGroup[] = [
   "Apps",
@@ -141,10 +160,6 @@ function getItemIcon(item: CommandSearchItem) {
       return <Layers {...iconProps} />;
     case "/writing":
       return <PenLine {...iconProps} />;
-    case "/growth":
-      return <TrendingUp {...iconProps} />;
-    case "/growth/metrics":
-      return <Calculator {...iconProps} />;
     case "/photos":
       return <Camera {...iconProps} />;
     case "/gear":
@@ -321,6 +336,15 @@ function CommandSearchInner({
   }, []);
 
   React.useEffect(() => {
+    if (popoverOpen || spotlightOpen) dismissTransientOverlays();
+  }, [popoverOpen, spotlightOpen]);
+
+  const [canShare, setCanShare] = React.useState(false);
+  React.useEffect(() => {
+    setCanShare(typeof navigator !== "undefined" && typeof navigator.share === "function");
+  }, []);
+
+  React.useEffect(() => {
     document
       .querySelectorAll<HTMLElement>("[data-command-search-open]")
       .forEach((trigger) => {
@@ -342,8 +366,9 @@ function CommandSearchInner({
     syncShortcutHints();
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.isComposing || event.repeat) return;
       const isK = event.code === "KeyK" || event.key.toLowerCase() === "k";
-      if (isK && (event.metaKey || event.ctrlKey) && !event.altKey) {
+      if (isK && (event.metaKey || event.ctrlKey) && !event.altKey && !isEditableTarget(event.target)) {
         event.preventDefault();
         event.stopPropagation();
         if (window.self !== window.top) {
@@ -422,8 +447,8 @@ function CommandSearchInner({
         return;
       }
 
-      const strippedTarget = targetPath.replace(/^\/vi(?=\/|$)/, "") || "/";
-      if (strippedTarget === "/photos" || strippedTarget.startsWith("/photos/")) {
+      // Photos and Tools live in their own host windows: load them as a full page.
+      if (isStandaloneHostApp(getHostAppForPath(targetPath))) {
         window.location.assign(href);
         return;
       }
@@ -464,138 +489,204 @@ function CommandSearchInner({
   const handleCopyAction = React.useCallback(
     async (kind: "email" | "link", value: string) => {
       const ok = await copyText(value);
-      if (!ok) return;
-      setCopiedAction(kind);
-      if (copiedTimerRef.current !== null) {
-        window.clearTimeout(copiedTimerRef.current);
+      if (!ok) {
+        // Stay open so the visitor can try again; the island explains what happened.
+        notify({ type: "error", message: kind === "email" ? NOTIFY_MESSAGES.emailCopyFailed : NOTIFY_MESSAGES.linkCopyFailed });
+        return;
       }
-      copiedTimerRef.current = window.setTimeout(() => {
-        closeAll();
-      }, 650);
+      closeAll();
+      notify({ type: "success", message: kind === "email" ? NOTIFY_MESSAGES.emailCopied : NOTIFY_MESSAGES.linkCopied });
     },
     [closeAll],
   );
 
-  const renderResults = () => (
-    <>
-      <CommandList>
-        <CommandEmpty>{searchCopy.empty}</CommandEmpty>
+  const handleShare = React.useCallback(async () => {
+    try {
+      // Called straight from the selection so the browser sees a user gesture.
+      const sharing = navigator.share({ title: document.title, url: window.location.href });
+      closeAll();
+      await sharing;
+      notify({ type: "success", message: NOTIFY_MESSAGES.shared });
+    } catch (error) {
+      closeAll();
+      // Dismissing the share sheet is not an error.
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      notify({ type: "error", message: NOTIFY_MESSAGES.generic });
+    }
+  }, [closeAll]);
 
-        {groupedItems.map((section, sectionIndex) => (
-          <React.Fragment key={section.group}>
-            {sectionIndex > 0 && <CommandSeparator />}
-            <CommandGroup heading={searchCopy.groups[section.group] ?? section.group}>
-              {section.items.map((item) => {
-                const keywords = [
-                  item.description,
-                  item.group,
-                  searchCopy.groups[item.group] ?? "",
-                  item.href,
-                  ...(item.keywords ? item.keywords.split(/\s+/).filter(Boolean) : []),
-                ];
-                return (
-                  <CommandItem
-                    key={`${item.group}:${item.href}:${item.title}`}
-                    value={`${item.title} :: ${item.group}:${item.href}`}
-                    keywords={keywords}
-                    onSelect={() => handleSelectItem(item)}
-                  >
-                    {getItemIcon(item)}
-                    <div className="flex min-w-0 flex-1 flex-col">
-                      <span className="truncate font-medium text-[length:var(--text-body-sm)] text-foreground">
-                        {item.title}
-                      </span>
-                      {item.description && (
-                        <span className="truncate text-[length:var(--text-body-sm)] text-muted-foreground">
-                          {item.description}
-                        </span>
-                      )}
-                    </div>
-                    <ArrowUpRight
-                      size={14}
-                      strokeWidth={1.8}
-                      className="ms-auto shrink-0 text-muted-foreground/60"
-                      aria-hidden="true"
-                    />
-                  </CommandItem>
-                );
-              })}
+  const handleOpenExternal = React.useCallback(
+    (href: string) => {
+      closeAll();
+      window.open(href, "_blank", "noopener,noreferrer");
+    },
+    [closeAll],
+  );
+
+  // While searching, actions come first: they are short, exact commands ("mail" → Copy
+  // email). cmdk 1.1 cannot re-sort groups itself (it looks them up by an id it never sets).
+  const renderResults = (query: string) => {
+    const actionsFirst = query.trim().length > 0;
+    const actionGroups = (
+      <>
+            <CommandGroup heading={searchCopy.quickActionsHeading} value="actions">
+              <CommandItem
+                value={`${searchCopy.copyEmail} :: action:copy-email`}
+                keywords={["email", "mail", "contact", "lien he", "thu dien tu", CONTACT_EMAIL, "clipboard"]}
+                onSelect={() => void handleCopyAction("email", CONTACT_EMAIL)}
+              >
+                {copiedAction === "email" ? (
+                  <Check
+                    size={16}
+                    strokeWidth={2}
+                    className="text-emerald-600"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Copy
+                    size={16}
+                    strokeWidth={1.9}
+                    className="opacity-60"
+                    aria-hidden="true"
+                  />
+                )}
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <span className="truncate font-medium text-[length:var(--text-body-sm)] text-foreground">
+                    {copiedAction === "email"
+                      ? searchCopy.copiedEmail
+                      : searchCopy.copyEmail}
+                  </span>
+                  <span className="truncate text-[length:var(--text-body-sm)] text-muted-foreground">
+                    {CONTACT_EMAIL}
+                  </span>
+                </div>
+                <CommandShortcut>{searchCopy.copyShortcut}</CommandShortcut>
+              </CommandItem>
+    
+              <CommandItem
+                value={`${searchCopy.copyLink} :: action:copy-link`}
+                keywords={["url", "share", "link", "chia se", "duong dan", "clipboard"]}
+                onSelect={() => void handleCopyAction("link", window.location.href)}
+              >
+                {copiedAction === "link" ? (
+                  <Check
+                    size={16}
+                    strokeWidth={2}
+                    className="text-emerald-600"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Link2
+                    size={16}
+                    strokeWidth={1.9}
+                    className="opacity-60"
+                    aria-hidden="true"
+                  />
+                )}
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <span className="truncate font-medium text-[length:var(--text-body-sm)] text-foreground">
+                    {copiedAction === "link"
+                      ? searchCopy.copiedLink
+                      : searchCopy.copyLink}
+                  </span>
+                  <span className="truncate text-[length:var(--text-body-sm)] text-muted-foreground">
+                    {searchCopy.sharePageUrl}
+                  </span>
+                </div>
+                <CommandShortcut>URL</CommandShortcut>
+              </CommandItem>
+    
+              {canShare && (
+                <CommandItem
+                  value="Share this page :: action:share"
+                  keywords={["share", "send", "chia se", "gui", "url", "link"]}
+                  onSelect={() => void handleShare()}
+                >
+                  <Share2 size={16} strokeWidth={1.9} className="opacity-60" aria-hidden="true" />
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate font-medium text-[length:var(--text-body-sm)] text-foreground">Share this page</span>
+                    <span className="truncate text-[length:var(--text-body-sm)] text-muted-foreground">{searchCopy.sharePageUrl}</span>
+                  </div>
+                </CommandItem>
+              )}
             </CommandGroup>
-          </React.Fragment>
-        ))}
-
-        <CommandSeparator />
-        <CommandGroup heading={searchCopy.quickActionsHeading}>
-          <CommandItem
-            value={`${searchCopy.copyEmail} :: action:copy-email`}
-            keywords={["email", "mail", "contact", "lien he", "thu dien tu", CONTACT_EMAIL, "clipboard"]}
-            onSelect={() => void handleCopyAction("email", CONTACT_EMAIL)}
-          >
-            {copiedAction === "email" ? (
-              <Check
-                size={16}
-                strokeWidth={2}
-                className="text-emerald-600"
-                aria-hidden="true"
-              />
-            ) : (
-              <Copy
-                size={16}
-                strokeWidth={1.9}
-                className="opacity-60"
-                aria-hidden="true"
-              />
-            )}
-            <div className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate font-medium text-[length:var(--text-body-sm)] text-foreground">
-                {copiedAction === "email"
-                  ? searchCopy.copiedEmail
-                  : searchCopy.copyEmail}
-              </span>
-              <span className="truncate text-[length:var(--text-body-sm)] text-muted-foreground">
-                {CONTACT_EMAIL}
-              </span>
-            </div>
-            <CommandShortcut>{searchCopy.copyShortcut}</CommandShortcut>
-          </CommandItem>
-
-          <CommandItem
-            value={`${searchCopy.copyLink} :: action:copy-link`}
-            keywords={["url", "share", "link", "chia se", "duong dan", "clipboard"]}
-            onSelect={() => void handleCopyAction("link", window.location.href)}
-          >
-            {copiedAction === "link" ? (
-              <Check
-                size={16}
-                strokeWidth={2}
-                className="text-emerald-600"
-                aria-hidden="true"
-              />
-            ) : (
-              <Link2
-                size={16}
-                strokeWidth={1.9}
-                className="opacity-60"
-                aria-hidden="true"
-              />
-            )}
-            <div className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate font-medium text-[length:var(--text-body-sm)] text-foreground">
-                {copiedAction === "link"
-                  ? searchCopy.copiedLink
-                  : searchCopy.copyLink}
-              </span>
-              <span className="truncate text-[length:var(--text-body-sm)] text-muted-foreground">
-                {searchCopy.sharePageUrl}
-              </span>
-            </div>
-            <CommandShortcut>URL</CommandShortcut>
-          </CommandItem>
-        </CommandGroup>
+    
+            <CommandSeparator />
+            <CommandGroup heading="Social" value="social">
+              {SOCIAL_LINKS.map((link) => (
+                <CommandItem
+                  key={link.href}
+                  value={`Open ${link.name} :: social:${link.href}`}
+                  keywords={["social", "profile", "contact", "follow", link.name.toLowerCase(), link.handle]}
+                  onSelect={() => handleOpenExternal(link.href)}
+                >
+                  <ArrowUpRight size={16} strokeWidth={1.9} className="opacity-60" aria-hidden="true" />
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate font-medium text-[length:var(--text-body-sm)] text-foreground">Open {link.name}</span>
+                    <span className="truncate text-[length:var(--text-body-sm)] text-muted-foreground">{link.handle}</span>
+                  </div>
+                </CommandItem>
+              ))}
+            </CommandGroup>
+      </>
+    );
+    return (
+      <>
+        <CommandList>
+          <CommandMotion />
+          <CommandEmpty>{searchCopy.empty}</CommandEmpty>
+  
+        {actionsFirst && actionGroups}
+        {actionsFirst && <CommandSeparator />}
+          {groupedItems.map((section, sectionIndex) => (
+            <React.Fragment key={section.group}>
+              {sectionIndex > 0 && <CommandSeparator />}
+              <CommandGroup heading={searchCopy.groups[section.group] ?? section.group}>
+                {section.items.map((item) => {
+                  const keywords = [
+                    item.description,
+                    item.group,
+                    searchCopy.groups[item.group] ?? "",
+                    item.href,
+                    ...(item.keywords ? item.keywords.split(/\s+/).filter(Boolean) : []),
+                  ];
+                  return (
+                    <CommandItem
+                      key={`${item.group}:${item.href}:${item.title}`}
+                      value={`${item.title} :: ${item.group}:${item.href}`}
+                      keywords={keywords}
+                      onSelect={() => handleSelectItem(item)}
+                    >
+                      {getItemIcon(item)}
+                      <div className="flex min-w-0 flex-1 flex-col">
+                        <span className="truncate font-medium text-[length:var(--text-body-sm)] text-foreground">
+                          {item.title}
+                        </span>
+                        {item.description && (
+                          <span className="truncate text-[length:var(--text-body-sm)] text-muted-foreground">
+                            {item.description}
+                          </span>
+                        )}
+                      </div>
+                      <ArrowUpRight
+                        size={14}
+                        strokeWidth={1.8}
+                        className="ms-auto shrink-0 text-muted-foreground/60"
+                        aria-hidden="true"
+                      />
+                    </CommandItem>
+                  );
+                })}
+              </CommandGroup>
+            </React.Fragment>
+          ))}
+        {!actionsFirst && <CommandSeparator />}
+        {!actionsFirst && actionGroups}
       </CommandList>
 
-    </>
-  );
+      </>
+    );
+  };
 
   const hasSpotlightQuery = spotlightShowDefaultList || spotlightSearch.trim().length > 0;
 
@@ -644,7 +735,7 @@ function CommandSearchInner({
               onValueChange={setPopoverSearch}
               placeholder={searchCopy.placeholder}
             />
-            {renderResults()}
+            {renderResults(popoverSearch)}
           </Command>
         </PopoverContent>
       </Popover>
@@ -669,7 +760,7 @@ function CommandSearchInner({
           wrapperClassName={!hasSpotlightQuery ? "border-b-0" : undefined}
         />
         {hasSpotlightQuery &&
-          renderResults()}
+          renderResults(spotlightSearch)}
       </CommandDialog>
     </>
   );

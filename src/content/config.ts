@@ -250,42 +250,4 @@ const writing = defineCollection({
   schema: writingSchema,
 });
 
-const growth = defineCollection({
-  type: 'content',
-  schema: z.object({
-    title: z.string(),
-    summary: z.string(),
-    topicCluster: z.enum([
-      "meta-ads-scaling",
-      "tiktok-shop-gmv",
-      "google-ads",
-      "unit-economics",
-      "growth-architecture",
-    ]),
-    problem: z.string(),
-    suitableFor: z.array(z.string()).default([]),
-    notSuitableFor: z.array(z.string()).default([]),
-    prerequisites: z.array(z.string()).default([]),
-    assumptions: z.array(z.string()).default([]),
-    keyMetrics: z.array(z.string()).default([]),
-    formulas: z.array(z.string()).default([]),
-    decisionFramework: z.array(z.string()).default([]),
-    implementationSteps: z.array(z.string()).default([]),
-    testingMethod: z.string().optional(),
-    exampleScenario: z.string().optional(),
-    risks: z.array(z.string()).default([]),
-    limitations: z.array(z.string()).default([]),
-    commonMistakes: z.array(z.string()).default([]),
-    relatedCaseStudies: z.array(z.string()).default([]),
-    relatedPlaybooks: z.array(z.string()).default([]),
-    sourceReferences: z.array(sourceRefSchema).default([]),
-    author: z.string().default("Phuc Loc Nguyen"),
-    publishedAt: z.coerce.date(),
-    updatedAt: z.coerce.date().optional(),
-    draft: z.boolean().default(true),
-    status: z.enum(["draft", "needs-evidence", "published"]).default("draft"),
-    lang: z.enum(["en"]).default("en"),
-  }),
-});
-
-export const collections = { projects, photos, gear, writing, growth };
+export const collections = { projects, photos, gear, writing };

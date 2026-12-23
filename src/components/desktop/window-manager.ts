@@ -1,4 +1,5 @@
 import { getAppRoute, type AppId } from "../dock/dock.config";
+import { getHostAppForPath, isStandaloneHostApp } from "../../lib/host-apps";
 
 export interface WindowTileRect {
   x: number;
@@ -106,7 +107,7 @@ export function getDefaultAppForPath(pathname: string): AppId {
   if (pathname === "/color-lab/nikon-recipes" || pathname.startsWith("/color-lab/nikon-recipes/")) {
     return "photoshop";
   }
-  return pathname === "/photos" || pathname.startsWith("/photos/") ? "photos" : "workspace";
+  return getHostAppForPath(pathname);
 }
 
 // All dock apps can open as independent floating windows alongside the current
@@ -128,13 +129,13 @@ export function getSyncedUrlForActiveApp(
   const hostApp = getDefaultAppForPath(hostPathname);
   const defaultWorkspaceUrl = "/";
   if (activeApp === null) {
-    return hostApp === "photos" ? appUrls?.photos || hostPathname : workspaceUrl || defaultWorkspaceUrl;
+    return isStandaloneHostApp(hostApp) ? appUrls?.[hostApp] || hostPathname : workspaceUrl || defaultWorkspaceUrl;
   }
   if (activeApp === "workspace") {
     return workspaceUrl || defaultWorkspaceUrl;
   }
-  if (activeApp === "photos") {
-    return appUrls?.photos || (hostApp === "photos" ? hostPathname : getAppRoute("photos"));
+  if (isStandaloneHostApp(activeApp)) {
+    return appUrls?.[activeApp] || (hostApp === activeApp ? hostPathname : getAppRoute(activeApp));
   }
   return appUrls?.[activeApp] || getAppRoute(activeApp);
 }
@@ -209,9 +210,8 @@ function compactWindowZIndices(state: WindowManagerState): WindowManagerState {
 }
 
 export function getPinBentoIds(hostApp: AppId = "workspace"): AppId[] {
-  return hostApp === "photos"
-    ? ["photos", "netflix", "spotify", "workspace"]
-    : ["workspace", "netflix", "spotify", "photos"];
+  if (hostApp === "photos") return ["photos", "netflix", "spotify", "workspace"];
+  return ["workspace", "netflix", "spotify", "photos"];
 }
 
 /** Returns the Pin Mode layout when every bento app is still open and pinned. */
@@ -243,12 +243,21 @@ function reduceWindowState(
   state = compactWindowZIndices(state);
   switch (action.type) {
     case "RESTORE_STATE": {
+      // A state saved before an app existed has no window for it: keep the
+      // closed default so every AppId always has an entry.
+      const windows = { ...state.windows };
+      for (const id of ALL_APP_IDS) {
+        const saved = action.state.windows?.[id];
+        if (saved && typeof saved === "object") windows[id] = { ...state.windows[id], ...saved, id };
+        else windows[id] = { ...state.windows[id], isOpen: false, isPinned: false };
+      }
       const maxWindowZ = Math.max(
         0,
-        ...Object.values(action.state.windows).map((win) => (Number.isFinite(win.zIndex) ? win.zIndex : 0)),
+        ...Object.values(windows).map((win) => (Number.isFinite(win.zIndex) ? win.zIndex : 0)),
       );
       return compactWindowZIndices({
         ...action.state,
+        windows,
         topZ: Math.max(Number.isFinite(action.state.topZ) ? action.state.topZ : 0, maxWindowZ),
       });
     }
