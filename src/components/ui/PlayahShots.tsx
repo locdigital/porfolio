@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { dashboardShots } from "../../data/playah-results";
 import { ChevronLeft, ChevronRight } from "../icons/phosphor";
 
@@ -69,14 +69,6 @@ export default function PlayahShots() {
     delete event.currentTarget.dataset.dragging;
   };
 
-  // A drag that ends over a screenshot must not open it.
-  const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {
-    if (!drag.current.moved) return;
-    event.preventDefault();
-    event.stopPropagation();
-    drag.current.moved = false;
-  };
-
   return (
     <div className="playah-carousel">
       <div
@@ -92,13 +84,10 @@ export default function PlayahShots() {
         onPointerLeave={(event) => {
           if (!drag.current.moved) endDrag(event);
         }}
-        onClickCapture={onClickCapture}
       >
         {dashboardShots.map((shot) => (
           <figure key={shot.src} className="playah-shot">
-            <a href={shot.src} target="_blank" rel="noopener noreferrer" draggable={false}>
-              <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" draggable={false} />
-            </a>
+            <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" draggable={false} />
             <figcaption>{shot.caption}</figcaption>
           </figure>
         ))}

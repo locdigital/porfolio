@@ -36,19 +36,10 @@
   cursor: grabbing;
 }
 
-.playah-shots[data-dragging] a {
-  pointer-events: none;
-}
-
 .playah-shot {
   flex: none;
   margin: 0;
   scroll-snap-align: start;
-}
-
-.playah-shot a {
-  display: block;
-  cursor: inherit;
 }
 
 /* Equal heights keep the strip level; each width follows its screenshot. */
@@ -107,7 +98,7 @@
 
 @media (hover: hover) {
   .playah-carousel:hover .playah-arrow:not(:disabled) {
-    opacity: 1;
+    opacity: 0.8;
     pointer-events: auto;
   }
 }
