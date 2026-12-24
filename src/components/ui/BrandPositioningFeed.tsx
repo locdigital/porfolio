@@ -1,6 +1,5 @@
 import instagramPosts from "../../data/instagram-workflowspace.json";
-import { Heart, MessageCircle, Instagram, Copy } from "../icons/phosphor";
-import Heroicon from "../icons/Heroicon";
+import { Heart, MessageCircle, Instagram, Carousel, Link2 } from "@/components/icons/f7";
 import ResponsiveImage from "./ResponsiveImage";
 import A from "@/components/next/A";
 import InlineScript from "@/components/next/InlineScript";
@@ -41,7 +40,7 @@ const enrichedPosts = instagramPosts.map((post) => ({
       <A href="https://www.instagram.com/workflowspace/" target="_blank" rel="noopener noreferrer" className="brand-feed-ig-link" data-scope-y6d2yg7b="">
         <Instagram size={14} aria-hidden="true" />
         <span data-scope-y6d2yg7b="">@workflowspace</span>
-        <Heroicon name="link" variant="outline" size={13} />
+        <Link2 size={13} />
       </A>
     </div>
 
@@ -103,7 +102,7 @@ const enrichedPosts = instagramPosts.map((post) => ({
           
           {post.metrics.isCarousel && (
             <div className="ig-carousel-badge" aria-hidden="true" data-scope-y6d2yg7b="">
-              <Copy className="ig-carousel-svg" size={16} weight="fill" />
+              <Carousel className="ig-carousel-svg" size={16} />
             </div>
           )}
 
@@ -111,18 +110,18 @@ const enrichedPosts = instagramPosts.map((post) => ({
           <div className="ig-post-overlay" data-scope-y6d2yg7b="">
             <div className="ig-post-stats" data-scope-y6d2yg7b="">
               <div className="ig-post-stat" data-scope-y6d2yg7b="">
-                <Heart size={14} weight="fill" className="fill-white" />
+                <Heart size={14} fill="currentColor" className="fill-white" />
                 <span data-scope-y6d2yg7b="">{post.metrics.likes}</span>
               </div>
               <div className="ig-post-stat" data-scope-y6d2yg7b="">
-                <MessageCircle size={14} weight="fill" className="fill-white" />
+                <MessageCircle size={14} fill="currentColor" className="fill-white" />
                 <span data-scope-y6d2yg7b="">{post.metrics.comments}</span>
               </div>
             </div>
 
             <div className="ig-open-pill" data-scope-y6d2yg7b="">
               <span data-scope-y6d2yg7b="">Open</span>
-              <Heroicon name="link" variant="outline" size={12} />
+              <Link2 size={12} />
             </div>
           </div>
         </A>

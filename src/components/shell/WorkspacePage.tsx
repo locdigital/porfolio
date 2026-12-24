@@ -1,6 +1,6 @@
 import SiteHead from "@/components/layout/SiteHead";
 import A from "@/components/next/A";
-import { ChevronRight } from "@/components/icons/phosphor";
+import { ChevronRight } from "@/components/icons/f7";
 import { getUiCopy } from "@/i18n/ui";
 import {
   DEFAULT_DESCRIPTION,

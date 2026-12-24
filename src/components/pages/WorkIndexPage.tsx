@@ -1,6 +1,6 @@
 import WorkspacePage from "@/components/shell/WorkspacePage";
 import { getProjects } from "../../lib/content";
-import { ChevronRight } from "../icons/phosphor";
+import { ChevronRight } from "@/components/icons/f7";
 import ResponsiveImage from "../ui/ResponsiveImage";
 import { canonicalUrl, collectionPageSchema } from "../../lib/seo";
 import A from "@/components/next/A";

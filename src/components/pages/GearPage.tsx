@@ -1,7 +1,7 @@
 import WorkspacePage from "@/components/shell/WorkspacePage";
 import { getGear } from "../../lib/content";
 import ResponsiveImage from "../ui/ResponsiveImage";
-import { ArrowUpRight } from "../icons/phosphor";
+import { ArrowUpRight } from "@/components/icons/f7";
 import { canonicalUrl, collectionPageSchema } from "../../lib/seo";
 import gearImageFit from "../../../data/gear-image-fit.json";
 import A from "@/components/next/A";

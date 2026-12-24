@@ -1,4 +1,4 @@
-import { Cpu } from "lucide-react";
+import { Cpu } from "@/components/icons/f7";
 import type { Chess, Color, Move, PieceSymbol } from "chess.js";
 import avatar from "@/assets/avatar.webp";
 import { ChessPiece, pieceNames } from "./ChessPiece";

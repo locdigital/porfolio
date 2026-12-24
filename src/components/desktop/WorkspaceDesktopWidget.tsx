@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { navigate, PAGE_EVENTS } from "../../lib/navigation";
-import { Gamepad2, Layers } from "lucide-react";
-import { AboutIcon, ServicesIcon, WritingIcon } from "../icons/NavIcons";
+import { AboutIcon, GearIcon, ServicesIcon, WorkIcon, WritingIcon } from "../icons/f7";
 import avatar from "../../assets/avatar.webp";
 import { getUiCopy } from "../../i18n/ui";
 
@@ -9,10 +8,10 @@ const copy = getUiCopy();
 
 const NAV = [
   { href: "/about", label: copy.nav.about, Icon: AboutIcon },
-  { href: "/work", label: copy.nav.work, Icon: Layers },
+  { href: "/work", label: copy.nav.work, Icon: WorkIcon },
   { href: "/services", label: copy.nav.services, Icon: ServicesIcon },
   { href: "/writing", label: copy.nav.writing, Icon: WritingIcon },
-  { href: "/gear", label: copy.nav.gear, Icon: Gamepad2 },
+  { href: "/gear", label: copy.nav.gear, Icon: GearIcon },
 ] as const;
 
 const normalize = (path: string) => (path !== "/" ? path.replace(/\/+$/, "") : "/");

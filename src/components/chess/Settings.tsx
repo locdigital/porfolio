@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { ChartNoAxesColumn, Check, ChevronDown, Copy, Download, Keyboard, Settings2 } from "lucide-react";
+import { ChartNoAxesColumn, Check, ChevronDown, Copy, Download, Keyboard, Sliders } from "@/components/icons/f7";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { copyToClipboard, notify } from "@/lib/notify";
 import { download, themes, type Theme } from "./game";
@@ -18,7 +18,7 @@ export function BoardSettings({ controller: c }: { controller: Controller }) {
 
   return (
     <Popover>
-      <PopoverTrigger className={s.tool} aria-label="Board settings" title="Board settings"><Settings2 /></PopoverTrigger>
+      <PopoverTrigger className={s.tool} aria-label="Board settings" title="Board settings"><Sliders /></PopoverTrigger>
       <PopoverContent align="end" collisionPadding={12} className={s.popover} aria-label="Board settings">
         <strong>Board theme</strong>
         <div className={s.themes}>

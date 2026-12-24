@@ -11,12 +11,12 @@ import {
   Check,
   ChevronRight,
   ExternalLink,
-  Info,
+  InfoCircle,
   Play,
   Plus,
   Search,
   X,
-} from "lucide-react";
+} from "@/components/icons/f7";
 import {
   NETFLIX_CURATED_NOTE,
   NETFLIX_GENRES,
@@ -479,7 +479,7 @@ export function NetflixApp({ initialUrl, onUrlChange }: NetflixAppProps = {}) {
                 aria-label="More details"
                 title="More details"
               >
-                <Info size={16} />
+                <InfoCircle size={16} />
               </button>
             </div>
           </div>

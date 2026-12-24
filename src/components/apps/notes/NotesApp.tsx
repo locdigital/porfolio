@@ -1,6 +1,6 @@
 import "./notes.css";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { Check, ChevronLeft, Folder, LayoutGrid, List, PanelLeft, Search, Share, X } from "lucide-react";
+import { Check, ChevronLeft, Folder, LayoutGrid, List, Sidebar, Search, Share, X } from "@/components/icons/f7";
 import {
   NOTES_ACCOUNT,
   NOTE_FOLDERS,
@@ -403,7 +403,7 @@ export function NotesApp({ initialUrl, onUrlChange }: NotesAppProps = {}) {
       aria-expanded={sidebarOpen}
       title={sidebarOpen ? "Hide folders" : "Show folders"}
     >
-      <PanelLeft size={19} strokeWidth={1.5} />
+      <Sidebar size={19} strokeWidth={1.5} />
     </button>
   );
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Pin } from "lucide-react";
+import { Pin } from "@/components/icons/f7";
 import { getNotePreview, getNoteTitle, type NoteEntry } from "../../data/notes";
 import { formatListDate } from "../apps/notes/note-dates";
 import { getNotesUrl } from "../../lib/app-routes";

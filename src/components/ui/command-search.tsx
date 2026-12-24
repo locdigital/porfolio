@@ -16,10 +16,10 @@ import {
   Monitor,
   Music,
   Search,
-  Share2,
+  Share,
   TrendingUp,
-} from "lucide-react";
-import { AboutIcon, ServicesIcon, WritingIcon } from "@/components/icons/NavIcons";
+} from "@/components/icons/f7";
+import { AboutIcon, ServicesIcon, WritingIcon } from "@/components/icons/f7";
 import * as React from "react";
 
 import {
@@ -599,7 +599,7 @@ function CommandSearchInner({
                   keywords={["share", "send", "chia se", "gui", "url", "link"]}
                   onSelect={() => void handleShare()}
                 >
-                  <Share2 size={16} strokeWidth={1.9} className="opacity-60" aria-hidden="true" />
+                  <Share size={16} strokeWidth={1.9} className="opacity-60" aria-hidden="true" />
                   <div className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate font-medium text-[length:var(--text-body-sm)] text-foreground">Share this page</span>
                     <span className="truncate text-[length:var(--text-body-sm)] text-muted-foreground">{searchCopy.sharePageUrl}</span>

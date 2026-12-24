@@ -3,7 +3,6 @@ import { getPhotoLocations } from "../../lib/content";
 import { optimizePhotos } from "../../lib/photo-assets";
 import { resolveAssetUrl } from "../../lib/assets";
 import { getLocationEditorial } from "../../data/location-stories";
-import Heroicon from "../icons/Heroicon";
 import PixelFlipPhoto from "../ui/PixelFlipPhoto";
 import FinderFolderIcon from "./FinderFolderIcon";
 import { canonicalUrl, imageGallerySchema } from "../../lib/seo";

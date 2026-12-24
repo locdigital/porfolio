@@ -1,4 +1,4 @@
-import { ExternalLink, Heart, Loader2, Pause, Play } from "lucide-react";
+import { ExternalLink, Heart, Loader2, Pause, Play } from "@/components/icons/f7";
 import { formatDurationMs, type SpotifyTrack } from "../../../data/spotify";
 import { SpotifyArtwork } from "./SpotifyArtwork";
 import { sharedSpotifyAudio, useSharedSpotifyAudio } from "./spotify-audio";
@@ -57,7 +57,7 @@ export function SpotifyTrackRow({
               <i />
             </span>
           ) : isSelected ? (
-            <Play size={13} className="inline text-[#169C46] fill-[#1DB954]" />
+            <Play size={13} fill="#1DB954" className="inline" />
           ) : (
             index + 1
           )}

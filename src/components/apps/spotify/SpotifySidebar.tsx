@@ -1,4 +1,4 @@
-import { ListFilter, Search } from "lucide-react";
+import { Filter, Search } from "@/components/icons/f7";
 import { ALL_SPOTIFY_COLLECTIONS } from "../../../data/spotify";
 import { SpotifyArtwork } from "./SpotifyArtwork";
 import type { SpotifyView } from "./useSpotifyState";
@@ -29,7 +29,7 @@ export function SpotifySidebar({
         </button>
         <span className="inline-flex items-center gap-1.5">
           <span>Recents</span>
-          <ListFilter size={13} aria-hidden="true" />
+          <Filter size={13} aria-hidden="true" />
         </span>
       </div>
 

@@ -2,7 +2,7 @@ import "@/styles/workspace-window.css";
 import MacTitlebar from "@/components/dashboard/MacTitlebar";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import CommandSearch from "@/components/dashboard/CommandSearch";
-import Heroicon from "@/components/icons/Heroicon";
+import { Menu } from "@/components/icons/f7";
 import ClientScripts from "@/components/shell/ClientScripts";
 import { getUiCopy } from "@/i18n/ui";
 
@@ -28,7 +28,7 @@ export default function WorkspaceLayout({ children }: { children: React.ReactNod
               aria-controls="dash-sidebar"
               aria-expanded="false"
             >
-              <Heroicon name="bars-3" size={20} />
+              <Menu size={20} />
             </button>
           </div>
         </header>

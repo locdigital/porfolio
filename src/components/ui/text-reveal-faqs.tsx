@@ -1,4 +1,4 @@
-import { ChevronDown } from "@wonder-design/icons-react";
+import { ChevronDown } from "@/components/icons/f7";
 import { Fragment, useId } from "react";
 import styles from "./text-reveal-faqs.module.css";
 

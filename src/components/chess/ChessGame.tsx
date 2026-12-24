@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
-  CircleCheck, Flag, Minimize,
+  CheckCircle2, Flag, Minimize,
   Plus,
-} from "lucide-react";
+} from "@/components/icons/f7";
 import Button from "@/components/ui/button";
 import { note } from "./game";
 import { useChessGame, type Controller } from "./useChessGame";
@@ -36,7 +36,7 @@ function Status({ controller: c }: { controller: Controller }) {
       </div>
       {engine.status === "error" ? <button className={s.link} onClick={c.retry}>Retry</button>
         : !done && !busy && <div className={s.engine}>{engine.status === "loading" ? "Preparing Stockfish…" :
-          <><CircleCheck size={14} /> Engine ready{engine.lite && " · Lite"}</>}</div>}
+          <><CheckCircle2 size={14} /> Engine ready{engine.lite && " · Lite"}</>}</div>}
     </div>
   );
 }

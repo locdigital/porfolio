@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/icons/f7";
 import type { Controller } from "./useChessGame";
 import s from "./chess.module.css";
 

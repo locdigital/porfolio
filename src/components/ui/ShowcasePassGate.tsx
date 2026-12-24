@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { Lock } from "../icons/phosphor";
+import { Lock } from "@/components/icons/f7";
 import { getUiCopy } from "../../i18n/ui";
 interface Props {
   id: string;
@@ -42,7 +42,7 @@ const passwordHashes = passList.map((p) => createHash("sha256").update(p.trim().
     <><section className="page-section showcase-pass-gate" id={id} data-showcase-pass-gate="" aria-labelledby={`${id}-title`} data-scope-cishibkh="">
   <div className="showcase-pass-gate-layout" data-gate-panel="" data-scope-cishibkh="">
     <div className="showcase-pass-gate-copy" data-scope-cishibkh="">
-      <Lock className="showcase-pass-gate-icon" size={20} weight="regular" aria-hidden="true" />
+      <Lock className="showcase-pass-gate-icon" size={20} aria-hidden="true" />
       <div className="showcase-pass-gate-text" data-scope-cishibkh="">
         <h3 className="showcase-pass-gate-title" id={`${id}-title`} data-scope-cishibkh="">{title}</h3>
         <p className="showcase-pass-gate-description" data-scope-cishibkh="">{description}</p>

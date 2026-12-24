@@ -2,7 +2,7 @@
 import { usePathname } from "next/navigation";
 import A from "@/components/next/A";
 import MacTitlebar from "@/components/dashboard/MacTitlebar";
-import { ChevronLeft } from "@/components/icons/phosphor";
+import { ChevronLeft } from "@/components/icons/f7";
 import { getUiCopy } from "@/i18n/ui";
 
 const PHOTOS_HOME = "/photos";

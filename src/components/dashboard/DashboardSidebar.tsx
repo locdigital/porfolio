@@ -1,8 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import avatar from "../../assets/avatar.webp";
-import Heroicon from "../icons/Heroicon";
-import type { HeroiconName } from "../icons/heroicons";
+import { AboutIcon, GearIcon, ServicesIcon, WorkIcon, WritingIcon, X } from "../icons/f7";
 import { getUiCopy } from "../../i18n/ui";
 interface Props {
   currentPath?: string;
@@ -12,7 +11,7 @@ import A from "@/components/next/A";
 interface NavItem {
   label: string;
   href: string;
-  icon: HeroiconName;
+  Icon: typeof AboutIcon;
   exact?: boolean;
   /** Other path prefixes that also mark this item active (e.g. localized routes). */
   alsoActive?: string[];
@@ -46,17 +45,17 @@ const navSections: NavSection[] = [
       {
         label: copy.nav.about,
         href: "/about",
-        icon: "person-circle",
+        Icon: AboutIcon,
       },
-      { label: copy.nav.work, href: "/work", icon: "work-stack" },
-      { label: copy.nav.services, href: "/services", icon: "globe-shield" },
+      { label: copy.nav.work, href: "/work", Icon: WorkIcon },
+      { label: copy.nav.services, href: "/services", Icon: ServicesIcon },
     ],
   },
   {
     group: copy.nav.personalGroup,
     items: [
-      { label: copy.nav.writing, href: "/writing", icon: "article" },
-      { label: copy.nav.gear, href: "/gear", icon: "game-controller" },
+      { label: copy.nav.writing, href: "/writing", Icon: WritingIcon },
+      { label: copy.nav.gear, href: "/gear", Icon: GearIcon },
     ],
   },
 ];
@@ -93,7 +92,7 @@ const isCurrentPage = (href: string) => activePath === normalizePath(href);
 
           
           <button id="dash-drawer-close" className="mobile-menu-btn" aria-label={copy.closeNavMenu}>
-            <Heroicon name="x-mark" size={18} />
+            <X size={18} />
           </button>
         </div>
       </div>
@@ -111,7 +110,7 @@ const isCurrentPage = (href: string) => activePath === normalizePath(href);
                   <li key={item.href}>
                     <A href={item.href} className={`dash-nav-link ${active ? "active" : ""}`} aria-current={current ? "page" : undefined}>
                       <div className="dash-nav-link-left">
-                        <Heroicon name={item.icon} size={16} className="dash-nav-icon" />
+                        <item.Icon size={16} className="dash-nav-icon" />
                         <span>{item.label}</span>
                       </div>
                     </A>

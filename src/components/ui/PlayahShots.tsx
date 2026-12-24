@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { dashboardShots } from "../../data/playah-results";
-import { ChevronLeft, ChevronRight } from "../icons/phosphor";
+import { ChevronLeft, ChevronRight } from "@/components/icons/f7";
 
 const DRAG_THRESHOLD = 5;
 

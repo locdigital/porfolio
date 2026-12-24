@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { X } from "lucide-react";
+import { X } from "@/components/icons/f7";
 import type { SpotifyPlaylist, SpotifyTrack } from "../../../data/spotify";
 import { SpotifyArtwork } from "./SpotifyArtwork";
 

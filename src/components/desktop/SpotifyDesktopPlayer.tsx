@@ -12,7 +12,7 @@ import {
   SkipForward,
   Volume2,
   VolumeX,
-} from "lucide-react";
+} from "@/components/icons/f7";
 import { SPOTIFY_TRACKS, formatDurationMs } from "../../data/spotify";
 import { useSpotifyState } from "../apps/spotify/useSpotifyState";
 import {

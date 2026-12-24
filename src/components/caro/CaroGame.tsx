@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Cpu, Users, RotateCcw } from "lucide-react";
+import { Cpu, Users, RotateCcw } from "@/components/icons/f7";
 import Button from "@/components/ui/button";
 import { chooseMove, emptyBoard, size, winningLine } from "./game";
 import s from "./caro.module.css";

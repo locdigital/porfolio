@@ -1,5 +1,5 @@
 import WorkspacePage from "@/components/shell/WorkspacePage";
-import { ArrowRight } from "../icons/phosphor";
+import { ArrowRight } from "@/components/icons/f7";
 import ResponsiveImage from "../ui/ResponsiveImage";
 import "../../styles/writing-vibes.css";
 import { getWritingEntries, writingCategorySlug } from "../../lib/writing";

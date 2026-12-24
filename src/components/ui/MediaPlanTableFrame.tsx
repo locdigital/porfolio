@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight } from "../icons/phosphor";
+import { ChevronLeft, ChevronRight } from "@/components/icons/f7";
 
 /** Titled, sideways-scrolling table frame. The arrows show only when the table is wider than the page. */
 export default function MediaPlanTableFrame({ title, children }: { title: string; children: ReactNode }) {

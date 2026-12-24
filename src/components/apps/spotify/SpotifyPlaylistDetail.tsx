@@ -12,7 +12,7 @@ import {
   Play,
   PlusCircle,
   Shuffle,
-} from "lucide-react";
+} from "@/components/icons/f7";
 import { formatTotalDuration, type SpotifyTrack } from "../../../data/spotify";
 import { SpotifyArtwork } from "./SpotifyArtwork";
 import { SpotifyTrackRow } from "./SpotifyTrackRow";

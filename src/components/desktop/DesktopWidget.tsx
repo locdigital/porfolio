@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Maximize2, Camera } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, Camera } from "@/components/icons/f7";
 import type { AppId } from "../dock/dock.config";
 import { SpotifyDesktopPlayer } from "./SpotifyDesktopPlayer";
 import { NetflixDesktopWidget } from "./NetflixDesktopWidget";

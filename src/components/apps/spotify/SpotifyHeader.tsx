@@ -6,7 +6,7 @@ import {
   Home,
   Search,
   Users,
-} from "lucide-react";
+} from "@/components/icons/f7";
 import type { SpotifyView } from "./useSpotifyState";
 
 interface SpotifyHeaderProps {

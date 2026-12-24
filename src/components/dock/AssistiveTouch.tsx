@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, Keyboard, Layers, Pin, PinOff, X } from "lucide-react";
+import { ChevronLeft, Keyboard, Layers, Pin, PinOff, X } from "@/components/icons/f7";
 import { getUiCopy } from "../../i18n/ui";
 
 export interface AssistiveTouchProps {

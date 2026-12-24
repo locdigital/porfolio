@@ -1,6 +1,6 @@
 "use client";
 
-import { Check as DefaultCheck, ChevronDown as DefaultChevron } from "lucide-react";
+import { Check as DefaultCheck, ChevronDown as DefaultChevron } from "@/components/icons/f7";
 import { PAGE_EVENTS } from "../../lib/navigation";
 import * as React from "react";
 

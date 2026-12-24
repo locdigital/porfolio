@@ -5,7 +5,7 @@ import {
   Briefcase,
   ContactIcon,
   ArrowRight
-} from "@/components/icons/phosphor";
+} from "@/components/icons/f7";
 import A from "@/components/next/A";
 
 export default async function NotFoundPage(props: Record<string, any> & { children?: React.ReactNode }) {

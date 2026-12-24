@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Play } from "lucide-react";
+import { Play } from "@/components/icons/f7";
 import { NETFLIX_MOVIES, type NetflixMovie } from "../../data/netflix";
 
 const PREVIEW_CLIP_SECONDS = 10;

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Bookmark, Check, Copy, ExternalLink, Search, Sliders } from "lucide-react";
+import { Bookmark, Check, Copy, ExternalLink, Search, Sliders } from "@/components/icons/f7";
 import {
   NIKON_EDITORIAL_TAGS,
   NIKON_IMAGING_CLOUD_GALLERY_URL,
@@ -199,7 +199,7 @@ export function NikonRecipesApp({ initialUrl, onUrlChange }: NikonRecipesAppProp
                         isFav ? "text-[#1d1d1f]" : "text-[#86868b] hover:text-[#1d1d1f]"
                       }`}
                     >
-                      <Bookmark className={`w-4 h-4 ${isFav ? "fill-current" : ""}`} />
+                      <Bookmark className="w-4 h-4" fill={isFav ? "currentColor" : "none"} />
                     </button>
                   </div>
                 </div>

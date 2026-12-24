@@ -1,4 +1,4 @@
-import { ChevronDown, Filter, Folder, InfoCircle, Search, Sidebar } from "../icons/PhotosIcons";
+import { ChevronDown, Filter, Folder, InfoCircle, Search, Sidebar } from "@/components/icons/f7";
 import FinderFolderIcon from "./FinderFolderIcon";
 import PhotosPage from "@/components/shell/PhotosPage";
 import { canonicalUrl, collectionPageSchema } from "../../lib/seo";
@@ -59,7 +59,7 @@ const scriptI18n = {
     <div className="mp-toolbar" role="toolbar" aria-label={photosUi.toolbarAria} data-scope-jzwtrvud="">
       <div className="mp-toolbar-left" data-scope-jzwtrvud="">
         <button type="button" id="mp-sidebar-toggle" className="mp-icon-btn" aria-label={photosUi.toggleSidebar} aria-pressed="true" title={photosUi.toggleSidebar} data-scope-jzwtrvud="">
-          <Sidebar data-scope-jzwtrvud="" />
+          <Sidebar size={16} data-scope-jzwtrvud="" />
         </button>
 
         <div className="mp-zoom-control" aria-label={photosUi.thumbnailSizeAria} data-scope-jzwtrvud="">
@@ -77,7 +77,7 @@ const scriptI18n = {
 
       <div className="mp-toolbar-right" data-scope-jzwtrvud="">
         <button type="button" id="mp-info-toggle" className="mp-icon-btn" aria-label={photosUi.showInfo} aria-pressed="false" title={photosUi.showInfo} data-scope-jzwtrvud="">
-          <InfoCircle data-scope-jzwtrvud="" />
+          <InfoCircle size={16} data-scope-jzwtrvud="" />
         </button>
 
         <label className="mp-search" data-scope-jzwtrvud="">
@@ -132,7 +132,7 @@ const scriptI18n = {
           <div className="mp-filter-wrap" id="mp-filter-wrap" data-scope-jzwtrvud="">
             <button type="button" id="mp-filter-trigger" className="mp-filter-pill" aria-haspopup="menu" aria-expanded="false" data-scope-jzwtrvud="">
               <span className="mp-filter-prefix" data-scope-jzwtrvud="">{photosUi.filterBy}</span>
-              <Filter className="mp-filter-icon" data-scope-jzwtrvud="" />
+              <Filter size={16} className="mp-filter-icon" data-scope-jzwtrvud="" />
               <strong id="mp-filter-label" data-scope-jzwtrvud="">{photosUi.allItems}</strong>
               <ChevronDown className="mp-filter-chevron" size={12} data-scope-jzwtrvud="" />
             </button>

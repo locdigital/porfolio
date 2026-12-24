@@ -1,6 +1,6 @@
 import "./spotify/spotify.css";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Play } from "lucide-react";
+import { Play } from "@/components/icons/f7";
 import {
   ALL_SPOTIFY_COLLECTIONS,
   SPOTIFY_PLAYLISTS,

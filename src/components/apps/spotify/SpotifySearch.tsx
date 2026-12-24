@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Play, Search, X } from "lucide-react";
+import { Play, Search, X } from "@/components/icons/f7";
 import {
   ALL_SPOTIFY_COLLECTIONS,
   SPOTIFY_MOOD_FILTERS,

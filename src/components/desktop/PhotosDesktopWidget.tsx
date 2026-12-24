@@ -3,7 +3,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Heart,
-} from "lucide-react";
+} from "@/components/icons/f7";
 import type { PhotosWidgetPayload } from "@/lib/api/photos-feed";
 import { fetchJsonDeduped } from "@/lib/cache/client-cache";
 

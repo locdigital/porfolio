@@ -11,7 +11,7 @@ import {
   Volume2,
   VolumeX,
   X,
-} from "lucide-react";
+} from "@/components/icons/f7";
 import {
   SPOTIFY_TRACKS,
   formatDurationMs,

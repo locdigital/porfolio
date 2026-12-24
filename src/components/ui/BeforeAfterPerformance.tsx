@@ -1,5 +1,5 @@
 import ResponsiveImage from "./ResponsiveImage";
-import { ChevronLeft, ChevronRight, GripHorizontal } from "../icons/phosphor";
+import { ChevronLeft, ChevronRight, GripHorizontal } from "@/components/icons/f7";
 import { getUiCopy } from "../../i18n/ui";
 interface Props {
   badge?: string;

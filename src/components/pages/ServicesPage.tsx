@@ -1,7 +1,7 @@
 import WorkspacePage from "@/components/shell/WorkspacePage";
 import FeaturedSectionStats from "../ui/featured-section-stats";
 import { serviceColors } from "../../data/service-colors";
-import { ArrowUpRight, Check } from "../icons/phosphor";
+import { ArrowUpRight, Check, ChevronLeft, ChevronRight } from "@/components/icons/f7";
 import { canonicalUrl, serviceItemsSchema } from "../../lib/seo";
 import { styleAttr } from "@/lib/jsx-helpers";
 import A from "@/components/next/A";
@@ -216,14 +216,10 @@ const servicesSchemas = serviceItemsSchema(
       </h2>
       <div className="capabilities-nav" aria-label="Navigate capabilities" data-scope-5mxqktn2="">
         <button className="capabilities-nav-button" type="button" data-capabilities-previous="" aria-label="View previous capability" data-scope-5mxqktn2="">
-          <svg viewBox="0 0 20 20" aria-hidden="true" data-scope-5mxqktn2="">
-            <path d="m12.5 4.5-5.5 5.5 5.5 5.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" data-scope-5mxqktn2="" />
-          </svg>
+          <ChevronLeft data-scope-5mxqktn2="" />
         </button>
         <button className="capabilities-nav-button" type="button" data-capabilities-next="" aria-label="View next capability" data-scope-5mxqktn2="">
-          <svg viewBox="0 0 20 20" aria-hidden="true" data-scope-5mxqktn2="">
-            <path d="m7.5 4.5 5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" data-scope-5mxqktn2="" />
-          </svg>
+          <ChevronRight data-scope-5mxqktn2="" />
         </button>
       </div>
     </div>
@@ -280,14 +276,10 @@ const servicesSchemas = serviceItemsSchema(
       </h2>
       <div className="capabilities-nav" aria-label="Navigate pricing plans" data-scope-5mxqktn2="">
         <button className="capabilities-nav-button" type="button" data-pricing-previous="" aria-label="View previous plan" data-scope-5mxqktn2="">
-          <svg viewBox="0 0 20 20" aria-hidden="true" data-scope-5mxqktn2="">
-            <path d="m12.5 4.5-5.5 5.5 5.5 5.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" data-scope-5mxqktn2="" />
-          </svg>
+          <ChevronLeft data-scope-5mxqktn2="" />
         </button>
         <button className="capabilities-nav-button" type="button" data-pricing-next="" aria-label="View next plan" data-scope-5mxqktn2="">
-          <svg viewBox="0 0 20 20" aria-hidden="true" data-scope-5mxqktn2="">
-            <path d="m7.5 4.5 5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" data-scope-5mxqktn2="" />
-          </svg>
+          <ChevronRight data-scope-5mxqktn2="" />
         </button>
       </div>
     </div>
