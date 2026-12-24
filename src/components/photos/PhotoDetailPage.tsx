@@ -53,7 +53,7 @@ const photos = await optimizePhotos(sourcePhotos, {
   previewWidth: 1200,
   previewWidths: [320, 480, 768, 1200, 1920, 2560],
   previewSizes:
-    "(max-width: 640px) calc(100vw - 32px), (max-width: 768px) calc((100vw - 48px) / 2), (max-width: 1023px) calc((100vw - 64px) / 2), (max-width: 1279px) calc((94vw - 334px) / 2), (max-width: 1376px) calc((94vw - 350px) / 2), 472px",
+    "(max-width: 640px) calc((100vw - 40px) / 3), (max-width: 900px) calc((100vw - 80px) / 4), 200px",
 });
 
 const viewerPhotos: ViewerPhoto[] = photos.map((p, idx) => {
@@ -227,35 +227,24 @@ const wouldReturnDisplay = location.wouldReturn
     </div>
 
     <p className="page-lead" style={{"marginBottom":"var(--space-2)"} as React.CSSProperties} data-scope-rtn5n72f="">{location.headline}</p>
-
-    {location.introduction && (
-      <p style={{"fontSize":"var(--text-body-sm)","lineHeight":"var(--leading-body)","color":"var(--dash-text)","margin":"0 0 var(--space-4)"} as React.CSSProperties} data-scope-rtn5n72f="">
-        {location.introduction}
+    <div className="photo-meta-row" data-scope-rtn5n72f="">
+      <p className="photo-meta-line" data-scope-rtn5n72f="">
+        {[
+          location.region && location.country && location.region !== location.country
+            ? `${location.region}, ${location.country}`
+            : location.region || location.country,
+          location.bestMonths && detailUi.visited(location.bestMonths),
+          photosUi.photoCount(photos.length),
+        ]
+          .filter(Boolean)
+          .join(" · ")}
       </p>
-    )}
-
-    
-    <div className="photo-props-grid" data-scope-rtn5n72f="">
-      {(location.region || location.country) && (
-        <div data-scope-rtn5n72f="">
-          <span style={{"color":"var(--dash-muted)","display":"block","marginBottom":"2px"} as React.CSSProperties} data-scope-rtn5n72f="">{detailUi.region}</span>
-          <span style={{"fontWeight":"500","color":"var(--dash-text)"} as React.CSSProperties} data-scope-rtn5n72f="">
-            {location.region && location.country && location.region !== location.country
-              ? `${location.region}, ${location.country}`
-              : location.region || location.country}
-          </span>
-        </div>
-      )}
-      {location.bestMonths && (
-        <div data-scope-rtn5n72f="">
-          <span style={{"color":"var(--dash-muted)","display":"block","marginBottom":"2px"} as React.CSSProperties} data-scope-rtn5n72f="">{detailUi.bestSeason}</span>
-          <span style={{"fontWeight":"500","color":"var(--dash-text)"} as React.CSSProperties} data-scope-rtn5n72f="">{location.bestMonths}</span>
-        </div>
-      )}
-      <div data-scope-rtn5n72f="">
-        <span style={{"color":"var(--dash-muted)","display":"block","marginBottom":"2px"} as React.CSSProperties} data-scope-rtn5n72f="">{detailUi.gallery}</span>
-        <span style={{"color":"var(--dash-text)"} as React.CSSProperties} data-scope-rtn5n72f="">{photosUi.photoCount(photos.length)}</span>
-      </div>
+      <button type="button" id="photo-grid-toggle" className="photo-grid-toggle" aria-pressed="true" aria-label={detailUi.gridToggle} title={detailUi.gridToggle} data-scope-rtn5n72f="">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" data-scope-rtn5n72f="">
+          <rect x="2.25" y="4.75" width="11.5" height="6.5" rx="1.5" stroke="currentColor" strokeWidth="1.5" data-scope-rtn5n72f="" />
+          <path d="M5.5 0.75h5L8 3.25 5.5 0.75ZM5.5 15.25h5L8 12.75l-2.5 2.5Z" fill="currentColor" data-scope-rtn5n72f="" />
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -264,13 +253,15 @@ const wouldReturnDisplay = location.wouldReturn
     <script id="photo-viewer-data" type="application/json" dangerouslySetInnerHTML={{ __html: viewerJson }} />
     <div id="photo-stream-gallery" className="dash-gallery photo-stream-gallery" data-scope-rtn5n72f="">
       {photos.map((p, index) => (
-        <PixelFlipPhoto key={index} id={`photo-${location.slug}-${index + 1}`} imageUrl={p.previewSrc} srcset={p.previewSrcSet} avifSrcSet={p.avifSrcSet} sizes={p.previewSizes} alt={p.alt} width={p.w} height={p.h} eager={index < 4} photoNumber={index + 1} />
+        <div key={index} className="photo-stream-cell" data-orientation={p.h > p.w ? "portrait" : "landscape"} style={{ "--ar": `${p.w} / ${p.h}` } as React.CSSProperties} data-scope-rtn5n72f="">
+          <PixelFlipPhoto id={`photo-${location.slug}-${index + 1}`} imageUrl={p.previewSrc} srcset={p.previewSrcSet} avifSrcSet={p.avifSrcSet} sizes={p.previewSizes} alt={p.alt} width={p.w} height={p.h} eager={index < 10} photoNumber={index + 1} />
+        </div>
       ))}
     </div>
   </section>
 
   
-  {hasPlanningDetails && (
+  {(hasPlanningDetails || editorial) && (
     <section className="page-section page-section--divided editorial-section" aria-label="Field notes" data-scope-rtn5n72f="">
       {location.overview && (
         <div className="editorial-prose" data-scope-rtn5n72f="">
@@ -281,46 +272,35 @@ const wouldReturnDisplay = location.wouldReturn
       )}
 
       {(location.favoriteThings || location.whatIWouldDoAgain) && (
-        <div className="editorial-columns-grid" data-scope-rtn5n72f="">
+        <dl className="field-notes-list" data-scope-rtn5n72f="">
           {location.favoriteThings && (
-            <div className="editorial-col" data-scope-rtn5n72f="">
-              <h3 className="item-title editorial-col-title" data-scope-rtn5n72f="">{detailUi.favoriteDetails}</h3>
-              <p className="field-note-text" data-scope-rtn5n72f="">{location.favoriteThings}</p>
+            <div data-scope-rtn5n72f="">
+              <dt data-scope-rtn5n72f="">{detailUi.favoriteDetails}</dt>
+              <dd data-scope-rtn5n72f="">{location.favoriteThings}</dd>
             </div>
           )}
           {location.whatIWouldDoAgain && (
-            <div className="editorial-col" data-scope-rtn5n72f="">
-              <h3 className="item-title editorial-col-title" data-scope-rtn5n72f="">{detailUi.whatIWouldDoAgain}</h3>
-              <p className="field-note-text" data-scope-rtn5n72f="">{location.whatIWouldDoAgain}</p>
+            <div data-scope-rtn5n72f="">
+              <dt data-scope-rtn5n72f="">{detailUi.whatIWouldDoAgain}</dt>
+              <dd data-scope-rtn5n72f="">{location.whatIWouldDoAgain}</dd>
             </div>
           )}
-        </div>
+        </dl>
       )}
 
-    </section>
-  )}
-
-  
-  {editorial && (
-    <section className="page-section page-section--divided editorial-section" aria-labelledby="heading-story" data-scope-rtn5n72f="">
-      
-      <article className="editorial-story-block" data-scope-rtn5n72f="">
-        <div className="editorial-label-row" data-scope-rtn5n72f="">
-          <span className="editorial-kicker" data-scope-rtn5n72f="">{detailUi.journalKicker}</span>
-        </div>
-        <h2 id="heading-story" className="section-title editorial-story-heading" data-scope-rtn5n72f="">
-          {editorial.subtitle}
-        </h2>
-        <div className="editorial-prose" data-scope-rtn5n72f="">
-          {editorial.story.split("\n\n").map((para, __key: number) => (
-            <p key={__key} data-scope-rtn5n72f="">{para}</p>
-          ))}
-        </div>
-      </article>
-
-      
-
-      
+      {editorial && (
+        <details className="editorial-story" data-scope-rtn5n72f="">
+          <summary className="editorial-story-summary" data-scope-rtn5n72f="">
+            <span className="editorial-kicker" data-scope-rtn5n72f="">{detailUi.journalKicker}</span>
+            <span id="heading-story" className="editorial-story-title" data-scope-rtn5n72f="">{editorial.subtitle}</span>
+          </summary>
+          <div className="editorial-prose" data-scope-rtn5n72f="">
+            {editorial.story.split("\n\n").map((para, __key: number) => (
+              <p key={__key} data-scope-rtn5n72f="">{para}</p>
+            ))}
+          </div>
+        </details>
+      )}
     </section>
   )}
 

@@ -12,6 +12,7 @@ var photos=under("/photos");
 var app=photos?"photos":"workspace";
 root.dataset.desktopApp=app;
 if(photos)root.setAttribute("data-standalone-photos","true");
+try{if(localStorage.getItem("photo-grid")==="fill")root.dataset.photoGrid="fill";}catch(e){}
 var embedded=window.self!==window.top||new URLSearchParams(location.search).get("embed")==="1";
 if(embedded)root.classList.add("is-embedded-window");
 var motionOk=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;

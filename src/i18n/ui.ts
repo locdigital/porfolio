@@ -188,6 +188,7 @@ export interface UiCopy {
       flipAria: (title: string) => string;
       region: string;
       bestSeason: string;
+      visited: (months: string) => string;
       recommendedStay: string;
       budgetNote: string;
       wouldReturn: string;
@@ -211,6 +212,7 @@ export interface UiCopy {
       photoTipsHeading: string;
       sourcesHeading: string;
       relatedHeading: string;
+      gridToggle: string;
       allGalleries: (count: number) => string;
       crowdLabels: Record<string, string>;
       difficultyLabels: Record<string, string>;
@@ -434,6 +436,7 @@ export const UI_COPY: UiCopy = {
       flipAria: (title) => `Flip photo: ${title}`,
       region: "Region",
       bestSeason: "Best Season (Visited)",
+      visited: (months) => `Visited ${months}`,
       recommendedStay: "Recommended Stay",
       budgetNote: "Budget Note",
       wouldReturn: "Would Return",
@@ -457,6 +460,7 @@ export const UI_COPY: UiCopy = {
       photoTipsHeading: "Photography & Lighting Notes",
       sourcesHeading: "Historical & Reference Sources:",
       relatedHeading: "Explore nearby & related destinations",
+      gridToggle: "Show whole photos",
       allGalleries: (count) => `All ${count} galleries →`,
       crowdLabels: {
         quiet: "Quiet",
