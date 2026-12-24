@@ -40,6 +40,51 @@
   font-weight: var(--font-weight-semibold);
 }
 
+.media-plan-frame-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 40px;
+}
+
+.media-plan .media-plan-frame-head h3 {
+  margin: 0;
+}
+
+.media-plan-arrows {
+  display: flex;
+  flex: none;
+  gap: 0;
+}
+
+.media-plan-arrows button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--dash-text);
+  cursor: pointer;
+}
+
+.media-plan-arrows button:hover:not(:disabled) {
+  background: var(--dash-hover);
+}
+
+.media-plan-arrows button:focus-visible {
+  outline: 2px solid var(--dash-accent);
+  outline-offset: 2px;
+}
+
+.media-plan-arrows button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
 .media-plan-scroll {
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -97,10 +142,9 @@
 
 .media-plan-tablist {
   display: flex;
-  gap: var(--space-5);
-  margin-bottom: var(--space-3);
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
   overflow-x: auto;
-  border-bottom: var(--dash-border-width) solid var(--dash-border);
   scrollbar-width: none;
 }
 
@@ -110,9 +154,9 @@
 
 .media-plan-tablist button {
   flex: none;
-  padding: var(--space-3) 0;
+  padding: 6px var(--space-3);
   border: 0;
-  border-bottom: 2px solid transparent;
+  border-radius: var(--radius-control);
   background: none;
   color: var(--dash-muted);
   font: inherit;
@@ -122,12 +166,14 @@
 }
 
 .media-plan-tablist button:hover {
+  background: var(--dash-hover);
   color: var(--dash-text);
 }
 
 .media-plan-tablist button[aria-selected="true"] {
-  border-bottom-color: var(--dash-accent);
+  background: var(--dash-accent-soft);
   color: var(--dash-accent);
+  font-weight: var(--font-weight-semibold);
 }
 
 .media-plan-tablist button:focus-visible {
@@ -135,15 +181,8 @@
   outline-offset: -2px;
 }
 
-.media-plan-tabs .media-plan-scroll + .media-plan-scroll {
+.media-plan-frame + .media-plan-frame {
   margin-top: var(--space-6);
-}
-
-.media-plan caption {
-  padding-bottom: var(--space-1);
-  color: var(--dash-muted);
-  font-size: var(--text-body-sm);
-  text-align: left;
 }
 
 @media (max-width: 640px) {
@@ -153,5 +192,121 @@
 
   .media-plan table {
     min-width: 560px;
+  }
+}
+
+/* One line per cell; tables wider than the page scroll sideways. Phones keep wrapping. */
+@media (min-width: 641px) {
+  .media-plan :is(th, td) {
+    white-space: nowrap;
+  }
+}
+
+/* Notion look for the media plan only; the PlayAh! results share the base styles above. */
+.plan-notion {
+  --tone-gray: #f1f1ef;
+  --tone-blue: #d3e5ef;
+  --tone-green: #dbeddb;
+  --tone-yellow: #fdecc8;
+  --tone-orange: #fadec9;
+  --tone-red: #ffe2dd;
+  --tone-purple: #e8deee;
+}
+
+.plan-notion .media-plan-note {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--dash-surface-subtle);
+  color: var(--dash-text);
+}
+
+.plan-notion .media-plan-stats {
+  gap: var(--space-3);
+  padding: 0;
+  border: 0;
+}
+
+.plan-notion .media-plan-stats > div {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+}
+
+.plan-notion .media-plan-stats dt {
+  color: var(--dash-text);
+}
+
+.plan-notion .media-plan-stats dd {
+  font-weight: var(--font-weight-bold);
+}
+
+.plan-notion [data-tone="gray"] { background: var(--tone-gray); }
+.plan-notion [data-tone="blue"] { background: var(--tone-blue); }
+.plan-notion [data-tone="green"] { background: var(--tone-green); }
+.plan-notion [data-tone="yellow"] { background: var(--tone-yellow); }
+.plan-notion [data-tone="orange"] { background: var(--tone-orange); }
+.plan-notion [data-tone="red"] { background: var(--tone-red); }
+.plan-notion [data-tone="purple"] { background: var(--tone-purple); }
+
+.plan-notion [data-tone="dark"] {
+  background: #000000;
+  color: #ffffff;
+}
+
+.plan-tag {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: var(--radius-tag);
+  color: var(--dash-text);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.plan-campaign,
+.plan-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.plan-notion .media-plan-scroll {
+  border: var(--dash-border-width) solid var(--dash-border-strong);
+  border-radius: var(--radius-control);
+}
+
+.plan-notion :is(th, td),
+.plan-notion :is(th, td):last-child {
+  padding: 9px var(--space-3);
+  vertical-align: middle;
+}
+
+.plan-notion :is(thead th, tfoot th, tfoot td) {
+  background: var(--dash-sidebar);
+}
+
+.plan-notion thead th {
+  color: var(--dash-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.plan-notion tbody th {
+  font-weight: var(--font-weight-semibold);
+}
+
+.plan-notion td strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+.plan-notion tbody tr:hover {
+  background: var(--dash-sidebar);
+}
+
+.plan-notion table:not(:has(tfoot)) tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* Phones wrap text, so tables with many wordy columns need more room to stay readable. */
+@media (max-width: 640px) {
+  .media-plan-frame table:has(th:nth-child(5), td:nth-child(5)) {
+    min-width: 960px;
   }
 }

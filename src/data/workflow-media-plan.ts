@@ -32,11 +32,21 @@ export const weeks = [
   { label: "Week 4", days: 9, budgetM: 147.25, focus: "Push the opening offer, close leads, report" },
 ];
 
-export const scenarios = [
-  { label: "Conservative", leads: 2011, trials: 604, customers: 121, roas: 1.5 },
-  { label: "Base", leads: 3017, trials: 905, customers: 181, roas: 2.2 },
-  { label: "Strong", leads: 3855, trials: 1157, customers: 231, roas: 2.8 },
-];
+/** Half of the leads qualify and half of those visit, so 25% of leads come for a trial; 20% of trials become customers. */
+const QUALIFIED_RATE = 0.5;
+const VISIT_RATE = 0.5;
+const CUSTOMER_RATE = 0.2;
+/** Average revenue per customer over the first three months, in million VND. */
+const CUSTOMER_REVENUE_M = 6;
+
+function forecast(label: string, leads: number) {
+  const trials = Math.round(Math.round(leads * QUALIFIED_RATE) * VISIT_RATE);
+  const customers = Math.round(trials * CUSTOMER_RATE);
+  const roas = Math.round(((customers * CUSTOMER_REVENUE_M) / TOTAL_BUDGET_M) * 10) / 10;
+  return { label, leads, trials, customers, roas };
+}
+
+export const scenarios = [forecast("Conservative", 2011), forecast("Base", 3017), forecast("Strong", 3855)];
 
 export interface PlanTable {
   title: string;
