@@ -4,26 +4,32 @@ import { useEffect } from "react";
 
 const AWAY_TITLE = "👀 Hey...";
 
-/** Swaps the browser-tab title while the visitor is on another tab, and puts it back on return. */
+/** Pages can supply a contextual away title and refresh it while the tab is hidden. */
 export default function AwayTabTitle() {
   useEffect(() => {
     let savedTitle: string | null = null;
+    let awayTitle = AWAY_TITLE;
 
-    const onVisibilityChange = () => {
-      if (document.hidden) {
-        if (document.title !== AWAY_TITLE) savedTitle = document.title;
-        document.title = AWAY_TITLE;
-      } else if (savedTitle !== null) {
-        // Only restore if nothing else changed the title while the tab was hidden.
-        if (document.title === AWAY_TITLE) document.title = savedTitle;
-        savedTitle = null;
-      }
+    const restore = () => {
+      if (savedTitle !== null && document.title === awayTitle) document.title = savedTitle;
+      savedTitle = null;
+    };
+    const update = (event: Event) => {
+      if (!document.hidden) return restore();
+      if (savedTitle === null || document.title !== awayTitle) savedTitle = document.title;
+      awayTitle = (event instanceof CustomEvent && event.detail) ||
+        document.querySelector<HTMLElement>("[data-away-title]")?.dataset.awayTitle || AWAY_TITLE;
+      document.title = awayTitle;
     };
 
-    document.addEventListener("visibilitychange", onVisibilityChange);
+    document.addEventListener("visibilitychange", update);
+    document.addEventListener("app:away-title", update);
+    document.addEventListener("app:page-load", restore);
     return () => {
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-      if (savedTitle !== null && document.title === AWAY_TITLE) document.title = savedTitle;
+      document.removeEventListener("visibilitychange", update);
+      document.removeEventListener("app:away-title", update);
+      document.removeEventListener("app:page-load", restore);
+      restore();
     };
   }, []);
 

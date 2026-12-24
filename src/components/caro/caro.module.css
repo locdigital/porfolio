@@ -1,0 +1,74 @@
+.root {
+  container: caro / inline-size;
+  --cross: #24645a;
+  --ring: #b55034;
+  color: var(--dash-text);
+  font-size: var(--text-body-sm);
+}
+.layout { display: grid; grid-template-columns: minmax(0, 620px) minmax(212px, 1fr); gap: 28px; align-items: start; }
+.board {
+  display: grid;
+  gap: 1px;
+  padding: 1px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #d5d7cd;
+  touch-action: manipulation;
+}
+.cell {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  background: #fafaf6;
+  opacity: 1;
+  cursor: pointer;
+}
+.cell:disabled { cursor: default; }
+.cell:focus-visible { outline: 2px solid var(--cross); outline-offset: -2px; }
+.cell[data-last] { background: #f8e6be; }
+.cell[data-win] { background: #bfe5ca; }
+.cell span { position: absolute; inset: 19%; }
+.cell[data-mark=X] span::before, .cell[data-mark=X] span::after {
+  content: "";
+  position: absolute;
+  inset: 44% -7%;
+  background: var(--cross);
+  border-radius: 5px;
+  transform: rotate(45deg);
+}
+.cell[data-mark=X] span::after { transform: rotate(-45deg); }
+.cell[data-mark=O] span { border: clamp(2px, .36cqi, 3.5px) solid var(--ring); border-radius: 50%; }
+@media (hover:hover) {
+  .cell:enabled:hover { background: #e2eddf; }
+}
+.panel { display: grid; gap: 16px; }
+.status, .players, .players span, .modes button { display: flex; align-items: center; gap: 7px; }
+.status, .players { justify-content: space-between; }
+.status { border-bottom: 1px solid var(--dash-border); padding-bottom: 14px; }
+.status small { color: var(--dash-muted); font-variant-numeric: tabular-nums; }
+.players b { font: 700 18px/1 system-ui; color: var(--cross); }
+.players span:last-child b { color: var(--ring); }
+.players span[data-active=true] { font-weight: 600; }
+.modes { display: flex; background: var(--dash-surface-subtle); padding: 4px; border-radius: 10px; }
+.modes button {
+  flex: 1;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  color: var(--dash-muted);
+  font-size: var(--text-caption);
+  border-radius: 7px;
+  background: transparent;
+  min-height: 36px;
+}
+.modes [aria-pressed=true] { background: var(--dash-bg); color: var(--dash-text); box-shadow: 0 1px 4px #0001; }
+.panel .reset { gap: 7px; cursor: pointer; }
+@container caro (max-width: 680px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  .panel { gap: 12px; }
+  .status { padding-bottom: 10px; }
+}

@@ -114,7 +114,7 @@
 
     let i18n: PhotosScriptI18n = {
       basePath: "/photos",
-      allItems: "All Items",
+      allItems: "All Photos",
       allPhotos: "All Photos",
       years: "Years",
       months: "Months",
@@ -208,7 +208,7 @@
     let activeTimeValue = "all";
     let activeMapMode: MapMode = "map";
     let mapController: PhotosMapController | null = null;
-    let desktopCols = 5;
+    let desktopCols = 4;
 
     const getEffectiveCols = () => {
       if (phoneMq.matches) return 2;

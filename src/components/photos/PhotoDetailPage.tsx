@@ -53,7 +53,7 @@ const photos = await optimizePhotos(sourcePhotos, {
   previewWidth: 1200,
   previewWidths: [320, 480, 768, 1200, 1920, 2560],
   previewSizes:
-    "(max-width: 640px) calc((100vw - 40px) / 3), (max-width: 900px) calc((100vw - 80px) / 4), 200px",
+    "(max-width: 640px) 50vw, (max-width: 900px) 34vw, 25vw",
 });
 
 const viewerPhotos: ViewerPhoto[] = photos.map((p, idx) => {
@@ -227,25 +227,17 @@ const wouldReturnDisplay = location.wouldReturn
     </div>
 
     <p className="page-lead" style={{"marginBottom":"var(--space-2)"} as React.CSSProperties} data-scope-rtn5n72f="">{location.headline}</p>
-    <div className="photo-meta-row" data-scope-rtn5n72f="">
-      <p className="photo-meta-line" data-scope-rtn5n72f="">
-        {[
-          location.region && location.country && location.region !== location.country
-            ? `${location.region}, ${location.country}`
-            : location.region || location.country,
-          location.bestMonths && detailUi.visited(location.bestMonths),
-          photosUi.photoCount(photos.length),
-        ]
-          .filter(Boolean)
-          .join(" · ")}
-      </p>
-      <button type="button" id="photo-grid-toggle" className="photo-grid-toggle" aria-pressed="true" aria-label={detailUi.gridToggle} title={detailUi.gridToggle} data-scope-rtn5n72f="">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" data-scope-rtn5n72f="">
-          <rect x="2.25" y="4.75" width="11.5" height="6.5" rx="1.5" stroke="currentColor" strokeWidth="1.5" data-scope-rtn5n72f="" />
-          <path d="M5.5 0.75h5L8 3.25 5.5 0.75ZM5.5 15.25h5L8 12.75l-2.5 2.5Z" fill="currentColor" data-scope-rtn5n72f="" />
-        </svg>
-      </button>
-    </div>
+    <p className="photo-meta-line" data-scope-rtn5n72f="">
+      {[
+        location.region && location.country && location.region !== location.country
+          ? `${location.region}, ${location.country}`
+          : location.region || location.country,
+        location.bestMonths && detailUi.visited(location.bestMonths),
+        photosUi.photoCount(photos.length),
+      ]
+        .filter(Boolean)
+        .join(" · ")}
+    </p>
   </header>
 
   
@@ -253,7 +245,7 @@ const wouldReturnDisplay = location.wouldReturn
     <script id="photo-viewer-data" type="application/json" dangerouslySetInnerHTML={{ __html: viewerJson }} />
     <div id="photo-stream-gallery" className="dash-gallery photo-stream-gallery" data-scope-rtn5n72f="">
       {photos.map((p, index) => (
-        <div key={index} className="photo-stream-cell" data-orientation={p.h > p.w ? "portrait" : "landscape"} style={{ "--ar": `${p.w} / ${p.h}` } as React.CSSProperties} data-scope-rtn5n72f="">
+        <div key={index} className="photo-stream-cell" style={{ "--ar": p.w / p.h } as React.CSSProperties} data-scope-rtn5n72f="">
           <PixelFlipPhoto id={`photo-${location.slug}-${index + 1}`} imageUrl={p.previewSrc} srcset={p.previewSrcSet} avifSrcSet={p.avifSrcSet} sizes={p.previewSizes} alt={p.alt} width={p.w} height={p.h} eager={index < 10} photoNumber={index + 1} />
         </div>
       ))}

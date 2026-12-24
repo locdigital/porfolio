@@ -212,7 +212,6 @@ export interface UiCopy {
       photoTipsHeading: string;
       sourcesHeading: string;
       relatedHeading: string;
-      gridToggle: string;
       allGalleries: (count: number) => string;
       crowdLabels: Record<string, string>;
       difficultyLabels: Record<string, string>;
@@ -403,7 +402,7 @@ export const UI_COPY: UiCopy = {
     },
     subheading: (count) => `${count} Destinations · Leica Q3, Nikon Zf & iPhone`,
     filterBy: "Filter By:",
-    allItems: "All Items",
+    allItems: "All Photos",
     filterMenuAria: "Filter items",
     emptyMsg: "No photos match your filter.",
     showAllPhotos: "Show All Photos",
@@ -460,7 +459,6 @@ export const UI_COPY: UiCopy = {
       photoTipsHeading: "Photography & Lighting Notes",
       sourcesHeading: "Historical & Reference Sources:",
       relatedHeading: "Explore nearby & related destinations",
-      gridToggle: "Show whole photos",
       allGalleries: (count) => `All ${count} galleries →`,
       crowdLabels: {
         quiet: "Quiet",

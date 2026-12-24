@@ -115,16 +115,6 @@ html[data-home-intro] .workspace-doc-main > section[data-motion-reveal] .home-ex
   transition-property: color !important;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  #dash-sidebar .dash-nav-link .dash-nav-icon {
-    transition: translate 180ms var(--motion-ease-power3-out);
-  }
-
-  #dash-sidebar .dash-nav-link:not(.active):hover .dash-nav-icon {
-    translate: 1.5px 0;
-  }
-}
-
 /* ── 03 · Dynamic Island ─────────────────────────────────────────────────── */
 .motion-island {
   position: fixed;
@@ -335,9 +325,5 @@ html[data-home-intro] .workspace-doc-main > section[data-motion-reveal] .home-ex
   .motion-palette[data-state],
   .motion-palette-overlay[data-state] {
     animation: none !important;
-  }
-
-  #dash-sidebar .dash-nav-link .dash-nav-icon {
-    transition: none;
   }
 }

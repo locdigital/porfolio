@@ -57,6 +57,14 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       {
+        source: "/vendor/stockfish/19.0.2/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        source: "/vendor/stockfish/19.0.2/:file.wasm",
+        headers: [{ key: "Content-Type", value: "application/wasm" }],
+      },
+      {
         source: "/:dir(images/writing/auto|images/writing/inline|images/wallpaper|assets/logos/opt)/:file*.webp",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }],
       },

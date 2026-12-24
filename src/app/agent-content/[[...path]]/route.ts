@@ -24,7 +24,8 @@ async function handle(request: Request, path: string[] | undefined) {
   // Decoded segments may carry "/" or "\" (from %2F / %5C): "//host" would resolve to
   // another origin, so only plain segments of this site's own pages are fetched.
   const target = new URL(pathname, origin);
-  if (segments.some((segment) => !segment || /[\\/]/.test(segment)) || target.origin !== origin) {
+  // Games are only available through their direct URLs.
+  if (["/chess", "/caro"].includes(target.pathname) || segments.some((segment) => !segment || /[\\/]/.test(segment)) || target.origin !== origin) {
     return new Response(request.method === "HEAD" ? null : MISSING, { status: 404, headers: markdownHeaders() });
   }
   const page = await fetch(target, {

@@ -17,6 +17,33 @@
     }
     if (photos.length === 0) return;
 
+    // Pack in viewer order, using the original ratios before lazy images load.
+    const cells = Array.from(gallery.querySelectorAll<HTMLElement>(".photo-stream-cell"));
+    const ratios = cells.map(cell => Number(cell.style.getPropertyValue("--ar")));
+    function pack(container: HTMLElement) {
+      const style = getComputedStyle(container);
+      const count = Number(style.columnCount);
+      const gap = parseFloat(style.columnGap);
+      if (!count || !container.clientWidth || !Number.isFinite(gap)) return;
+      const width = (container.clientWidth - gap * (count - 1)) / count;
+      const heights = Array<number>(count).fill(0);
+      container.dataset.packed = "";
+      cells.forEach((cell, i) => {
+        const col = heights.indexOf(Math.min(...heights));
+        cell.style.width = width + "px";
+        cell.style.left = col * (width + gap) + "px";
+        cell.style.top = heights[col] + "px";
+        heights[col] += width / ratios[i] + gap;
+      });
+      container.style.height = Math.max(0, Math.max(...heights) - gap) + "px";
+    }
+    const layout = () => pack(gallery);
+    layout();
+    const observer = new ResizeObserver(layout);
+    observer.observe(gallery);
+    window.addEventListener("resize", layout, { signal });
+    signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+
     let viewerModule: Promise<typeof import("../../scripts/photo-viewer")> | null = null;
     const loadViewer = () => (viewerModule ??= import("../../scripts/photo-viewer"));
 
@@ -68,28 +95,4 @@
     signal.addEventListener("abort", () => {
       void viewerModule?.then(({ closePhotoViewer }) => closePhotoViewer());
     }, { once: true });
-  });
-
-  // Grid toggle: whole photos (default) or square crops. The choice lives on <html>
-  // (set before paint by components/shell/boot-script.ts) and in localStorage.
-  onPageLoad((signal) => {
-    const toggle = document.getElementById("photo-grid-toggle");
-    if (!toggle) return;
-    const root = document.documentElement;
-    const sync = () => toggle.setAttribute("aria-pressed", String(root.dataset.photoGrid !== "fill"));
-    sync();
-    toggle.addEventListener(
-      "click",
-      () => {
-        const fill = root.dataset.photoGrid !== "fill";
-        if (fill) root.dataset.photoGrid = "fill";
-        else delete root.dataset.photoGrid;
-        try {
-          if (fill) localStorage.setItem("photo-grid", "fill");
-          else localStorage.removeItem("photo-grid");
-        } catch {}
-        sync();
-      },
-      { signal },
-    );
   });

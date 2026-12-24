@@ -1,0 +1,27 @@
+Chess on loc.digital
+
+Stockfish 19 WASM (Stockfish.js 19.0.2)
+Copyright 2026 Chess.com, LLC. Based on Stockfish by T. Romstad, M. Costalba,
+J. Kiiski, G. Linscott and other contributors.
+https://github.com/nmrugg/stockfish.js/blob/v19.0.2/AUTHORS
+
+The full and lite single-threaded Stockfish workers and WASM files are
+distributed unmodified under the GNU GPL version 3, without warranty.
+License: /vendor/stockfish/19.0.2/GPL-3.0.txt
+Corresponding source, including build scripts:
+https://github.com/nmrugg/stockfish.js/archive/refs/tags/v19.0.2.tar.gz
+Build instructions:
+https://github.com/nmrugg/stockfish.js/tree/v19.0.2#how-do-i-compile-the-engine
+With Emscripten 6.0.9 and npm dependencies installed, run
+npm run build-single and npm run build-single-lite.
+NNUE networks:
+https://tests.stockfishchess.org/api/nn/nn-1a298aa575a0.nnue
+https://tests.stockfishchess.org/api/nn/nn-61e7af4bb97d.nnue
+
+chess.js 1.4.0
+Copyright 2025 Jeff Hlywa. BSD-2-Clause.
+License: /vendor/stockfish/19.0.2/chess.js-LICENSE.txt
+https://github.com/jhlywa/chess.js
+
+Chess pieces are original vector drawings for loc.digital.
+Sound effects are synthesized locally with Web Audio.
