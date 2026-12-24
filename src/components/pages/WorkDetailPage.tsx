@@ -4,6 +4,7 @@ import BeforeAfterPerformance from "../ui/BeforeAfterPerformance";
 import ShowcasePassGate from "../ui/ShowcasePassGate";
 import BrandPositioningFeed from "../ui/BrandPositioningFeed";
 import MediaPlanSection from "../ui/MediaPlanSection";
+import PlayahResults from "../ui/PlayahResults";
 import { articleSchema, canonicalUrl } from "../../lib/seo";
 interface Props {
   project: ProjectData;
@@ -37,17 +38,17 @@ if (project.slug === "playah") {
     badge: "",
     heading: "From Static Brand Awareness to +10x TikTok Shop GMV",
     description:
-      "Multi-layered comparison: scaling from tens of millions to >1B VND monthly revenue while maintaining ROAS > 10.",
+      "Multi-layered comparison: scaling TikTok Shop GMV from 122M VND in July to 1.41B VND in August 2025 while maintaining ROAS > 10.",
     categoryLabel: "TikTok Shop Acceleration",
     beforeLabel: "Baseline (Jul 2025)",
     afterLabel: "Scaled Engine (Aug 2025)",
     beforeImage: {
       src: "/images/playah/playah-before.webp",
-      alt: "PlayAh! TikTok Shop Revenue & GMV baseline before optimization (July 2025 — 125M VND)",
+      alt: "PlayAh! TikTok Shop Revenue & GMV baseline before optimization (July 2025: 122M VND GMV, 125.8M VND revenue)",
     },
     afterImage: {
       src: "/images/playah/playah-after.webp",
-      alt: "PlayAh! TikTok Shop Revenue & GMV after optimization (August 2025 — 1.46B VND)",
+      alt: "PlayAh! TikTok Shop Revenue & GMV after optimization (August 2025: 1.41B VND GMV, 1.46B VND revenue)",
     },
     beforePanel: {
       eyebrow: "Initial Phase",
@@ -55,7 +56,7 @@ if (project.slug === "playah") {
       description:
         "Static Facebook ad sets without automated affiliate seeding, erratic CPA, and unintegrated conversion tracking.",
       metrics: [
-        { label: "Monthly GMV", value: "30-50M" },
+        { label: "Monthly GMV", value: "122M" },
         { label: "Blended ROAS", value: "1.8x" },
         { label: "Affiliate Creators", value: "None" },
       ],
@@ -66,7 +67,7 @@ if (project.slug === "playah") {
       description:
         "Automated TikTok Shop affiliate engine + Meta conversion funnels maintaining >10 ROAS across product catalogs.",
       metrics: [
-        { label: "Monthly GMV", value: "> 1,000M" },
+        { label: "Monthly GMV", value: "1.41B" },
         { label: "Blended ROAS", value: "> 10x" },
         { label: "Affiliate GMV", value: "65%" },
       ],
@@ -136,6 +137,8 @@ const caseSchema = articleSchema({
       <BeforeAfterPerformance {...comparisonData} />
     </section>
   )}
+
+  {project.slug === "playah" && <PlayahResults />}
 
   <section className="page-section work-narrative-section" aria-labelledby="heading-narrative" data-scope-tlsdybhy="">
     <h2 id="heading-narrative" className="section-title" data-scope-tlsdybhy="">

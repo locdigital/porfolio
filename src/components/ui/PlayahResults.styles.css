@@ -1,0 +1,119 @@
+.media-plan-stats dd.playah-change {
+  color: var(--dash-success);
+  font-size: var(--text-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.media-plan-note.playah-footnote {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-body-sm);
+}
+
+.playah-carousel {
+  --shot-height: 340px;
+  position: relative;
+  margin-top: var(--space-5);
+}
+
+.playah-shots {
+  display: flex;
+  gap: var(--space-4);
+  padding-bottom: var(--space-3);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  cursor: grab;
+  user-select: none;
+}
+
+.playah-shots:focus-visible {
+  outline: 2px solid var(--dash-accent);
+  outline-offset: 2px;
+}
+
+.playah-shots[data-dragging] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+.playah-shots[data-dragging] a {
+  pointer-events: none;
+}
+
+.playah-shot {
+  flex: none;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.playah-shot a {
+  display: block;
+  cursor: inherit;
+}
+
+/* Equal heights keep the strip level; each width follows its screenshot. */
+.playah-shot img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: var(--shot-height);
+  border: var(--dash-border-width) solid var(--dash-border);
+  border-radius: var(--radius-card-sm);
+}
+
+.playah-shot figcaption {
+  margin-top: var(--space-2);
+  color: var(--dash-muted);
+  font-size: var(--text-caption);
+}
+
+.playah-arrow {
+  position: absolute;
+  top: calc(var(--shot-height) / 2);
+  display: grid;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  place-items: center;
+  border: var(--dash-border-width) solid var(--dash-border-strong);
+  border-radius: 50%;
+  background: var(--dash-surface);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+  color: var(--dash-text);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity var(--motion-duration-fast) ease;
+}
+
+.playah-arrow--previous {
+  left: var(--space-3);
+}
+
+.playah-arrow--next {
+  right: var(--space-3);
+}
+
+.playah-arrow:hover {
+  background: var(--dash-hover);
+}
+
+.playah-arrow:focus-visible {
+  outline: 2px solid var(--dash-accent);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .playah-carousel:hover .playah-arrow:not(:disabled) {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .playah-carousel {
+    --shot-height: 220px;
+  }
+}
