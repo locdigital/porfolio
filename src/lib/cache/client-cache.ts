@@ -55,10 +55,3 @@ export async function fetchJsonDeduped<T>(
   return requestPromise;
 }
 
-export function prefetchJson(url: string, options?: { ttlMs?: number; fetchImpl?: typeof fetch }): void {
-  void fetchJsonDeduped(url, options);
-}
-
-export function clearClientCache(): void {
-  memoryCache.clear();
-}

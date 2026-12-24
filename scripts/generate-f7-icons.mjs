@@ -17,7 +17,7 @@ chevron_down chevron_left chevron_right clock compass desktopcomputer doc_on_doc
 folder forward_end forward_end_fill gamecontroller globe graph_square heart heart_fill house info_circle keyboard
 line_horizontal_3 line_horizontal_3_decrease link list_bullet lock logo_instagram macwindow music_note
 music_note_list pause pause_fill person_2 person_crop_circle pin pin_fill pin_slash play play_fill plus plus_circle
-repeat rosette search shuffle sidebar_left slider_horizontal_3 speaker_2 speaker_slash square_arrow_down
+repeat rosette search shuffle sidebar_left slider_horizontal_3 speaker_2 speaker_slash 
 square_arrow_up square_fill_on_square_fill square_grid_2x2 square_stack_3d_up xmark
 `.trim().split(/\s+/);
 

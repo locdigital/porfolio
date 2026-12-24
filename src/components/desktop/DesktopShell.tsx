@@ -43,23 +43,23 @@ function preloadableApp<P extends object>(load: () => Promise<{ default: Compone
     const [Content] = useState(() => ready ?? LazyApp);
     return <Content {...props} />;
   }
-  return { App, preload };
+  return App;
 }
 
-const { App: NetflixApp, preload: loadNetflix } = preloadableApp<FloatingAppProps>(
+const NetflixApp = preloadableApp<FloatingAppProps>(
   () =>
     import("../apps/NetflixApp").then((module) => ({
       default: module.NetflixApp,
     })),
 );
-const { App: SpotifyApp, preload: loadSpotify } = preloadableApp<FloatingAppProps>(
+const SpotifyApp = preloadableApp<FloatingAppProps>(
   () =>
     import("../apps/SpotifyApp").then((module) => ({
       default: module.SpotifyApp,
     })),
 );
 
-const { App: NotesApp, preload: loadNotes } = preloadableApp<FloatingAppProps>(
+const NotesApp = preloadableApp<FloatingAppProps>(
   () =>
     import("../apps/notes/NotesApp").then((module) => ({
       default: module.NotesApp,

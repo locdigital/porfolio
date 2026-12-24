@@ -5,7 +5,6 @@ export default {
   content: {
     files: [
       './src/{app,layouts,components}/**/*.tsx',
-      '!./src/components/ui/GlassFolder.tsx',
     ],
   },
   corePlugins: {

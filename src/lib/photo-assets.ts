@@ -36,11 +36,6 @@ export type OptimizedPhoto = Photo & {
 
 export const PHOTO_GRID_SIZES =
   "(max-width: 600px) 75vw, (max-width: 900px) 50vw, 33vw";
-export const MASONRY_GRID_SIZES =
-  "(max-width: 600px) 50vw, (max-width: 900px) 33vw, (max-width: 1200px) 25vw, 17vw";
-export const STRIP_GALLERY_SIZES =
-  "(max-width: 700px) 70vw, 360px";
-
 type ResponsiveImageOptions = {
   width: number;
   height: number;
@@ -140,12 +135,3 @@ export async function optimizePhotos(
   return Promise.all(photos.map((photo) => optimizePhoto(photo, options)));
 }
 
-export function toImgAttributes(photo: OptimizedPhoto) {
-  return {
-    src: photo.previewSrc,
-    srcset: photo.previewSrcSet,
-    sizes: photo.previewSizes,
-    width: photo.previewWidth,
-    height: photo.previewHeight,
-  };
-}

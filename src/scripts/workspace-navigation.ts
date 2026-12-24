@@ -73,15 +73,6 @@ function hashTarget(hash: string) {
   }
 }
 
-function fitAutoFolders(main: HTMLElement) {
-  const folders = Array.from(main.querySelectorAll<HTMLElement>(".gf-root[data-auto]"));
-  const widths = folders.map((element) => element.clientWidth);
-  folders.forEach((element, index) => {
-    const width = widths[index];
-    if (width > 0) element.style.setProperty("--gf-k", String(width / 340));
-  });
-}
-
 // Track scroll continuously so the position is known before the DOM is replaced.
 document.addEventListener(
   "scroll",
@@ -137,7 +128,6 @@ document.addEventListener(PAGE_EVENTS.afterSwap, () => {
   const main = document.getElementById("main-content");
   if (!main) return;
   shuffleGearGrid(main);
-  fitAutoFolders(main);
   if (!main.querySelector(".app-route-fallback")) {
     const focusTarget = target?.matches("[data-motion-focus]") ? target : main;
     focusTarget.focus({ preventScroll: true });

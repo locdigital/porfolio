@@ -5,7 +5,6 @@ import type { SpotifyView } from "../components/apps/spotify/useSpotifyState";
 
 export const NETFLIX_BASE_PATH = "/entertainment/netflix";
 export const SPOTIFY_BASE_PATH = "/music/spotify";
-export const PHOTOS_BASE_PATH = "/photos";
 export const NIKON_BASE_PATH = "/color-lab/nikon-recipes";
 export const NOTES_BASE_PATH = "/notes";
 

@@ -94,6 +94,3 @@ export async function getCollection<C extends CollectionName>(
   return filter ? entries.filter(filter) : [...entries];
 }
 
-export async function getEntry<C extends CollectionName>(name: C, slug: string) {
-  return loadCollection(name).find((entry) => entry.slug === slug);
-}

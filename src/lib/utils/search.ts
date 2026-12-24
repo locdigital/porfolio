@@ -1,4 +1,3 @@
-import { PHOTO_REGION_ALIASES } from "@/constants/regions";
 
 export type SearchItemGroup =
   | "Apps"
@@ -70,32 +69,3 @@ export function filterCommandItem(
   return 0.32;
 }
 
-/**
- * Accent-insensitive query matcher supporting Vietnamese region & city aliases.
- */
-export function matchesSmartQuery(rawHaystack: string, rawQuery: string): boolean {
-  const normQ = normalizeSearchText(rawQuery).replace(/[-_/]+/g, " ").replace(/\s+/g, " ").trim();
-  if (!normQ) return true;
-
-  const normHaystack = normalizeSearchText(rawHaystack)
-    .replace(/[-_/]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  const compactHaystack = normHaystack.replace(/\s+/g, "");
-  const tokens = normQ.split(" ").filter(Boolean);
-
-  if (tokens.every((token) => normHaystack.includes(token) || compactHaystack.includes(token))) {
-    return true;
-  }
-
-  const alias = PHOTO_REGION_ALIASES[normQ];
-  if (alias) {
-    const aliasTarget = normalizeSearchText(alias);
-    return (
-      normHaystack.includes(aliasTarget) ||
-      compactHaystack.includes(aliasTarget.replace(/\s+/g, ""))
-    );
-  }
-
-  return false;
-}

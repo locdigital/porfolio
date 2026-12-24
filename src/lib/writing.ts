@@ -1,5 +1,4 @@
 import { getCollection, type CollectionEntry } from "@/lib/collections";
-import { formatDate } from "./i18n";
 
 export type WritingEntry = CollectionEntry<"writing">;
 
@@ -11,14 +10,6 @@ export async function getWritingEntries(): Promise<WritingEntry[]> {
       a.data.order - b.data.order ||
       a.slug.localeCompare(b.slug),
   );
-}
-
-export function writingReadTime(entry: WritingEntry) {
-  return Math.max(1, Math.ceil(entry.body.trim().split(/\s+/).length / 200));
-}
-
-export function writingDate(date: Date) {
-  return formatDate(date, "short");
 }
 
 export function writingCategorySlug(category: string) {

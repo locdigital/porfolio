@@ -6,7 +6,6 @@ import { getLocationEditorial } from "../../data/location-stories";
 import PixelFlipPhoto from "../ui/PixelFlipPhoto";
 import FinderFolderIcon from "./FinderFolderIcon";
 import { canonicalUrl, imageGallerySchema } from "../../lib/seo";
-import { formatDate } from "../../lib/i18n";
 import { getUiCopy } from "../../i18n/ui";
 import photoUpdates from "../../../data/photo-updates.json";
 interface Props {
@@ -35,11 +34,6 @@ const editorial = getLocationEditorial(location.slug);
 
 const updates = photoUpdates as Record<string, { updatedAt: string }>;
 const realUpdatedAt = location.updatedAt || updates[location.slug]?.updatedAt;
-const formattedUpdatedDate =
-  realUpdatedAt && !Number.isNaN(Date.parse(realUpdatedAt))
-    ? formatDate(new Date(realUpdatedAt), "short")
-    : undefined;
-
 const locationTitle = location.name || location.location;
 
 const sourcePhotos = (location.photos as GalleryPhoto[]).map((photo, index) => ({
@@ -129,13 +123,6 @@ const gallerySchema = imageGallerySchema({
   })),
 });
 
-const formattedBudget =
-  location.budgetCurrency && (location.budgetMin || location.budgetMax)
-    ? `${location.budgetMin ?? ""}${location.budgetMin && location.budgetMax ? "–" : ""}${location.budgetMax ?? ""} ${location.budgetCurrency}${location.budgetNote ? ` (${location.budgetNote})` : ""}`
-    : location.budgetNote && !location.budgetNote.toLowerCase().startsWith("per ")
-      ? location.budgetNote
-      : undefined;
-
 const hasPlanningDetails = Boolean(
   location.overview ||
     location.favoriteThings ||
@@ -204,16 +191,6 @@ const siblingRelated = fallbackCandidates
   });
 
 const relatedDestinations = [...explicitRelated, ...siblingRelated].slice(0, 6);
-const fallbackIntroParts = detailUi.fallbackIntro(
-  photos.length,
-  locationTitle,
-  location.country || "Vietnam",
-  allLocations.length,
-);
-const wouldReturnDisplay = location.wouldReturn
-  ? detailUi.wouldReturnLabels[location.wouldReturn.toLowerCase()] ?? location.wouldReturn
-  : undefined;
-
   return (
     <><PhotosPage title={seoTitle} pageTitle={locationTitle} description={seoDescription} ogImage={ogImage} ogImageAlt={ogImageAlt} ogType="article" dateModified={realUpdatedAt} breadcrumbs={[
     { label: detailUi.breadcrumbPhotos, href: photosBasePath },

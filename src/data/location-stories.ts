@@ -1033,6 +1033,3 @@ export function getLocationEditorial(slug: string): LocationEditorial | undefine
   return LOCATION_STORIES[slug];
 }
 
-export function getAllLocationEditorials(): LocationEditorial[] {
-  return Object.values(LOCATION_STORIES);
-}

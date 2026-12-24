@@ -216,14 +216,6 @@ export interface UiCopy {
       allGalleries: (count: number) => string;
       crowdLabels: Record<string, string>;
       difficultyLabels: Record<string, string>;
-      wouldReturnLabels: Record<string, string>;
-      fallbackIntro: (photoCount: number, place: string, country: string, totalLocations: number) => {
-        beforePhotosLink: string;
-        photosLinkText: string;
-        betweenLinks: string;
-        contactLinkText: string;
-        afterContactLink: string;
-      };
     };
   };
 }
@@ -474,19 +466,6 @@ export const UI_COPY: UiCopy = {
         moderate: "Moderate",
         requires_preparation: "Requires preparation",
       },
-      wouldReturnLabels: {
-        definitely: "Definitely",
-        maybe: "Maybe",
-        unsure: "Unsure",
-        no: "No",
-      },
-      fallbackIntro: (photoCount, place, country, totalLocations) => ({
-        beforePhotosLink: `This collection brings together ${photoCount} photographs from ${place}, ${country}, by Phuc Loc Nguyen. It is part of a personal photography archive covering ${totalLocations} destinations across Vietnam and Southeast Asia. Flip a photograph to read its notes, or explore other collections in the `,
-        photosLinkText: "Photography directory",
-        betweenLinks: ". For image use or a collaboration inquiry, ",
-        contactLinkText: "contact Loc",
-        afterContactLink: " with a link to this gallery and identify the photograph you have in mind.",
-      }),
     },
   },
 };

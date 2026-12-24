@@ -36,9 +36,6 @@ export const SPOTIFY_MOOD_FILTERS = [
   "Ambient",
 ] as const;
 
-export const SPOTIFY_CURATED_NOTE =
-  "Curated rotation of 19 full-length tracks with integrated playback and direct Spotify links.";
-
 export const SPOTIFY_TRACKS: SpotifyTrack[] = [
   {
     id: "coldplay-yellow",

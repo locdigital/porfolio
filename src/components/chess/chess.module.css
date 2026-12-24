@@ -1,4 +1,4 @@
-.root, .popover, .dialog {
+.root, .dialog {
   color: var(--dash-text);
   font-size: var(--text-body-sm);
   line-height: var(--leading-compact);
@@ -11,37 +11,37 @@
   --gap: 28px;
   --board-max: 640px;
 }
-:where(.root, .popover, .dialog) button {
+:where(.root, .dialog) button {
   border: 0;
   padding: 0;
   background: transparent;
   color: inherit;
 }
 .dialog fieldset, .dialog legend { padding: 0; margin: 0; border: 0; }
-.root button, .popover button, .dialog button, .stats summary {
+.root button, .dialog button, .stats summary {
   cursor: pointer;
   touch-action: manipulation;
   transition: background-color 150ms, color 150ms;
 }
 .root button:disabled, .dialog button:disabled { cursor: default; opacity: .42; }
-.root :is(button, summary):focus-visible, .dialog :focus-visible, .popover :focus-visible {
+.root :is(button, summary):focus-visible, .dialog :focus-visible {
   outline: 2px solid var(--dash-accent) !important;
   outline-offset: -2px;
 }
-.root strong, .popover strong { font-weight: var(--font-weight-semibold); }
+.root strong { font-weight: var(--font-weight-semibold); }
 :global(.workspace-doc-main):has(> .root) > :global(.dash-breadcrumbs) { margin-bottom: var(--space-3); }
 .header.header {
   position: relative;
   margin-bottom: var(--space-3);
 }
 .header h1 { margin-bottom: var(--space-1); }
-.tools, .tool, .actions button, .exports button, .disclosure, .stats summary, .colors button {
+.tools, .tool, .actions button, .disclosure, .stats summary, .colors button {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .tools { position: absolute; right: 0; top: 0; gap: 2px; }
-.tool, .actions button, .exports button, .colors button, .promotion button, .themes button {
+.tool, .actions button, .colors button, .promotion button {
   color: var(--dash-muted);
   border-radius: var(--radius-control);
   font-weight: var(--font-weight-medium);
@@ -51,7 +51,7 @@
 .tool svg, .actions svg { width: 17px; height: 17px; stroke-width: 1.7; }
 .tool[data-state="open"], .colors button[aria-pressed=true] { background: var(--dash-hover); color: var(--dash-text); }
 @media (hover:hover) {
-  :is(.tool, .actions button, .exports button, .colors button, .promotion button, .themes button):hover:not(:disabled) {
+  :is(.tool, .actions button, .colors button, .promotion button):hover:not(:disabled) {
     background: var(--dash-hover);
     color: var(--dash-text);
   }
@@ -124,7 +124,7 @@
 }
 .side { flex-shrink: 0; display: inline-block; width: 13px; height: 13px; border-radius: 3px; background: var(--dash-text); }
 .side[data-color=w] { background: white; border: 1px solid #979792; }
-.meta, .engine, .note, .warning, .popover p, .credits {
+.meta, .engine, .note, .warning {
   color: var(--dash-muted);
   font-size: var(--text-caption);
 }
@@ -194,7 +194,7 @@
 
 /* A single column of lightweight controls, with the history taking spare height. */
 .panel { display: flex; flex-direction: column; min-width: 0; }
-.status, .historyTop, .toggle, .credits, .data div {
+.status, .historyTop, .data div {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -214,7 +214,6 @@
 .dots i:nth-child(3) { animation-delay: .3s; }
 @keyframes pulse { 0%, 100% { opacity: .3; } 45% { opacity: 1; } }
 .link, .reset { color: var(--dash-success); font-size: var(--text-caption); min-height: var(--target); }
-.toggle { color: var(--dash-muted); }
 .history { padding-top: var(--space-2); }
 .historyTop { min-height: 36px; }
 .disclosure { display: none; font-weight: 600; gap: 5px; }
@@ -238,12 +237,10 @@
 .actions { display: grid; }
 .actions button { flex-direction: column; font-size: var(--text-caption); min-height: 50px; gap: 4px; }
 .actions button:last-child:hover:not(:disabled), .reset { color: var(--dash-danger); }
-.exports { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--dash-border); padding-block: 4px; }
-.exports button { font-size: var(--text-caption); min-height: 34px; gap: 6px; }
 .stats { border-top: 1px solid var(--dash-border); }
 .stats summary { justify-content: start; gap: 8px; min-height: 44px; list-style: none; font-weight: 500; }
 .stats summary::-webkit-details-marker { display: none; }
-.stats summary svg:last-of-type, .themes button svg { margin-left: auto; }
+.stats summary svg:last-of-type { margin-left: auto; }
 .stats[open] summary svg:last-of-type, .history[data-open] .disclosure svg { transform: rotate(180deg); }
 .data { margin: 12px 0 0; }
 .data div { padding: 4px 0; }
@@ -257,23 +254,13 @@
   background: rgb(22 23 20 / .25);
   backdrop-filter: none;
 }
-.popover.popover, .dialog.dialog {
+.dialog.dialog {
   z-index: 12000;
   border-color: var(--dash-border);
   box-shadow: var(--shadow-overlay);
   max-height: min(90dvh, var(--radix-popover-content-available-height, 90dvh));
   overflow: auto;
 }
-.popover.popover { width: min(280px, calc(100vw - 24px)); }
-.themes { display: grid; gap: 2px; margin: 8px -6px; }
-.themes button { display:flex; align-items:center; gap: 10px; color: var(--dash-text); min-height: 34px; padding: 4px 8px; }
-.swatch { display: flex; width: 34px; height: 18px; border-radius: 4px; overflow: hidden; }
-.swatch span { flex: 1; }
-.toggle { border-top: 1px solid var(--dash-border); min-height: 44px; cursor: pointer; }
-.toggle input { accent-color: var(--dash-primary); width: 16px; height: 16px; }
-.popover p { margin: 10px 0; }
-.credits { padding-top: 6px; }
-.credits a { text-decoration: underline; text-underline-offset: 3px; }
 .dialog.dialog { gap: var(--space-3); padding: clamp(16px, 5vw, 24px); }
 .dialog h2 { font-size: var(--text-h4); margin: 0; }
 .dialog p { color: var(--dash-muted); font-size: var(--text-body-sm); margin: 0 0 6px; }
@@ -327,7 +314,7 @@
 @media (pointer: coarse), (max-width: 1023px) {
   .root, .dialog { --target: 44px; }
   .root .layout { --rail: 264px; --gap: 20px; }
-  .themes button, .exports button, .dialog button { min-width: 44px; min-height: 44px; }
+  .dialog button { min-width: 44px; min-height: 44px; }
   .historyTop { flex-wrap: wrap; }
 }
 @container chess (max-width: 550px) {
@@ -399,5 +386,5 @@
   .focus .player { min-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .root *, .popover.popover, .dialog.dialog, .overlay.overlay { animation: none !important; transition: none !important; }
+  .root *, .dialog.dialog, .overlay.overlay { animation: none !important; transition: none !important; }
 }

@@ -227,8 +227,3 @@ export function showIsland(options: NotifyOptions) {
   else enter(message);
 }
 
-/** Hides the pill immediately (used by tests and teardown). */
-export function hideIsland() {
-  queued = null;
-  leave();
-}

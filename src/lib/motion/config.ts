@@ -87,11 +87,6 @@ export function hasFinePointer() {
   return query("(hover: hover) and (pointer: fine)");
 }
 
-/** Touch-first devices move 35% less (tablets and phones). */
-export function distance(value: number) {
-  return query("(pointer: coarse)") ? Math.round(value * 0.65) : value;
-}
-
 type Gsap = typeof import("gsap").gsap;
 type FlipPlugin = typeof import("gsap/Flip").Flip;
 

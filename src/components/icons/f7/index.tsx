@@ -58,7 +58,6 @@ export const Compass = /* @__PURE__ */ icon("compass", p.compass);
 export const ContactIcon = /* @__PURE__ */ icon("person_crop_circle", p.person_crop_circle);
 export const Copy = /* @__PURE__ */ icon("doc_on_doc", p.doc_on_doc);
 export const Cpu = /* @__PURE__ */ icon("desktopcomputer", p.desktopcomputer);
-export const Download = /* @__PURE__ */ icon("square_arrow_down", p.square_arrow_down);
 export const ExternalLink = /* @__PURE__ */ icon("arrow_up_right_square", p.arrow_up_right_square);
 export const Film = /* @__PURE__ */ icon("film", p.film);
 export const Filter = /* @__PURE__ */ icon("line_horizontal_3_decrease", p.line_horizontal_3_decrease);

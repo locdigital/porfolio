@@ -152,10 +152,6 @@ export function isTrustedAssetUrl(url: string): boolean {
   }
 }
 
-export function getR2AssetManifest(): R2AssetManifest {
-  return manifest;
-}
-
 export function getR2AssetEntry(
   src: string,
   customManifest: R2AssetManifest = manifest,
