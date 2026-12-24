@@ -3,6 +3,7 @@ import { getProjects, type ProjectData } from "../../lib/content";
 import BeforeAfterPerformance from "../ui/BeforeAfterPerformance";
 import ShowcasePassGate from "../ui/ShowcasePassGate";
 import BrandPositioningFeed from "../ui/BrandPositioningFeed";
+import MediaPlanSection from "../ui/MediaPlanSection";
 import { articleSchema, canonicalUrl } from "../../lib/seo";
 interface Props {
   project: ProjectData;
@@ -157,6 +158,8 @@ const caseSchema = articleSchema({
       </div>
     )}
   </section>
+
+  {project.slug === "workflow-space" && <MediaPlanSection />}
 
   {project.slug === "workflow-space" && (
     <section className="page-section" aria-label="Brand positioning and visual identity" data-scope-tlsdybhy="">
