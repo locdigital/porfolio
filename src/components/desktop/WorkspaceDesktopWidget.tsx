@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { navigate, PAGE_EVENTS } from "../../lib/navigation";
-import { Gamepad2, Layers, LayoutGrid } from "lucide-react";
-import { ServicesIcon, WritingIcon } from "../icons/NavIcons";
+import { Gamepad2, Layers } from "lucide-react";
+import { AboutIcon, ServicesIcon, WritingIcon } from "../icons/NavIcons";
 import avatar from "../../assets/avatar.webp";
 import { getUiCopy } from "../../i18n/ui";
 
 const copy = getUiCopy();
 
 const NAV = [
-  { href: "/about", label: copy.nav.about, Icon: LayoutGrid },
+  { href: "/about", label: copy.nav.about, Icon: AboutIcon },
   { href: "/work", label: copy.nav.work, Icon: Layers },
   { href: "/services", label: copy.nav.services, Icon: ServicesIcon },
   { href: "/writing", label: copy.nav.writing, Icon: WritingIcon },

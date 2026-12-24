@@ -7,14 +7,12 @@ import { getUiCopy } from "../../i18n/ui";
 interface Props {
   currentPath?: string;
 }
-import { styleAttr } from "@/lib/jsx-helpers";
 import A from "@/components/next/A";
 
 interface NavItem {
   label: string;
   href: string;
   icon: HeroiconName;
-  iconSrc?: string;
   exact?: boolean;
   /** Other path prefixes that also mark this item active (e.g. localized routes). */
   alsoActive?: string[];
@@ -48,8 +46,7 @@ const navSections: NavSection[] = [
       {
         label: copy.nav.about,
         href: "/about",
-        icon: "finger-print",
-        iconSrc: "/assets/dock/about-sidebar.webp",
+        icon: "person-circle",
       },
       { label: copy.nav.work, href: "/work", icon: "work-stack" },
       { label: copy.nav.services, href: "/services", icon: "globe-shield" },
@@ -114,11 +111,7 @@ const isCurrentPage = (href: string) => activePath === normalizePath(href);
                   <li key={item.href}>
                     <A href={item.href} className={`dash-nav-link ${active ? "active" : ""}`} aria-current={current ? "page" : undefined}>
                       <div className="dash-nav-link-left">
-                        {item.iconSrc ? (
-                          <span className="dash-nav-icon dash-nav-icon--mask" style={styleAttr(`--icon-src: url(${item.iconSrc});`)} aria-hidden="true" />
-                        ) : (
-                          <Heroicon name={item.icon} size={16} className="dash-nav-icon" />
-                        )}
+                        <Heroicon name={item.icon} size={16} className="dash-nav-icon" />
                         <span>{item.label}</span>
                       </div>
                     </A>

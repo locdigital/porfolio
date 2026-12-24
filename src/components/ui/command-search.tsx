@@ -18,9 +18,8 @@ import {
   Search,
   Share2,
   TrendingUp,
-  User,
 } from "lucide-react";
-import { ServicesIcon, WritingIcon } from "@/components/icons/NavIcons";
+import { AboutIcon, ServicesIcon, WritingIcon } from "@/components/icons/NavIcons";
 import * as React from "react";
 
 import {
@@ -151,7 +150,7 @@ function getItemIcon(item: CommandSearchItem) {
     case "/":
       return <Home {...iconProps} />;
     case "/about":
-      return <User {...iconProps} />;
+      return <AboutIcon {...iconProps} />;
     case "/work":
       return <Briefcase {...iconProps} />;
     case "/services":

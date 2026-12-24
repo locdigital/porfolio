@@ -7,6 +7,10 @@ interface Props {
   strokeWidth?: number | string;
 }
 
+export function AboutIcon({ size, className }: Props) {
+  return <Heroicon name="person-circle" size={size} className={className} />;
+}
+
 export function WritingIcon({ size, className }: Props) {
   return <Heroicon name="article" size={size} className={className} />;
 }
