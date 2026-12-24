@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { navigate, PAGE_EVENTS } from "../../lib/navigation";
-import { BookOpen, Gamepad2, Layers, LayoutGrid, Settings } from "lucide-react";
+import { Gamepad2, Layers, LayoutGrid } from "lucide-react";
+import { ServicesIcon, WritingIcon } from "../icons/NavIcons";
 import avatar from "../../assets/avatar.webp";
 import { getUiCopy } from "../../i18n/ui";
 
@@ -9,8 +10,8 @@ const copy = getUiCopy();
 const NAV = [
   { href: "/about", label: copy.nav.about, Icon: LayoutGrid },
   { href: "/work", label: copy.nav.work, Icon: Layers },
-  { href: "/services", label: copy.nav.services, Icon: Settings },
-  { href: "/writing", label: copy.nav.writing, Icon: BookOpen },
+  { href: "/services", label: copy.nav.services, Icon: ServicesIcon },
+  { href: "/writing", label: copy.nav.writing, Icon: WritingIcon },
   { href: "/gear", label: copy.nav.gear, Icon: Gamepad2 },
 ] as const;
 

@@ -9,20 +9,18 @@ import {
   Camera,
   Check,
   Copy,
-  FileText,
   Film,
   Home,
-  Layers,
   Link2,
   Mail,
   Monitor,
   Music,
-  PenLine,
   Search,
   Share2,
   TrendingUp,
   User,
 } from "lucide-react";
+import { ServicesIcon, WritingIcon } from "@/components/icons/NavIcons";
 import * as React from "react";
 
 import {
@@ -143,7 +141,7 @@ function getItemIcon(item: CommandSearchItem) {
 
   if (item.group === "Apps") return <AppWindow {...iconProps} />;
   if (item.group === "Work") return <Briefcase {...iconProps} />;
-  if (item.group === "Writing") return <FileText {...iconProps} />;
+  if (item.group === "Writing") return <WritingIcon {...iconProps} />;
   if (item.group === "Growth") return <TrendingUp {...iconProps} />;
   if (item.group === "Photography") return <Camera {...iconProps} />;
   if (item.group === "Netflix") return <Film {...iconProps} />;
@@ -157,9 +155,9 @@ function getItemIcon(item: CommandSearchItem) {
     case "/work":
       return <Briefcase {...iconProps} />;
     case "/services":
-      return <Layers {...iconProps} />;
+      return <ServicesIcon {...iconProps} />;
     case "/writing":
-      return <PenLine {...iconProps} />;
+      return <WritingIcon {...iconProps} />;
     case "/photos":
       return <Camera {...iconProps} />;
     case "/gear":

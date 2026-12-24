@@ -1387,7 +1387,7 @@ abbr {
   position: relative;
   width: 100%;
   max-width: 160px;
-  aspect-ratio: 480 / 379;
+  aspect-ratio: 600 / 484;
 }
 
 .folder-back,
@@ -1401,9 +1401,7 @@ abbr {
 }
 
 .folder-back {
-  background-image: url('/images/macos-folder.png');
-  background-image: image-set(url('/images/macos-folder.webp') type('image/webp'),
-      url('/images/macos-folder.png') type('image/png'));
+  background-image: url('/images/folder-back.svg');
   filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.08));
   z-index: 1;
   transition: filter 240ms ease;
@@ -1415,9 +1413,7 @@ abbr {
 }
 
 .folder-front {
-  background-image: url('/images/macos-folder-front.png');
-  background-image: image-set(url('/images/macos-folder-front.webp') type('image/webp'),
-      url('/images/macos-folder-front.png') type('image/png'));
+  background-image: url('/images/folder-front.svg');
   transform-origin: bottom center;
   z-index: 4;
   transition: transform 420ms cubic-bezier(0.34, 1.45, 0.64, 1), filter 240ms ease;

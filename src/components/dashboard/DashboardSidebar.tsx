@@ -52,13 +52,13 @@ const navSections: NavSection[] = [
         iconSrc: "/assets/dock/about-sidebar.webp",
       },
       { label: copy.nav.work, href: "/work", icon: "work-stack" },
-      { label: copy.nav.services, href: "/services", icon: "cog-8-tooth" },
+      { label: copy.nav.services, href: "/services", icon: "globe-shield" },
     ],
   },
   {
     group: copy.nav.personalGroup,
     items: [
-      { label: copy.nav.writing, href: "/writing", icon: "journal" },
+      { label: copy.nav.writing, href: "/writing", icon: "article" },
       { label: copy.nav.gear, href: "/gear", icon: "game-controller" },
     ],
   },

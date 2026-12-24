@@ -1,14 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <radialGradient id="g0" cx="0.5" cy="0.6" r="0.62"><stop offset="0.35" stop-color="#FFA31F"/><stop offset="1" stop-color="#FF8400"/></radialGradient>
+    <clipPath id="c0"><rect x="-89" y="-320" width="178" height="271" rx="89" transform="rotate(0)"/></clipPath>
+    <radialGradient id="g1" cx="0.5" cy="0.6" r="0.62"><stop offset="0.35" stop-color="#FFD200"/><stop offset="1" stop-color="#F6BE00"/></radialGradient>
+    <clipPath id="c1"><rect x="-89" y="-320" width="178" height="271" rx="89" transform="rotate(45)"/></clipPath>
+    <radialGradient id="g2" cx="0.5" cy="0.6" r="0.62"><stop offset="0.35" stop-color="#94DC00"/><stop offset="1" stop-color="#84CE00"/></radialGradient>
+    <clipPath id="c2"><rect x="-89" y="-320" width="178" height="271" rx="89" transform="rotate(90)"/></clipPath>
+    <radialGradient id="g3" cx="0.5" cy="0.6" r="0.62"><stop offset="0.35" stop-color="#00DA86"/><stop offset="1" stop-color="#00C46E"/></radialGradient>
+    <clipPath id="c3"><rect x="-89" y="-320" width="178" height="271" rx="89" transform="rotate(135)"/></clipPath>
+    <radialGradient id="g4" cx="0.5" cy="0.6" r="0.62"><stop offset="0.35" stop-color="#00ABF5"/><stop offset="1" stop-color="#009DEB"/></radialGradient>
+    <clipPath id="c4"><rect x="-89" y="-320" width="178" height="271" rx="89" transform="rotate(180)"/></clipPath>
+    <radialGradient id="g5" cx="0.5" cy="0.6" r="0.62"><stop offset="0.35" stop-color="#A28EE2"/><stop offset="1" stop-color="#8C75D2"/></radialGradient>
+    <clipPath id="c5"><rect x="-89" y="-320" width="178" height="271" rx="89" transform="rotate(225)"/></clipPath>
+    <radialGradient id="g6" cx="0.5" cy="0.6" r="0.62"><stop offset="0.35" stop-color="#FF74B8"/><stop offset="1" stop-color="#F0559F"/></radialGradient>
+    <clipPath id="c6"><rect x="-89" y="-320" width="178" height="271" rx="89" transform="rotate(270)"/></clipPath>
+    <radialGradient id="g7" cx="0.5" cy="0.6" r="0.62"><stop offset="0.35" stop-color="#FF5F66"/><stop offset="1" stop-color="#FF4A50"/></radialGradient>
+    <clipPath id="c7"><rect x="-89" y="-320" width="178" height="271" rx="89" transform="rotate(315)"/></clipPath>
+  </defs>
   <rect width="120" height="120" rx="27" fill="#FFFFFF"/>
-  <g transform="translate(60 60) scale(1.3)">
-    <!-- 8-petal macOS Photos flower -->
-    <rect x="-11" y="-44" width="22" height="38" rx="11" fill="#FF9500" opacity="0.92"/>
-    <rect x="-11" y="-44" width="22" height="38" rx="11" fill="#FFCC00" opacity="0.92" transform="rotate(45)"/>
-    <rect x="-11" y="-44" width="22" height="38" rx="11" fill="#34C759" opacity="0.90" transform="rotate(90)"/>
-    <rect x="-11" y="-44" width="22" height="38" rx="11" fill="#00C7BE" opacity="0.90" transform="rotate(135)"/>
-    <rect x="-11" y="-44" width="22" height="38" rx="11" fill="#007AFF" opacity="0.90" transform="rotate(180)"/>
-    <rect x="-11" y="-44" width="22" height="38" rx="11" fill="#AF52DE" opacity="0.90" transform="rotate(225)"/>
-    <rect x="-11" y="-44" width="22" height="38" rx="11" fill="#FF2D55" opacity="0.92" transform="rotate(270)"/>
-    <rect x="-11" y="-44" width="22" height="38" rx="11" fill="#FF3B30" opacity="0.92" transform="rotate(315)"/>
+  <g transform="translate(60 60) scale(0.179)">
+    <!-- Eight translucent petals, then the darker lens where each pair overlaps -->
+    <rect x="-89" y="-320" width="178" height="271" rx="89" fill="url(#g0)" transform="rotate(0)"/>
+    <rect x="-89" y="-320" width="178" height="271" rx="89" fill="url(#g1)" transform="rotate(45)"/>
+    <rect x="-89" y="-320" width="178" height="271" rx="89" fill="url(#g2)" transform="rotate(90)"/>
+    <rect x="-89" y="-320" width="178" height="271" rx="89" fill="url(#g3)" transform="rotate(135)"/>
+    <rect x="-89" y="-320" width="178" height="271" rx="89" fill="url(#g4)" transform="rotate(180)"/>
+    <rect x="-89" y="-320" width="178" height="271" rx="89" fill="url(#g5)" transform="rotate(225)"/>
+    <rect x="-89" y="-320" width="178" height="271" rx="89" fill="url(#g6)" transform="rotate(270)"/>
+    <rect x="-89" y="-320" width="178" height="271" rx="89" fill="url(#g7)" transform="rotate(315)"/>
+    <g clip-path="url(#c0)"><rect x="-89" y="-320" width="178" height="271" rx="89" fill="#FF8000" transform="rotate(45)"/></g>
+    <g clip-path="url(#c1)"><rect x="-89" y="-320" width="178" height="271" rx="89" fill="#7CA600" transform="rotate(90)"/></g>
+    <g clip-path="url(#c2)"><rect x="-89" y="-320" width="178" height="271" rx="89" fill="#00AD00" transform="rotate(135)"/></g>
+    <g clip-path="url(#c3)"><rect x="-89" y="-320" width="178" height="271" rx="89" fill="#058A78" transform="rotate(180)"/></g>
+    <g clip-path="url(#c4)"><rect x="-89" y="-320" width="178" height="271" rx="89" fill="#0058D8" transform="rotate(225)"/></g>
+    <g clip-path="url(#c5)"><rect x="-89" y="-320" width="178" height="271" rx="89" fill="#953399" transform="rotate(270)"/></g>
+    <g clip-path="url(#c6)"><rect x="-89" y="-320" width="178" height="271" rx="89" fill="#FF2244" transform="rotate(315)"/></g>
+    <g clip-path="url(#c7)"><rect x="-89" y="-320" width="178" height="271" rx="89" fill="#FF3008" transform="rotate(0)"/></g>
   </g>
 </svg>
