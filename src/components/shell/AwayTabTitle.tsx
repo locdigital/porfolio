@@ -3,8 +3,14 @@
 import { useEffect } from "react";
 
 const AWAY_TITLE = "👀 Hey...";
+const ACTIVE_ICON = "/favicon-smile.png";
+const AWAY_ICON = "/favicon-wave.png";
 
-/** Pages can supply a contextual away title and refresh it while the tab is hidden. */
+const setFavicon = (href: string) =>
+  document.querySelector<HTMLLinkElement>("#site-favicon")?.setAttribute("href", href);
+
+/** Swaps the tab title and favicon while the tab is hidden.
+ *  Pages can supply a contextual away title and refresh it while away. */
 export default function AwayTabTitle() {
   useEffect(() => {
     let savedTitle: string | null = null;
@@ -15,6 +21,7 @@ export default function AwayTabTitle() {
       savedTitle = null;
     };
     const update = (event: Event) => {
+      setFavicon(document.hidden ? AWAY_ICON : ACTIVE_ICON);
       if (!document.hidden) return restore();
       if (savedTitle === null || document.title !== awayTitle) savedTitle = document.title;
       awayTitle = (event instanceof CustomEvent && event.detail) ||
@@ -22,6 +29,8 @@ export default function AwayTabTitle() {
       document.title = awayTitle;
     };
 
+    // Fetch the waving icon now, so it is ready the moment the tab is hidden.
+    new Image().src = AWAY_ICON;
     document.addEventListener("visibilitychange", update);
     document.addEventListener("app:away-title", update);
     document.addEventListener("app:page-load", restore);
@@ -30,6 +39,7 @@ export default function AwayTabTitle() {
       document.removeEventListener("app:away-title", update);
       document.removeEventListener("app:page-load", restore);
       restore();
+      setFavicon(ACTIVE_ICON);
     };
   }, []);
 
