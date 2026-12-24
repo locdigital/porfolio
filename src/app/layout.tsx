@@ -13,6 +13,7 @@ import DesktopShellHost from "@/components/shell/DesktopShellHost";
 import RouteEvents from "@/components/shell/RouteEvents";
 import { Analytics } from "@vercel/analytics/next";
 import AwayTabTitle from "@/components/shell/AwayTabTitle";
+import ScreenshotShortcut from "@/components/shell/ScreenshotShortcut";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -100,6 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </div>
         <AwayTabTitle />
+        <ScreenshotShortcut />
         <Analytics />
       </body>
     </html>

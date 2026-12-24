@@ -88,6 +88,7 @@ export interface UiCopy {
     shortcutsBack: string;
     shortcutList: {
       search: string;
+      screenshot: string;
       nextApp: string;
       prevApp: string;
       switcherMove: string;
@@ -317,6 +318,7 @@ export const UI_COPY: UiCopy = {
     shortcutsBack: "Back",
     shortcutList: {
       search: "Search the site",
+      screenshot: "Capture full screen",
       nextApp: "Switch to next app",
       prevApp: "Switch to previous app",
       switcherMove: "Move in app switcher",

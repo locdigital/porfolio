@@ -179,6 +179,7 @@ export function AssistiveTouch({
       : "Ctrl";
   const shortcuts: { keys: string[]; label: string }[] = [
     { keys: [modKey, "K"], label: copy.shortcutList.search },
+    { keys: ["P"], label: copy.shortcutList.screenshot },
     { keys: ["Tab"], label: copy.shortcutList.nextApp },
     { keys: ["⇧", "Tab"], label: copy.shortcutList.prevApp },
     { keys: ["←", "→"], label: copy.shortcutList.switcherMove },
