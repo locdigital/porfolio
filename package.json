@@ -20,6 +20,7 @@
     "test": "vitest run",
     "geo:audit": "node scripts/geo-audit.mjs",
     "assets:audit": "node scripts/audit-assets.mjs",
+    "photos:export": "node scripts/export-photo-originals.mjs",
     "thumbnails:sync": "node scripts/thumbnails.mjs sync",
     "thumbnails:refresh": "node scripts/thumbnails.mjs refresh",
     "thumbnails:preview": "node scripts/thumbnails.mjs preview",

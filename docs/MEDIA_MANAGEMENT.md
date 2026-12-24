@@ -26,7 +26,11 @@ Masters stay in `public/` because the optimise, migrate and thumbnail scripts re
 ## Adding & Migrating New Images
 
 ### Option A — Cloudflare R2 (Recommended for Photos, Covers & Heavy Media)
-1. Place master assets under `public/assets/photos/<album>/` or `public/images/...` (keep RAW masters in `_local/photo-originals/`).
+1. Keep full-resolution/RAW exports in `_local/photo-originals/<album>/` (gitignored, never deployed). `public/` only holds web copies, long edge 2560px, because masters in `public/` ship with every deploy and the site never serves more than the 2560w variant. Export the photos you are adding:
+   ```bash
+   pnpm photos:export -- "_local/photo-originals/<album>/DSC_0001.jpg" [--album=<slug>] [--dry-run]
+   ```
+   This writes `public/assets/photos/<album>/<album>-NN.webp` (sRGB, metadata and GPS stripped), numbered after the album's last photo, and prints the entries to add to `src/content/photos/<album>.json`. Other images go under `public/images/...`.
 2. Audit current storage and free-tier headroom:
    ```bash
    pnpm run assets:audit
