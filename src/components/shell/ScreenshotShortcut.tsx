@@ -44,6 +44,33 @@ function downloadBlob(blob: Blob, filename: string): void {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      if (typeof reader.result === "string") resolve(reader.result);
+      else reject(new Error("Failed to read blob as data URL"));
+    };
+    reader.onerror = () => reject(reader.error ?? new Error("FileReader error"));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function fetchCrossOriginAsDataUrl(url: string): Promise<string | false> {
+  try {
+    const parsed = new URL(url, window.location.href);
+    if (parsed.protocol !== "https:" || parsed.origin === window.location.origin) {
+      return false;
+    }
+    const res = await fetch(`/api/screenshot-proxy?url=${encodeURIComponent(parsed.toString())}`);
+    if (!res.ok) return false;
+    const blob = await res.blob();
+    return await blobToDataUrl(blob);
+  } catch {
+    return false;
+  }
+}
+
 export default function ScreenshotShortcut() {
   const [toast, setToast] = useState<ToastState>({ status: "idle" });
   const [flashing, setFlashing] = useState(false);
@@ -65,6 +92,7 @@ export default function ScreenshotShortcut() {
         width: window.innerWidth,
         height: window.innerHeight,
         scale: Math.min(window.devicePixelRatio || 2, 2),
+        fetchFn: fetchCrossOriginAsDataUrl,
         filter: (node) =>
           !(node instanceof HTMLElement && node.dataset.screenshotIgnore === "true"),
       });
