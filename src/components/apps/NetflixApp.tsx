@@ -246,6 +246,13 @@ export function NetflixApp({ initialUrl, onUrlChange }: NetflixAppProps = {}) {
 
   const activeHero = heroMovies[heroIndex] ?? heroMovies[0];
 
+  /** Moves the banner one title, wrapping around at either end. */
+  const stepHero = (direction: -1 | 1) => {
+    setHeroIndex(
+      (current) => (current + direction + heroMovies.length) % heroMovies.length,
+    );
+  };
+
   const topTenMovies = useMemo(
     () => [...NETFLIX_MOVIES].sort((a, b) => a.sortOrder - b.sortOrder),
     [],
@@ -400,6 +407,23 @@ export function NetflixApp({ initialUrl, onUrlChange }: NetflixAppProps = {}) {
           }}
         >
           <div className="tv-hero__scrim" aria-hidden="true" />
+
+          <button
+            type="button"
+            className="tv-paddle tv-paddle--hero tv-paddle--left"
+            onClick={() => stepHero(-1)}
+            aria-label="Previous featured title"
+          >
+            <ApplePaddleChevron direction="left" />
+          </button>
+          <button
+            type="button"
+            className="tv-paddle tv-paddle--hero tv-paddle--right"
+            onClick={() => stepHero(1)}
+            aria-label="Next featured title"
+          >
+            <ApplePaddleChevron direction="right" />
+          </button>
 
           {/* Bottom-left metadata stack */}
           <div className="tv-hero__content">
