@@ -9,7 +9,7 @@
  * The active item is whatever the existing code marks active (route, back/forward, hash
  * or script state): this module only observes class changes, it never decides them.
  */
-import { gsapReady, loadGsap, motion, motionFeatures, prefersReducedMotion } from "../../lib/motion/config";
+import { motion, motionFeatures, prefersReducedMotion, stopTweens, tween } from "../../lib/motion/config";
 
 interface IndicatorOptions {
   container: HTMLElement;
@@ -39,7 +39,6 @@ function isOnScreen(element: HTMLElement) {
 
 export function attachActiveIndicator({ container, activeSelector, iconSelector, signal }: IndicatorOptions) {
   if (!motionFeatures.navigationIndicator) return;
-  void loadGsap();
 
   let active = container.querySelector<HTMLElement>(activeSelector);
   let moving: HTMLElement | null = null;
@@ -68,23 +67,19 @@ export function attachActiveIndicator({ container, activeSelector, iconSelector,
     previous = null;
     window.clearTimeout(settleTimer);
     settleTimer = window.setTimeout(() => {
-      if (!moving && indicator) gsapReady?.set(indicator, { autoAlpha: 0 });
+      if (!moving && indicator) indicator.style.opacity = "0";
     }, 220);
   };
 
   const animate = (from: HTMLElement, to: HTMLElement) => {
-    const gsap = gsapReady;
-    if (!gsap) return;
     const layer = ensureIndicator();
-    const wasMoving = moving !== null && gsap.isTweening(layer);
-    const start: Box = wasMoving
-      ? {
-          x: Number(gsap.getProperty(layer, "x")),
-          y: Number(gsap.getProperty(layer, "y")),
-          width: Number(gsap.getProperty(layer, "width")),
-          height: Number(gsap.getProperty(layer, "height")),
-        }
-      : boxOf(from, container);
+    const wasMoving = moving !== null;
+    stopTweens(layer);
+    let start: Box = boxOf(from, container);
+    if (wasMoving) {
+      const [x = "0", y = "0"] = (layer.style.translate || "0 0").split(" ");
+      start = { x: parseFloat(x) || 0, y: parseFloat(y) || 0, width: layer.offsetWidth, height: layer.offsetHeight };
+    }
     const end = boxOf(to, container);
     // The item's background is mid-transition right after the class change: read its
     // settled active colour with transitions briefly off.
@@ -102,30 +97,18 @@ export function attachActiveIndicator({ container, activeSelector, iconSelector,
     from.setAttribute("data-motion-indicator-from", "");
     to.setAttribute("data-motion-indicator-to", "");
 
-    gsap.killTweensOf(layer);
-    gsap.set(layer, {
-      ...start,
-      autoAlpha: 1,
+    const place = (box: Box) => ({ translate: `${box.x}px ${box.y}px`, width: `${box.width}px`, height: `${box.height}px` });
+    Object.assign(layer.style, place(start), {
+      opacity: "1",
       backgroundColor: style.backgroundColor,
       borderRadius: style.borderRadius,
     });
-    gsap.to(layer, {
-      ...end,
-      duration: 0.34,
-      ease: motion.ease.smooth,
-      onComplete: settle,
-    });
+    tween(layer, place(end), { duration: 0.34, ease: motion.ease.smooth }).addEventListener("finish", settle);
     // A barely-there stretch along the direction of travel (≤ 3%).
-    gsap.fromTo(layer, { scaleY: 1 }, { scaleY: 1.03, duration: 0.17, ease: motion.ease.standard, yoyo: true, repeat: 1 });
+    layer.animate([{ scale: "1 1" }, { scale: "1 1.03" }, { scale: "1 1" }], { duration: 340, easing: motion.ease.standard });
 
     const icon = iconSelector ? to.querySelector<HTMLElement>(iconSelector) : null;
-    if (icon) {
-      gsap.fromTo(
-        icon,
-        { scale: 1 },
-        { scale: 1.06, duration: 0.16, ease: motion.ease.standard, yoyo: true, repeat: 1, clearProps: "scale" },
-      );
-    }
+    icon?.animate([{ scale: "1" }, { scale: "1.06" }, { scale: "1" }], { duration: 320, easing: motion.ease.standard });
   };
 
   const check = () => {
@@ -135,7 +118,7 @@ export function attachActiveIndicator({ container, activeSelector, iconSelector,
     active = next;
     if (!from || !next || !from.isConnected || prefersReducedMotion() || !isOnScreen(container)) {
       if (moving) {
-        gsapReady?.killTweensOf(indicator);
+        stopTweens(indicator);
         settle();
       }
       return;
@@ -152,7 +135,7 @@ export function attachActiveIndicator({ container, activeSelector, iconSelector,
     () => {
       observer.disconnect();
       window.clearTimeout(settleTimer);
-      if (indicator) gsapReady?.killTweensOf(indicator);
+      stopTweens(indicator);
       release(moving, "data-motion-indicator-to");
       release(previous, "data-motion-indicator-from");
       indicator?.remove();

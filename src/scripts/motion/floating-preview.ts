@@ -6,12 +6,12 @@
  */
 import {
   MOTION_EVENTS,
-  gsapReady,
   hasFinePointer,
-  loadGsap,
   motion,
   motionFeatures,
   prefersReducedMotion,
+  stopTweens,
+  tween,
 } from "../../lib/motion/config";
 import { PAGE_EVENTS } from "../../lib/navigation";
 
@@ -21,12 +21,13 @@ const OFFSET = 24;
 const EDGE = 16;
 const MAX_TILT = 3;
 
-type QuickTo = ReturnType<NonNullable<typeof gsapReady>["quickTo"]>;
+/** Time constants (s) of the follow inertia. */
+const FOLLOW_TAU = 0.11;
+const TILT_TAU = 0.15;
 
 export function attachFloatingPreview(scope: HTMLElement, signal: AbortSignal) {
   if (!motionFeatures.floatingPreview || !hasFinePointer()) return;
   if (!scope.querySelector(ITEM_SELECTOR)) return;
-  void loadGsap();
 
   let layer: HTMLDivElement | null = null;
   let images: HTMLImageElement[] = [];
@@ -39,14 +40,36 @@ export function attachFloatingPreview(scope: HTMLElement, signal: AbortSignal) {
   let loadToken = 0;
   let pointer = { x: 0, y: 0, t: 0 };
   let velocity = 0;
-  let toX: QuickTo | null = null;
-  let toY: QuickTo | null = null;
-  let toRotation: QuickTo | null = null;
+  // Pointer follow: current and target position/tilt, eased each frame.
+  const now = { x: 0, y: 0, r: 0 };
+  const goal = { x: 0, y: 0, r: 0 };
+  let frame = 0;
+  let last = 0;
+  const paint = () => {
+    if (!layer) return;
+    layer.style.translate = `${now.x}px ${now.y}px`;
+    layer.style.rotate = `${now.r}deg`;
+  };
+  const step = (time: number) => {
+    const dt = Math.min(0.05, (time - last) / 1000 || 0.016);
+    last = time;
+    const k = 1 - Math.exp(-dt / FOLLOW_TAU);
+    const kr = 1 - Math.exp(-dt / TILT_TAU);
+    now.x += (goal.x - now.x) * k;
+    now.y += (goal.y - now.y) * k;
+    now.r += (goal.r - now.r) * kr;
+    paint();
+    const settled = Math.abs(goal.x - now.x) < 0.2 && Math.abs(goal.y - now.y) < 0.2 && Math.abs(goal.r - now.r) < 0.02;
+    frame = settled ? 0 : requestAnimationFrame(step);
+  };
+  const kick = () => {
+    if (frame) return;
+    last = performance.now();
+    frame = requestAnimationFrame(step);
+  };
   const failed = new Set<string>();
 
   const ensureLayer = () => {
-    const gsap = gsapReady;
-    if (!gsap) return null;
     if (layer?.isConnected) return layer;
     layer = document.createElement("div");
     layer.className = "motion-preview";
@@ -61,19 +84,8 @@ export function attachFloatingPreview(scope: HTMLElement, signal: AbortSignal) {
       return img;
     });
     document.body.appendChild(layer);
-    gsap.set(layer, { autoAlpha: 0, scale: 0.94, x: 0, y: 0 });
-    gsap.set(images, { autoAlpha: 0 });
-    toX = gsap.quickTo(layer, "x", { duration: 0.38, ease: motion.ease.smooth });
-    toY = gsap.quickTo(layer, "y", { duration: 0.38, ease: motion.ease.smooth });
-    // Rotation is a transform component quickTo cannot retarget directly: tween a proxy
-    // value and write it with a quickSetter instead (still one tween, no per-move tweens).
-    const tilt = { value: 0 };
-    const setRotation = gsap.quickSetter(layer, "rotation", "deg");
-    toRotation = gsap.quickTo(tilt, "value", {
-      duration: 0.5,
-      ease: motion.ease.smooth,
-      onUpdate: () => setRotation(tilt.value),
-    });
+    Object.assign(layer.style, { opacity: "0", scale: "0.94", translate: "0 0" });
+    for (const img of images) img.style.opacity = "0";
     return layer;
   };
 
@@ -93,24 +105,26 @@ export function attachFloatingPreview(scope: HTMLElement, signal: AbortSignal) {
   };
 
   const follow = (immediate: boolean) => {
-    const gsap = gsapReady;
-    if (!gsap || !layer) return;
+    if (!layer) return;
     const { x, y } = target();
+    goal.x = x;
+    goal.y = y;
     if (immediate || prefersReducedMotion()) {
-      // Restart the quickTo tweens at the target so nothing drifts back afterwards.
-      toX?.(x, x);
-      toY?.(y, y);
-      toRotation?.(0);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      now.x = x;
+      now.y = y;
+      now.r = goal.r = 0;
+      paint();
       return;
     }
-    toX?.(x);
-    toY?.(y);
-    const tilt = gsap.utils.clamp(-MAX_TILT, MAX_TILT, velocity * 2.4);
-    toRotation?.(tilt);
+    goal.r = Math.min(MAX_TILT, Math.max(-MAX_TILT, velocity * 2.4));
+    kick();
     window.clearTimeout(settleTimer);
     settleTimer = window.setTimeout(() => {
       velocity = 0;
-      toRotation?.(0);
+      goal.r = 0;
+      kick();
     }, 120);
   };
 
@@ -119,23 +133,18 @@ export function attachFloatingPreview(scope: HTMLElement, signal: AbortSignal) {
     window.clearTimeout(settleTimer);
     loadToken++;
     item = null;
-    if (!visible || !layer || !gsapReady) return;
+    if (!visible || !layer) return;
     visible = false;
     const reduced = prefersReducedMotion();
-    toRotation?.(0);
-    gsapReady.to(layer, {
-      autoAlpha: 0,
-      scale: reduced ? 1 : 0.96,
-      duration: reduced ? motion.duration.instant : 0.2,
-      ease: motion.ease.standard,
-      overwrite: "auto",
-    });
+    goal.r = 0;
+    kick();
+    stopTweens(layer);
+    tween(layer, { opacity: 0, scale: reduced ? "1" : "0.96" }, { duration: reduced ? motion.duration.instant : 0.2, ease: motion.ease.standard });
   };
 
   /** Loads and decodes the image off-screen; stale results (pointer already moved on) are ignored. */
   const present = async (src: string) => {
-    const gsap = gsapReady;
-    if (!gsap || !ensureLayer()) return;
+    if (!ensureLayer()) return;
     const token = ++loadToken;
     const back = images[1 - front];
     if (src === shownSrc && visible) return;
@@ -153,28 +162,37 @@ export function attachFloatingPreview(scope: HTMLElement, signal: AbortSignal) {
     const previousFront = images[front];
     front = 1 - front;
     shownSrc = src;
-    gsap.set(back, { zIndex: 1 });
-    gsap.set(previousFront, { zIndex: 0 });
+    back.style.zIndex = "1";
+    previousFront.style.zIndex = "0";
+    stopTweens(back);
+    stopTweens(previousFront);
 
     if (!visible) {
       visible = true;
-      gsap.set(back, { autoAlpha: 1, scale: 1 });
-      gsap.set(previousFront, { autoAlpha: 0 });
+      Object.assign(back.style, { opacity: "1", scale: "1" });
+      previousFront.style.opacity = "0";
       follow(true);
-      gsap.fromTo(
+      stopTweens(layer);
+      tween(
         layer,
-        { autoAlpha: 0, scale: reduced ? 1 : 0.94 },
-        { autoAlpha: 1, scale: 1, duration: reduced ? motion.duration.instant : motion.duration.fast, ease: motion.ease.smooth, overwrite: "auto" },
+        [
+          { opacity: 0, scale: reduced ? "1" : "0.94" },
+          { opacity: 1, scale: "1" },
+        ],
+        { duration: reduced ? motion.duration.instant : motion.duration.fast, ease: motion.ease.smooth },
       );
       return;
     }
     // Already showing another item: crossfade in place, the layer keeps following.
-    gsap.fromTo(
+    tween(
       back,
-      { autoAlpha: 0, scale: reduced ? 1 : 1.025 },
-      { autoAlpha: 1, scale: 1, duration: reduced ? motion.duration.instant : 0.22, ease: motion.ease.standard, overwrite: "auto" },
+      [
+        { opacity: 0, scale: reduced ? "1" : "1.025" },
+        { opacity: 1, scale: "1" },
+      ],
+      { duration: reduced ? motion.duration.instant : 0.22, ease: motion.ease.standard },
     );
-    gsap.to(previousFront, { autoAlpha: 0, duration: 0.22, ease: motion.ease.standard, delay: 0.04, overwrite: "auto" });
+    tween(previousFront, { opacity: 0 }, { duration: 0.22, ease: motion.ease.standard, delay: 0.04 });
   };
 
   const onPointerOver = (event: PointerEvent) => {
@@ -228,7 +246,8 @@ export function attachFloatingPreview(scope: HTMLElement, signal: AbortSignal) {
       window.clearTimeout(enterTimer);
       window.clearTimeout(settleTimer);
       loadToken++;
-      if (layer && gsapReady) gsapReady.killTweensOf([layer, ...images]);
+      cancelAnimationFrame(frame);
+      [layer, ...images].forEach(stopTweens);
       layer?.remove();
       layer = null;
     },

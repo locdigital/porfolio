@@ -1,7 +1,7 @@
 /**
  * Motion layer configuration: one place for every duration, ease, distance and feature
- * switch used by the GSAP interactions (src/scripts/motion/*). CSS-driven entrances read
- * the mirrored custom properties in styles/motion-tokens.css ("GSAP motion layer").
+ * switch used by the motion interactions (src/scripts/motion/*). CSS-driven entrances read
+ * the mirrored custom properties in styles/motion-tokens.css .
  *
  * Tune a value here and it applies everywhere; flip a flag in `motionFeatures` to turn a
  * whole interaction off without touching its code.
@@ -18,14 +18,14 @@ export const motion = {
     reveal: 0.68,
   },
   ease: {
-    standard: "power2.out",
-    smooth: "power3.out",
-    premium: "power4.out",
-    enter: "power3.out",
-    exit: "power2.in",
-    spring: "back.out(1.25)",
-    transition: "power2.inOut",
-    shared: "power3.inOut",
+    standard: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    smooth: "cubic-bezier(0.215, 0.61, 0.355, 1)",
+    premium: "cubic-bezier(0.165, 0.84, 0.44, 1)",
+    enter: "cubic-bezier(0.215, 0.61, 0.355, 1)",
+    exit: "cubic-bezier(0.55, 0.085, 0.68, 0.53)",
+    spring: "cubic-bezier(0.34, 1.35, 0.64, 1)",
+    transition: "cubic-bezier(0.455, 0.03, 0.515, 0.955)",
+    shared: "cubic-bezier(0.645, 0.045, 0.355, 1)",
   },
   distance: {
     micro: 4,
@@ -87,29 +87,51 @@ export function hasFinePointer() {
   return query("(hover: hover) and (pointer: fine)");
 }
 
-type Gsap = typeof import("gsap").gsap;
-type FlipPlugin = typeof import("gsap/Flip").Flip;
+// ── Web Animations helpers ──
+const tracked = new WeakMap<Element, Set<Animation>>();
 
-let gsapPromise: Promise<Gsap> | null = null;
-let flipPromise: Promise<FlipPlugin> | null = null;
-/** Set once GSAP has loaded, for code that must run synchronously (before paint). */
-export let gsapReady: Gsap | null = null;
-export let flipReady: FlipPlugin | null = null;
-
-/** GSAP is code-split: it loads after hydration and never blocks the first render. */
-export function loadGsap(): Promise<Gsap> {
-  gsapPromise ??= import("gsap").then(({ gsap }) => {
-    gsapReady = gsap;
-    return gsap;
+/**
+ * Animates `element` towards `keyframes` (one keyframe = from its current value). On finish
+ * the end values are written to the inline style, like a regular "to" tween.
+ */
+export function tween(
+  element: Element,
+  keyframes: Keyframe | Keyframe[],
+  options: { duration: number; ease?: string; delay?: number },
+): Animation {
+  const animation = element.animate(Array.isArray(keyframes) ? keyframes : [keyframes], {
+    duration: options.duration * 1000,
+    easing: options.ease ?? "linear",
+    delay: (options.delay ?? 0) * 1000,
+    fill: "both",
   });
-  return gsapPromise;
+  let set = tracked.get(element);
+  if (!set) tracked.set(element, (set = new Set()));
+  set.add(animation);
+  animation.addEventListener("finish", () => {
+    try {
+      animation.commitStyles();
+    } catch {
+      // Element no longer rendered.
+    }
+    animation.cancel();
+    set!.delete(animation);
+  });
+  return animation;
 }
 
-export function loadFlip(): Promise<FlipPlugin> {
-  flipPromise ??= Promise.all([loadGsap(), import("gsap/Flip")]).then(([gsap, { Flip }]) => {
-    gsap.registerPlugin(Flip);
-    flipReady = Flip;
-    return Flip;
-  });
-  return flipPromise;
+/** Stops the element's tweens where they are (current values kept inline). */
+export function stopTweens(element: Element | null | undefined) {
+  if (!element) return;
+  const set = tracked.get(element);
+  if (!set) return;
+  for (const animation of set) {
+    try {
+      animation.commitStyles();
+    } catch {
+      // Element no longer rendered.
+    }
+    animation.cancel();
+  }
+  set.clear();
 }

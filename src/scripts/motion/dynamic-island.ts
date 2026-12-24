@@ -6,7 +6,6 @@
  * (the confirmation waits its turn). The pill is aria-hidden and never takes pointer
  * events or focus; screen readers hear the message through a visually hidden live region.
  */
-import { gsap } from "gsap";
 import type { NotifyOptions, NotifyType } from "../../lib/notify";
 import { motion, prefersReducedMotion } from "../../lib/motion/config";
 
@@ -28,7 +27,39 @@ let dom: Dom | null = null;
 let current: Message | null = null;
 let queued: Message | null = null;
 let phase: "hidden" | "shown" | "leaving" = "hidden";
-let timeline: gsap.core.Timeline | null = null;
+let running: Animation[] = [];
+
+/** Stops every running step where it is (values kept inline). */
+function kill() {
+  for (const animation of running) {
+    try {
+      animation.commitStyles();
+    } catch {
+      // Not rendered.
+    }
+    animation.cancel();
+  }
+  running = [];
+}
+
+function run(element: HTMLElement, keyframes: Keyframe[], duration: number, ease: string, delay = 0) {
+  const animation = element.animate(keyframes, { duration: duration * 1000, easing: ease, delay: delay * 1000, fill: "both" });
+  running.push(animation);
+  return animation;
+}
+
+/** Calls `callback` once the current batch of steps has finished (not if it was interrupted). */
+function whenDone(callback?: () => void) {
+  const batch = running;
+  Promise.all(batch.map((animation) => animation.finished)).then(
+    () => {
+      if (batch !== running) return;
+      kill();
+      callback?.();
+    },
+    () => {},
+  );
+}
 let hideTimer = 0;
 let hideAt = 0;
 let remaining = 0;
@@ -57,7 +88,8 @@ function ensureDom(): Dom {
   alert.setAttribute("role", "alert");
 
   document.body.append(island, status, alert);
-  gsap.set(island, { xPercent: -50, autoAlpha: 0 });
+  island.style.transform = "translateX(-50%)";
+  island.style.opacity = "0";
   document.addEventListener("visibilitychange", onVisibilityChange);
   dom = { island, content, icon, text, status, alert };
   return dom;
@@ -116,7 +148,7 @@ function onVisibilityChange() {
 
 function enter(message: Message) {
   const { island, content, icon, text } = dom!;
-  timeline?.kill();
+  kill();
   const wasHidden = phase === "hidden";
   current = message;
   phase = "shown";
@@ -125,24 +157,25 @@ function enter(message: Message) {
   content.style.width = `${size.contentWidth}px`;
 
   if (prefersReducedMotion()) {
-    gsap.set(island, { width: size.width, height: size.height, scale: 1, y: 0 });
-    gsap.set([icon, text], { opacity: 1, y: 0, scale: 1 });
-    timeline = gsap.timeline().to(island, { autoAlpha: 1, duration: motion.duration.micro, ease: "none" });
+    Object.assign(island.style, { width: `${size.width}px`, height: `${size.height}px`, scale: "1", translate: "0 0" });
+    for (const el of [icon, text]) Object.assign(el.style, { opacity: "1", translate: "0 0", scale: "1" });
+    run(island, [{ opacity: 1 }], motion.duration.micro, "linear");
+    whenDone();
     schedule(message.duration);
     return;
   }
 
   if (wasHidden) {
     // Start as a small capsule (as wide as it is tall), then open to the message's width.
-    gsap.set(island, { autoAlpha: 0, scale: 0.88, y: 0, width: size.height, height: size.height });
+    Object.assign(island.style, { opacity: "0", scale: "0.88", translate: "0 0", width: `${size.height}px`, height: `${size.height}px` });
   }
-  gsap.set([icon, text], { opacity: 0 });
-  timeline = gsap
-    .timeline({ onComplete: () => (content.style.width = "") })
-    .to(island, { autoAlpha: 1, scale: 1, y: 0, duration: 0.36, ease: motion.ease.spring }, 0)
-    .to(island, { width: size.width, height: size.height, duration: 0.36, ease: motion.ease.smooth }, wasHidden ? 0.04 : 0)
-    .fromTo(icon, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.22, ease: motion.ease.standard }, 0.1)
-    .fromTo(text, { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: 0.24, ease: motion.ease.standard }, 0.14);
+  icon.style.opacity = "0";
+  text.style.opacity = "0";
+  run(island, [{ opacity: 1, scale: "1", translate: "0 0" }], 0.36, motion.ease.spring);
+  run(island, [{ width: `${size.width}px`, height: `${size.height}px` }], 0.36, motion.ease.smooth, wasHidden ? 0.04 : 0);
+  run(icon, [{ opacity: 0, scale: "0.7" }, { opacity: 1, scale: "1" }], 0.22, motion.ease.standard, 0.1);
+  run(text, [{ opacity: 0, translate: "0 4px" }, { opacity: 1, translate: "0 0" }], 0.24, motion.ease.standard, 0.14);
+  whenDone(() => (content.style.width = ""));
   schedule(message.duration);
 }
 
@@ -153,21 +186,24 @@ function swap(message: Message) {
     enter(message);
     return;
   }
-  timeline?.kill();
+  kill();
   current = message;
   phase = "shown";
-  let size = { width: 0, height: 0, contentWidth: 0 };
-  timeline = gsap
-    .timeline({ onComplete: () => (content.style.width = "") })
-    .to([icon, text], { opacity: 0, y: -3, duration: 0.12, ease: motion.ease.exit })
-    .add(() => {
-      fill(message);
-      size = measure();
-      content.style.width = `${size.contentWidth}px`;
-    })
-    .to(island, { autoAlpha: 1, scale: 1, y: 0, width: () => size.width, height: () => size.height, duration: 0.3, ease: motion.ease.smooth })
-    .fromTo(icon, { opacity: 0, y: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.2, ease: motion.ease.standard }, "<0.04")
-    .fromTo(text, { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: 0.24, ease: motion.ease.standard }, "<0.04");
+  for (const el of [icon, text]) run(el, [{ opacity: 0, translate: "0 -3px" }], 0.12, motion.ease.exit);
+  whenDone(() => {
+    fill(message);
+    const size = measure();
+    content.style.width = `${size.contentWidth}px`;
+    run(
+      island,
+      [{ opacity: 1, scale: "1", translate: "0 0", width: `${size.width}px`, height: `${size.height}px` }],
+      0.3,
+      motion.ease.smooth,
+    );
+    run(icon, [{ opacity: 0, translate: "0 0", scale: "0.7" }, { opacity: 1, translate: "0 0", scale: "1" }], 0.2, motion.ease.standard, 0.04);
+    run(text, [{ opacity: 0, translate: "0 4px" }, { opacity: 1, translate: "0 0" }], 0.24, motion.ease.standard, 0.08);
+    whenDone(() => (content.style.width = ""));
+  });
   schedule(message.duration);
 }
 
@@ -176,7 +212,7 @@ function leave() {
   const { island, icon, text } = dom;
   window.clearTimeout(hideTimer);
   phase = "leaving";
-  timeline?.kill();
+  kill();
   const done = () => {
     phase = "hidden";
     current = null;
@@ -188,23 +224,19 @@ function leave() {
     }
   };
   if (prefersReducedMotion()) {
-    timeline = gsap.timeline({ onComplete: done }).to(island, { autoAlpha: 0, duration: motion.duration.micro, ease: "none" });
+    run(island, [{ opacity: 0 }], motion.duration.micro, "linear");
+    whenDone(done);
     return;
   }
-  timeline = gsap
-    .timeline({ onComplete: done })
-    .to([text, icon], { opacity: 0, duration: 0.12, ease: motion.ease.exit })
-    .to(
-      island,
-      { width: () => island.offsetHeight, scale: 0.94, y: -6, autoAlpha: 0, duration: 0.24, ease: motion.ease.exit },
-      0.06,
-    );
+  for (const el of [text, icon]) run(el, [{ opacity: 0 }], 0.12, motion.ease.exit);
+  run(island, [{ width: `${island.offsetHeight}px`, scale: "0.94", translate: "0 -6px", opacity: 0 }], 0.24, motion.ease.exit, 0.06);
+  whenDone(done);
 }
 
 /** Pulse on a repeated identical action: it acknowledges the click without a new message. */
 function pulse() {
   if (!dom || prefersReducedMotion()) return;
-  gsap.fromTo(dom.island, { scale: 1 }, { scale: 1.035, duration: 0.1, ease: motion.ease.standard, yoyo: true, repeat: 1, overwrite: "auto" });
+  dom.island.animate([{ scale: "1" }, { scale: "1.035" }, { scale: "1" }], { duration: 200, easing: motion.ease.standard });
 }
 
 export function showIsland(options: NotifyOptions) {

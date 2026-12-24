@@ -11,7 +11,7 @@
  * travels while the real destination is hidden, then the clone is removed. If no
  * destination appears in time, nothing is forced and the page keeps its normal entrance.
  */
-import { gsapReady, motion, motionFeatures, prefersReducedMotion } from "../../lib/motion/config";
+import { motion, motionFeatures, prefersReducedMotion } from "../../lib/motion/config";
 import { PAGE_EVENTS, onHistoryTraverse } from "../../lib/navigation";
 
 type Source = {
@@ -47,7 +47,6 @@ function isVisible(element: HTMLElement) {
 }
 
 function fly(source: Source, target: HTMLElement) {
-  const gsap = gsapReady!;
   const main = document.getElementById("main-content");
   const rect = target.getBoundingClientRect();
   const style = getComputedStyle(target);
@@ -69,30 +68,32 @@ function fly(source: Source, target: HTMLElement) {
   target.style.visibility = "hidden";
 
   const finish = () => {
-    gsap.killTweensOf(clone);
+    animation.cancel();
     clone.remove();
     target.style.visibility = "";
     main?.removeAttribute("data-motion-shared");
     if (active === finish) active = null;
   };
-  active = finish;
-  gsap.fromTo(
-    clone,
-    {
-      x: source.rect.left - rect.left,
-      y: source.rect.top - rect.top,
-      scale: source.fontSize / (parseFloat(style.fontSize) || source.fontSize),
-      color: source.color,
-    },
-    { x: 0, y: 0, scale: 1, color: style.color, duration: 0.52, ease: motion.ease.shared, onComplete: finish },
+  const animation = clone.animate(
+    [
+      {
+        translate: `${source.rect.left - rect.left}px ${source.rect.top - rect.top}px`,
+        scale: String(source.fontSize / (parseFloat(style.fontSize) || source.fontSize)),
+        color: source.color,
+      },
+      { translate: "0 0", scale: "1", color: style.color },
+    ],
+    { duration: 520, easing: motion.ease.shared, fill: "forwards" },
   );
+  animation.onfinish = finish;
+  active = finish;
 }
 
 function land() {
   const source = pending;
   pending = null;
   active?.();
-  if (!source || performance.now() - source.at > MAX_AGE_MS || !gsapReady || prefersReducedMotion()) return;
+  if (!source || performance.now() - source.at > MAX_AGE_MS || prefersReducedMotion()) return;
   const main = document.getElementById("main-content");
   if (!main) return;
   const selector = `[data-motion-share="${CSS.escape(source.key)}"]`;

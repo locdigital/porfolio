@@ -5,20 +5,13 @@
  */
 import { onPageLoad } from "../page-lifecycle";
 import { PAGE_EVENTS, onHistoryTraverse } from "../../lib/navigation";
-import { loadGsap, personalityMessages } from "../../lib/motion/config";
+import { personalityMessages } from "../../lib/motion/config";
 import { notify } from "../../lib/notify";
 import { attachActiveIndicator } from "./nav-indicator";
 import { attachFloatingPreview } from "./floating-preview";
 import { initSharedTitles } from "./shared-title";
 
 const root = document.documentElement;
-
-// GSAP is fetched in idle time so the first interaction finds it ready.
-const idle = (callback: () => void) => {
-  if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(callback, { timeout: 1500 });
-  else setTimeout(callback, 300);
-};
-idle(() => void loadGsap());
 
 // ── Back/Forward: a restored page appears as it was, without replaying its entrance ──
 let traversedAt = -Infinity;

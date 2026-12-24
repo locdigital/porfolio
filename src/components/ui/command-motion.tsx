@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { gsapReady, loadGsap, motion, motionFeatures, prefersReducedMotion } from "@/lib/motion/config";
+import { motion, motionFeatures, prefersReducedMotion, stopTweens, tween } from "@/lib/motion/config";
 
 const FIRST_RESULTS = 6;
 
@@ -10,7 +10,7 @@ const FIRST_RESULTS = 6;
  *  - The first few results rise in once when the list appears (typing is never blocked).
  *  - A single highlight layer slides to the selected result. It has the selected item's
  *    own background and radius, so at rest the list looks exactly as before; the item's
- *    background is only handed to the layer once GSAP is ready.
+ *    background is handed to the layer while it is placed.
  */
 export function CommandMotion() {
   const ref = React.useRef<HTMLSpanElement>(null);
@@ -20,49 +20,47 @@ export function CommandMotion() {
     const sizer = layer?.parentElement;
     if (!layer || !sizer || !motionFeatures.commandPalette) return;
     const root = sizer.closest<HTMLElement>("[cmdk-root]");
-    let disposed = false;
     let placed = false;
 
     const update = () => {
-      const gsap = gsapReady;
       const item = sizer.querySelector<HTMLElement>('[cmdk-item][data-selected="true"]');
-      if (!gsap || !item) {
+      if (!item) {
         root?.removeAttribute("data-motion-highlight");
-        if (gsap) gsap.set(layer, { autoAlpha: 0 });
+        stopTweens(layer);
+        layer.style.opacity = "0";
         placed = false;
         return;
       }
       const itemRect = item.getBoundingClientRect();
       const sizerRect = sizer.getBoundingClientRect();
       const box = {
-        x: itemRect.left - sizerRect.left,
-        y: itemRect.top - sizerRect.top,
-        width: itemRect.width,
-        height: itemRect.height,
+        translate: `${itemRect.left - sizerRect.left}px ${itemRect.top - sizerRect.top}px`,
+        width: `${itemRect.width}px`,
+        height: `${itemRect.height}px`,
+        opacity: "1",
       };
+      stopTweens(layer);
       if (!placed || prefersReducedMotion()) {
-        gsap.killTweensOf(layer);
-        gsap.set(layer, { ...box, autoAlpha: 1 });
+        Object.assign(layer.style, box);
         placed = true;
       } else {
-        gsap.to(layer, { ...box, autoAlpha: 1, duration: 0.15, ease: motion.ease.smooth, overwrite: true });
+        tween(layer, box, { duration: 0.15, ease: motion.ease.smooth });
       }
       root?.setAttribute("data-motion-highlight", "");
     };
 
     const entrance = () => {
-      const gsap = gsapReady;
-      if (!gsap || prefersReducedMotion()) return;
+      if (prefersReducedMotion()) return;
       const items = Array.from(sizer.querySelectorAll<HTMLElement>("[cmdk-item]")).slice(0, FIRST_RESULTS);
       if (items.length === 0) return;
-      gsap.from(items, {
-        opacity: 0,
-        y: 4,
-        duration: 0.2,
-        ease: motion.ease.standard,
-        stagger: 0.02,
-        clearProps: "opacity,transform",
-      });
+      items.forEach((item, index) =>
+        item.animate([{ opacity: 0, translate: "0 4px" }, { opacity: 1, translate: "0 0" }], {
+          duration: 200,
+          easing: motion.ease.standard,
+          delay: index * 20,
+          fill: "backwards",
+        }),
+      );
     };
 
     const observer = new MutationObserver(update);
@@ -73,20 +71,13 @@ export function CommandMotion() {
     });
     resize.observe(sizer);
 
-    if (gsapReady) {
-      entrance();
-      update();
-    } else {
-      void loadGsap().then(() => {
-        if (!disposed) update();
-      });
-    }
+    entrance();
+    update();
 
     return () => {
-      disposed = true;
       observer.disconnect();
       resize.disconnect();
-      gsapReady?.killTweensOf(layer);
+      stopTweens(layer);
       root?.removeAttribute("data-motion-highlight");
     };
   }, []);

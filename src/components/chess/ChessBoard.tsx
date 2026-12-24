@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { SQUARES, type Move, type Square } from "chess.js";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { gsapReady, prefersReducedMotion } from "@/lib/motion/config";
+import { prefersReducedMotion } from "@/lib/motion/config";
 import { ChessPiece, pieceNames } from "./ChessPiece";
 import { themes } from "./game";
 import type { Controller } from "./useChessGame";
@@ -70,19 +70,18 @@ export default function ChessBoard({ controller: c, moves }: { controller: Contr
   useLayoutEffect(() => {
     const nodes = Array.from(board.current!.querySelectorAll<HTMLElement>("[data-piece]"));
     const layer = ghosts.current!;
-    if (gsapReady && !prefersReducedMotion() && last?.captured) {
+    if (!prefersReducedMotion() && last?.captured) {
       for (const node of previous.current) {
         if (nodes.includes(node)) continue;
         const ghost = node.cloneNode(true) as HTMLElement;
         delete ghost.dataset.piece;
         layer.append(ghost);
-        gsapReady.to(ghost, { opacity: 0, duration: 0.12, onComplete: () => ghost.remove() });
+        ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" }).onfinish = () => ghost.remove();
       }
     }
     previous.current = nodes;
     return () => {
       if (layer.childElementCount) {
-        gsapReady?.killTweensOf(Array.from(layer.children));
         layer.replaceChildren();
       }
     };

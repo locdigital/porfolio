@@ -6,7 +6,6 @@
   import { getPhotosLibraryHash, parsePhotosLibraryHash } from "../../lib/app-routes";
   import type { ViewerPhoto } from "../../scripts/photo-viewer";
   import { flipLayout } from "../../scripts/motion/layout-flip";
-  import { loadFlip, motionFeatures } from "../../lib/motion/config";
 
   interface CompactPhoto {
     h: string;
@@ -110,7 +109,6 @@
   });
 
   function setupPhotosApp(app: HTMLElement, allPhotos: CompactPhoto[], signal: AbortSignal) {
-    if (motionFeatures.photoTransitions) void loadFlip();
 
     let i18n: PhotosScriptI18n = {
       basePath: "/photos",

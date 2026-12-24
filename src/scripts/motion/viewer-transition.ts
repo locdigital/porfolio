@@ -3,9 +3,9 @@
  * (scripts/photo-viewer.ts). A temporary fixed "ghost" of the already-loaded thumbnail
  * travels between the two rectangles while the real images are hidden, so the photo is
  * never shown twice; it is removed as soon as it lands. Without a visible thumbnail,
- * reduced motion or GSAP, the viewer keeps its plain fade.
+ * or with reduced motion, the viewer keeps its plain fade.
  */
-import { gsapReady, motion, motionFeatures, prefersReducedMotion } from "../../lib/motion/config";
+import { motion, motionFeatures, prefersReducedMotion } from "../../lib/motion/config";
 
 function visibleImage(origin: HTMLElement | null | undefined) {
   const img = origin instanceof HTMLImageElement ? origin : origin?.querySelector<HTMLImageElement>("img");
@@ -35,7 +35,7 @@ function makeGhost(src: string, rect: DOMRect, radius: string) {
   return ghost;
 }
 
-const enabled = () => motionFeatures.photoTransitions && !prefersReducedMotion() && gsapReady !== null;
+const enabled = () => motionFeatures.photoTransitions && !prefersReducedMotion();
 
 /** Thumbnail → viewer. Returns a cancel function (used if the viewer closes mid-flight). */
 export function animateViewerOpen(frame: HTMLElement, origin: HTMLElement | null | undefined): () => void {
@@ -44,8 +44,6 @@ export function animateViewerOpen(frame: HTMLElement, origin: HTMLElement | null
   const source = visibleImage(origin);
   const to = frame.getBoundingClientRect();
   if (!source || to.width === 0 || to.height === 0) return noop;
-  const gsap = gsapReady!;
-
   const ghost = makeGhost(source.img.currentSrc || source.img.src, source.rect, getComputedStyle(source.img).borderRadius);
   const frameRadius = getComputedStyle(frame).borderRadius;
   frame.style.visibility = "hidden";
@@ -54,19 +52,14 @@ export function animateViewerOpen(frame: HTMLElement, origin: HTMLElement | null
   const finish = () => {
     frame.style.visibility = "";
     source.img.style.visibility = "";
-    gsap.killTweensOf(ghost);
+    animation.cancel();
     ghost.remove();
   };
-  gsap.to(ghost, {
-    left: to.left,
-    top: to.top,
-    width: to.width,
-    height: to.height,
-    borderRadius: frameRadius,
-    duration: 0.46,
-    ease: motion.ease.shared,
-    onComplete: finish,
-  });
+  const animation = ghost.animate(
+    [{ left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px`, height: `${to.height}px`, borderRadius: frameRadius }],
+    { duration: 460, easing: motion.ease.shared, fill: "forwards" },
+  );
+  animation.onfinish = finish;
   return finish;
 }
 
@@ -77,23 +70,16 @@ export function animateViewerClose(frame: HTMLElement, shown: HTMLImageElement, 
   const from = frame.getBoundingClientRect();
   const src = shown.complete && shown.naturalWidth > 0 ? shown.currentSrc || shown.src : destination?.img.currentSrc;
   if (!destination || !src || from.width === 0) return false;
-  const gsap = gsapReady!;
-
   const ghost = makeGhost(src, from, getComputedStyle(frame).borderRadius);
   frame.style.visibility = "hidden";
   destination.img.style.visibility = "hidden";
-  gsap.to(ghost, {
-    left: destination.rect.left,
-    top: destination.rect.top,
-    width: destination.rect.width,
-    height: destination.rect.height,
-    borderRadius: getComputedStyle(destination.img).borderRadius,
-    duration: 0.4,
-    ease: motion.ease.shared,
-    onComplete: () => {
-      destination.img.style.visibility = "";
-      ghost.remove();
-    },
-  });
+  const { left, top, width, height } = destination.rect;
+  ghost.animate(
+    [{ left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px`, borderRadius: getComputedStyle(destination.img).borderRadius }],
+    { duration: 400, easing: motion.ease.shared, fill: "forwards" },
+  ).onfinish = () => {
+    destination.img.style.visibility = "";
+    ghost.remove();
+  };
   return true;
 }

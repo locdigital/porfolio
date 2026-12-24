@@ -1,5 +1,5 @@
 /**
- * Layout transitions for the Photos library (view switches and filters) with GSAP Flip.
+ * Layout transitions for the Photos library (view switches and filters), FLIP with Web Animations.
  *
  * `flipLayout(scope, mutate)` records the on-screen items marked data-flip-id (a stable
  * photo id, never an array index), runs the existing update, then:
@@ -9,7 +9,7 @@
  *  - new items keep the gallery's own scroll-reveal entrance.
  * Only items within the viewport are measured or animated, however large the library.
  */
-import { flipReady, gsapReady, motion, motionFeatures, prefersReducedMotion } from "../../lib/motion/config";
+import { motion, motionFeatures, prefersReducedMotion } from "../../lib/motion/config";
 
 const MAX_ITEMS = 48;
 const MARGIN = 40;
@@ -32,22 +32,19 @@ function onScreenItems(scope: HTMLElement) {
 const ratio = (rect: DOMRect) => rect.width / Math.max(1, rect.height);
 
 export function flipLayout(scope: HTMLElement, mutate: () => void) {
-  const gsap = gsapReady;
-  const Flip = flipReady;
   finishActive?.();
-  if (!motionFeatures.photoTransitions || !gsap || !Flip || prefersReducedMotion()) {
+  if (!motionFeatures.photoTransitions || prefersReducedMotion()) {
     mutate();
     return;
   }
 
   const before = onScreenItems(scope);
   const beforeById = new Map(before.map((item) => [item.el.dataset.flipId!, item]));
-  const state = Flip.getState(before.map((item) => item.el));
 
   mutate();
 
   const after = onScreenItems(scope);
-  const matched: HTMLElement[] = [];
+  const matched: { el: HTMLElement; from: DOMRect; to: DOMRect }[] = [];
   const kept = new Set<string>();
   for (const { el, rect } of after) {
     const id = el.dataset.flipId!;
@@ -56,7 +53,7 @@ export function flipLayout(scope: HTMLElement, mutate: () => void) {
     if (Math.abs(ratio(previous.rect) - ratio(rect)) / ratio(rect) > RATIO_TOLERANCE) continue;
     // Already on screen before: skip the scroll-reveal entrance, it moves instead.
     el.dataset.revealed = "done";
-    matched.push(el);
+    matched.push({ el, from: previous.rect, to: rect });
     kept.add(id);
   }
 
@@ -85,34 +82,38 @@ export function flipLayout(scope: HTMLElement, mutate: () => void) {
   }
   if (ghosts.length) document.body.append(...ghosts);
 
-  const timeline = gsap.timeline({
-    onComplete: () => {
-      ghosts.forEach((ghost) => ghost.remove());
-      if (finishActive === finish) finishActive = null;
-    },
-  });
-  if (ghosts.length) {
-    timeline.to(ghosts, { opacity: 0, scale: 0.98, duration: 0.2, ease: motion.ease.standard }, 0);
-  }
-  if (matched.length) {
-    timeline.add(
-      Flip.from(state, {
-        targets: matched,
-        duration: 0.44,
-        ease: motion.ease.shared,
-        stagger: Math.min(0.025, 0.3 / matched.length),
-        scale: true,
-        simple: true,
-        prune: true,
-      }),
-      0,
+  const animations: Animation[] = ghosts.map((ghost) =>
+    ghost.animate([{ opacity: 1, scale: "1" }, { opacity: 0, scale: "0.98" }], {
+      duration: 200,
+      easing: motion.ease.standard,
+      fill: "forwards",
+    }),
+  );
+  const stagger = matched.length ? Math.min(25, 300 / matched.length) : 0;
+  matched.forEach(({ el, from, to }, index) => {
+    const dx = from.left - to.left;
+    const dy = from.top - to.top;
+    const sx = from.width / Math.max(1, to.width);
+    const sy = from.height / Math.max(1, to.height);
+    animations.push(
+      el.animate(
+        [
+          { transformOrigin: "0 0", translate: `${dx}px ${dy}px`, scale: `${sx} ${sy}` },
+          { transformOrigin: "0 0", translate: "0 0", scale: "1 1" },
+        ],
+        { duration: 440, easing: motion.ease.shared, delay: index * stagger, fill: "backwards" },
+      ),
     );
-  }
+  });
 
+  let done = false;
   const finish = () => {
-    timeline.progress(1).kill();
+    if (done) return;
+    done = true;
+    animations.forEach((animation) => animation.cancel());
     ghosts.forEach((ghost) => ghost.remove());
     if (finishActive === finish) finishActive = null;
   };
   finishActive = finish;
+  void Promise.all(animations.map((animation) => animation.finished)).then(finish, () => {});
 }
