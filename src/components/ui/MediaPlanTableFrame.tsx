@@ -34,7 +34,9 @@ export default function MediaPlanTableFrame({ title, children }: { title: string
     const element = scroller.current;
     if (!element) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    element.scrollBy({ left: direction * element.clientWidth * 0.8, behavior: reduced ? "auto" : "smooth" });
+    // The first column stays pinned, so only the rest of the width moves.
+    const pinned = element.querySelector<HTMLElement>("thead th")?.offsetWidth ?? 0;
+    element.scrollBy({ left: direction * (element.clientWidth - pinned) * 0.8, behavior: reduced ? "auto" : "smooth" });
   };
 
   return (
@@ -52,7 +54,7 @@ export default function MediaPlanTableFrame({ title, children }: { title: string
           </div>
         )}
       </div>
-      <div ref={scroller} className="media-plan-scroll" role="region" aria-labelledby={titleId} tabIndex={0}>
+      <div ref={scroller} className="media-plan-scroll" data-scrolled={canScroll.previous || undefined} role="region" aria-labelledby={titleId} tabIndex={0}>
         {children}
       </div>
     </div>

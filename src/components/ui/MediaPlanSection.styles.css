@@ -304,6 +304,31 @@
   border-bottom: 0;
 }
 
+/* The first column stays put while the rest scrolls sideways. Separate borders,
+   because collapsed ones do not travel with sticky cells. */
+.plan-notion .media-plan-frame table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.plan-notion .media-plan-frame tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.plan-notion .media-plan-frame tbody tr > :first-child {
+  background: var(--dash-sidebar);
+}
+
+.plan-notion .media-plan-frame tbody tr:hover > :first-child {
+  background: var(--dash-hover);
+}
+
+.plan-notion .media-plan-frame [data-scrolled] tr > :first-child {
+  box-shadow: 1px 0 0 var(--dash-border-strong), 6px 0 8px -4px rgb(0 0 0 / 0.1);
+}
+
 /* Phones wrap text, so tables with many wordy columns need more room to stay readable. */
 @media (max-width: 640px) {
   .media-plan-frame table:has(th:nth-child(5), td:nth-child(5)) {
