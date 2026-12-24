@@ -24,7 +24,6 @@ const experienceHighlights: Array<{
   role: string;
   period: string;
   focus: string;
-  preview?: string;
 }> = [
   {
     company: "SONY",
@@ -45,8 +44,6 @@ const experienceHighlights: Array<{
     role: "Performance Senior Executive",
     period: "2024 — 2026",
     focus: "TikTok Shop GMV acceleration, creator affiliate network, and automated retention.",
-    // Hover preview (desktop only, decorative): the project's own mockup, resized.
-    preview: "/images/work-mockups-premium/preview/02-playah-water-splash-560.webp",
   },
   {
     company: "Asia Strategic Holdings",
@@ -67,7 +64,6 @@ const experienceHighlights: Array<{
     role: "SEO Executive",
     period: "2022 — 2023",
     focus: "Technical SEO roadmap scaling organic traffic to 2.5M MAU across regional platforms.",
-    preview: "/images/work-mockups-premium/preview/04-pops-blue-studio-560.webp",
   },
 ];
 
@@ -92,7 +88,7 @@ const experienceHighlights: Array<{
 
     <div className="home-experience-list" style={{"borderTop":"var(--dash-border-width, 1px) solid var(--dash-border)"} as React.CSSProperties} data-scope-2t2anx6e="">
       {experienceHighlights.map((exp, __key: number) => (
-        <div key={__key} className="dash-row home-exp-row" data-preview-src={exp.preview} data-scope-2t2anx6e="">
+        <div key={__key} className="dash-row home-exp-row" data-scope-2t2anx6e="">
           <div className="home-exp-logo" style={styleAttr(`background: ${exp.logoBg};`)} aria-hidden="true" data-scope-2t2anx6e="">
             <img src={exp.logo} alt="" width="44" height="44" loading="lazy" decoding="async" style={styleAttr(`object-fit: ${exp.logoFit}; transform: scale(${exp.logoScale});`)} data-scope-2t2anx6e="" />
           </div>
