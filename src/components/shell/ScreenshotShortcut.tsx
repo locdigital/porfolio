@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 type ToastState =
   | { status: "idle" }
   | { status: "capturing" }
+  | { status: "copied" }
   | { status: "saved"; filename: string }
   | { status: "error" };
 
@@ -32,6 +33,17 @@ function buildFilename(): string {
   return `loc-digital-${stamp}.png`;
 }
 
+function downloadBlob(blob: Blob, filename: string): void {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export default function ScreenshotShortcut() {
   const [toast, setToast] = useState<ToastState>({ status: "idle" });
   const [flashing, setFlashing] = useState(false);
@@ -46,6 +58,22 @@ export default function ScreenshotShortcut() {
       }
     };
 
+    const captureBlob = async (): Promise<Blob> => {
+      const { domToBlob } = await import("modern-screenshot");
+      const blob = await domToBlob(document.body, {
+        type: "image/png",
+        width: window.innerWidth,
+        height: window.innerHeight,
+        scale: Math.min(window.devicePixelRatio || 2, 2),
+        filter: (node) =>
+          !(node instanceof HTMLElement && node.dataset.screenshotIgnore === "true"),
+      });
+      if (!blob) {
+        throw new Error("Failed to render screenshot blob");
+      }
+      return blob;
+    };
+
     const handleKeyDown = async (event: KeyboardEvent) => {
       if (event.repeat) return;
       if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
@@ -58,37 +86,48 @@ export default function ScreenshotShortcut() {
       clearTimer();
       setToast({ status: "capturing" });
 
+      const blobPromise = captureBlob();
+
       try {
-        const { domToPng } = await import("modern-screenshot");
-        const dataUrl = await domToPng(document.body, {
-          width: window.innerWidth,
-          height: window.innerHeight,
-          scale: Math.min(window.devicePixelRatio || 2, 2),
-          filter: (node) =>
-            !(node instanceof HTMLElement && node.dataset.screenshotIgnore === "true"),
-        });
+        const canWriteClipboard =
+          typeof navigator !== "undefined" &&
+          typeof navigator.clipboard?.write === "function" &&
+          typeof ClipboardItem !== "undefined";
 
-        setFlashing(true);
-        window.setTimeout(() => setFlashing(false), 220);
-
-        const filename = buildFilename();
-        const link = document.createElement("a");
-        link.href = dataUrl;
-        link.download = filename;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-
-        setToast({ status: "saved", filename });
-      } catch (error) {
-        console.error("[ScreenshotShortcut] Capture failed:", error);
-        setToast({ status: "error" });
+        if (canWriteClipboard) {
+          // Pass the Promise<Blob> directly so Safari/Chrome keep user-gesture activation.
+          await navigator.clipboard.write([
+            new ClipboardItem({ "image/png": blobPromise }),
+          ]);
+          setFlashing(true);
+          window.setTimeout(() => setFlashing(false), 220);
+          setToast({ status: "copied" });
+        } else {
+          const blob = await blobPromise;
+          setFlashing(true);
+          window.setTimeout(() => setFlashing(false), 220);
+          const filename = buildFilename();
+          downloadBlob(blob, filename);
+          setToast({ status: "saved", filename });
+        }
+      } catch (clipboardError) {
+        try {
+          const blob = await blobPromise;
+          setFlashing(true);
+          window.setTimeout(() => setFlashing(false), 220);
+          const filename = buildFilename();
+          downloadBlob(blob, filename);
+          setToast({ status: "saved", filename });
+        } catch (captureError) {
+          console.error("[ScreenshotShortcut] Capture failed:", clipboardError, captureError);
+          setToast({ status: "error" });
+        }
       } finally {
         capturingRef.current = false;
         timerRef.current = window.setTimeout(() => {
           setToast({ status: "idle" });
           timerRef.current = null;
-        }, 2400);
+        }, 2600);
       }
     };
 
@@ -98,6 +137,11 @@ export default function ScreenshotShortcut() {
       clearTimer();
     };
   }, []);
+
+  const pasteHint =
+    typeof navigator !== "undefined" && /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)
+      ? "⌘V"
+      : "Ctrl+V";
 
   return (
     <>
@@ -145,6 +189,7 @@ export default function ScreenshotShortcut() {
           }}
         >
           {toast.status === "capturing" && "Capturing screenshot…"}
+          {toast.status === "copied" && `Screenshot copied — paste with ${pasteHint}`}
           {toast.status === "saved" && `Screenshot saved (${toast.filename})`}
           {toast.status === "error" && "Could not capture screenshot"}
         </div>
