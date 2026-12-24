@@ -1,4 +1,14 @@
-import { TOTAL_BUDGET_M, campaigns, scenarios, weeks } from "../../data/workflow-media-plan";
+import {
+  CPL_ALERT,
+  CPL_PAUSE,
+  TOTAL_BUDGET_M,
+  campaigns,
+  planDetails,
+  scenarios,
+  weeks,
+  type PlanTable,
+} from "../../data/workflow-media-plan";
+import MediaPlanTabs from "./MediaPlanTabs";
 import "./MediaPlanSection.styles.css";
 
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
@@ -10,6 +20,52 @@ const budgetOf = (share: number) => (TOTAL_BUDGET_M * share) / 100;
 const cplOf = (budgetM: number, leads: number | null) =>
   leads ? `${number.format(Math.round((budgetM * 1000) / leads))}K` : "–";
 
+// Built from the campaign list so the limits always follow the planned CPL.
+const cplLimits: PlanTable = {
+  title: "CPL limits (VND)",
+  columns: ["Campaign", "Planned", `Alert at ${Math.round(CPL_ALERT * 100)}%`, `Pause at ${Math.round(CPL_PAUSE * 100)}%`],
+  rows: campaigns
+    .filter((c) => c.leads)
+    .map((c) => [
+      c.channel === "Google" ? c.name : `${c.channel} ${c.name.toLowerCase()}`,
+      ...[1, CPL_ALERT, CPL_PAUSE].map((limit) => cplOf(budgetOf(c.share) * limit, c.leads)),
+    ]),
+};
+
+const details = planDetails.map((detail) =>
+  detail.title === "Measurement" ? { ...detail, tables: [cplLimits, ...detail.tables] } : detail,
+);
+
+function DetailTable({ table }: { table: PlanTable }) {
+  return (
+    <div className="media-plan-scroll" role="region" aria-label={table.title} tabIndex={0}>
+      <table>
+        <caption>{table.title}</caption>
+        <thead>
+          <tr>
+            {table.columns.map((column) => (
+              <th key={column} scope="col">{column}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => (
+            <tr key={row.slice(0, 2).join("|")}>
+              {row.map((cell, index) =>
+                index === 0 ? (
+                  <th key={index} scope="row">{cell}</th>
+                ) : (
+                  <td key={index}>{cell}</td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 const stats = [
   { label: "Budget, 30 days", value: `${TOTAL_BUDGET_M}M VND` },
   { label: "Forecast leads", value: number.format(totalLeads) },
@@ -17,26 +73,12 @@ const stats = [
   { label: "3-month ROAS", value: `${base.roas}x` },
 ];
 
-export default function MediaPlanSection() {
-  return (
-    <section className="page-section media-plan" aria-labelledby="heading-media-plan">
-      <h2 id="heading-media-plan" className="section-title">Demo media plan: two branch openings</h2>
-      <p className="media-plan-note">
-        <strong>For demo purposes only.</strong> This shows how I would plan a 30-day launch for the Go Vap and
-        District 8 branches. All figures are assumptions, not client data or campaign results.
-      </p>
-
-      <dl className="media-plan-stats">
-        {stats.map((stat) => (
-          <div key={stat.label}>
-            <dt>{stat.label}</dt>
-            <dd>{stat.value}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <h3 id="media-plan-campaigns">Budget by campaign</h3>
-      <div className="media-plan-scroll" role="region" aria-labelledby="media-plan-campaigns" tabIndex={0}>
+const planTabs = [
+  {
+    id: "campaigns",
+    label: "Campaigns",
+    content: (
+      <div className="media-plan-scroll" role="region" aria-label="Budget by campaign" tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -73,9 +115,13 @@ export default function MediaPlanSection() {
           </tfoot>
         </table>
       </div>
-
-      <h3 id="media-plan-weeks">Weekly pacing</h3>
-      <div className="media-plan-scroll" role="region" aria-labelledby="media-plan-weeks" tabIndex={0}>
+    ),
+  },
+  {
+    id: "weeks",
+    label: "Weekly pacing",
+    content: (
+      <div className="media-plan-scroll" role="region" aria-label="Weekly pacing" tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -99,9 +145,13 @@ export default function MediaPlanSection() {
           </tbody>
         </table>
       </div>
-
-      <h3 id="media-plan-scenarios">Scenarios</h3>
-      <div className="media-plan-scroll" role="region" aria-labelledby="media-plan-scenarios" tabIndex={0}>
+    ),
+  },
+  {
+    id: "scenarios",
+    label: "Scenarios",
+    content: (
+      <div className="media-plan-scroll" role="region" aria-label="Scenarios" tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -127,6 +177,34 @@ export default function MediaPlanSection() {
           </tbody>
         </table>
       </div>
+    ),
+  },
+  ...details.map((detail) => ({
+    id: detail.title.toLowerCase(),
+    label: detail.title,
+    content: detail.tables.map((table) => <DetailTable key={table.title} table={table} />),
+  })),
+];
+
+export default function MediaPlanSection() {
+  return (
+    <section className="page-section media-plan" aria-labelledby="heading-media-plan">
+      <h2 id="heading-media-plan" className="section-title">Demo media plan: two branch openings</h2>
+      <p className="media-plan-note">
+        <strong>For demo purposes only.</strong> This shows how I would plan a 30-day launch for the Go Vap and
+        District 8 branches. All figures are assumptions, not client data or campaign results.
+      </p>
+
+      <dl className="media-plan-stats">
+        {stats.map((stat) => (
+          <div key={stat.label}>
+            <dt>{stat.label}</dt>
+            <dd>{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <MediaPlanTabs label="Media plan sections" tabs={planTabs} />
     </section>
   );
 }

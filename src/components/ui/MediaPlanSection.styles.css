@@ -91,6 +91,61 @@
   font-variant-numeric: tabular-nums;
 }
 
+.media-plan-tabs {
+  margin-top: var(--space-6);
+}
+
+.media-plan-tablist {
+  display: flex;
+  gap: var(--space-5);
+  margin-bottom: var(--space-3);
+  overflow-x: auto;
+  border-bottom: var(--dash-border-width) solid var(--dash-border);
+  scrollbar-width: none;
+}
+
+.media-plan-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.media-plan-tablist button {
+  flex: none;
+  padding: var(--space-3) 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--dash-muted);
+  font: inherit;
+  font-size: var(--text-body-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.media-plan-tablist button:hover {
+  color: var(--dash-text);
+}
+
+.media-plan-tablist button[aria-selected="true"] {
+  border-bottom-color: var(--dash-accent);
+  color: var(--dash-accent);
+}
+
+.media-plan-tablist button:focus-visible {
+  outline: 2px solid var(--dash-accent);
+  outline-offset: -2px;
+}
+
+.media-plan-tabs .media-plan-scroll + .media-plan-scroll {
+  margin-top: var(--space-6);
+}
+
+.media-plan caption {
+  padding-bottom: var(--space-1);
+  color: var(--dash-muted);
+  font-size: var(--text-body-sm);
+  text-align: left;
+}
+
 @media (max-width: 640px) {
   .media-plan-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
