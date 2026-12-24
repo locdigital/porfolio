@@ -2,11 +2,11 @@
   "version": 1,
   "bucket": "loc-digital-assets",
   "publicBaseUrl": "https://assets.loc.digital",
-  "generatedAt": "2026-12-22T05:29:59.081Z",
+  "generatedAt": "2026-12-24T17:17:19.455Z",
   "totals": {
     "assets": 1035,
     "variants": 4694,
-    "bytes": 730316988
+    "bytes": 730271516
   },
   "assets": {
     "/assets/photos/bali/DSC_0003.webp": {
@@ -53901,58 +53901,58 @@
     },
     "/assets/photos/phu-yen/phu-yen-05.webp": {
       "sourcePath": "/assets/photos/phu-yen/phu-yen-05.webp",
-      "hash": "113bdc18bf3b0916dcb719c39d027a418376c7c86b253be4ed586175fa660260",
+      "hash": "53f6916b37a0f95de3a3e0b7954f217f1d2eb50c3b6773447a402ef8e7ad099b",
       "width": 1707,
       "height": 2560,
       "aspectRatio": 0.6668,
       "contentType": "image/webp",
-      "bytes": 796964,
-      "originalKey": "media/assets/photos/phu-yen/phu-yen-05.1707w.596becb40fc5.webp",
-      "originalUrl": "https://assets.loc.digital/media/assets/photos/phu-yen/phu-yen-05.1707w.596becb40fc5.webp",
-      "blurDataURL": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBQCdASoUAB4APwF4s1QrJyQjKAgBYCAJYgCdM2QBJ3K0QzsER4DriAScAIgZoYHbgAD4zwCUjrcRvCZNxdzG9mEHgMjGegXKv/UwdrJ5sGH2rSvfBUvmOSr65AoQ+LhuwQRxqPT/Afr+MF94aM76IQAzEqILE0j8BDA6tD46AAAA",
+      "bytes": 824452,
+      "originalKey": "media/assets/photos/phu-yen/phu-yen-05.1707w.e5fc1e3fd606.webp",
+      "originalUrl": "https://assets.loc.digital/media/assets/photos/phu-yen/phu-yen-05.1707w.e5fc1e3fd606.webp",
+      "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBQCdASoUAB4APwF4tFQrJySjKAgBYCAJZACdAAvmSQpchCr0PechxhFOTuhd2DOoAAD8f606ufOjim38P1a8v4iCuqxmAShaDGNvwy1GQkR0N7UR5IWqIpoegC/tdreMbhJJZsFTOAwoi7JoFq4Hvs8cIAAA",
       "thumbnail": {
         "width": 320,
         "height": 480,
         "format": "webp",
-        "key": "media/assets/photos/phu-yen/phu-yen-05.thumb.3a1a1c060a12.webp",
-        "url": "https://assets.loc.digital/media/assets/photos/phu-yen/phu-yen-05.thumb.3a1a1c060a12.webp",
-        "bytes": 28308
+        "key": "media/assets/photos/phu-yen/phu-yen-05.thumb.4890e877eb9c.webp",
+        "url": "https://assets.loc.digital/media/assets/photos/phu-yen/phu-yen-05.thumb.4890e877eb9c.webp",
+        "bytes": 27844
       },
       "variants": [
         {
           "width": 480,
           "height": 720,
           "format": "webp",
-          "key": "media/assets/photos/phu-yen/phu-yen-05.480w.54a21be0483b.webp",
-          "url": "https://assets.loc.digital/media/assets/photos/phu-yen/phu-yen-05.480w.54a21be0483b.webp",
-          "bytes": 64530
+          "key": "media/assets/photos/phu-yen/phu-yen-05.480w.d7cb8bb4af78.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/phu-yen/phu-yen-05.480w.d7cb8bb4af78.webp",
+          "bytes": 63376
         },
         {
           "width": 768,
           "height": 1152,
           "format": "webp",
-          "key": "media/assets/photos/phu-yen/phu-yen-05.768w.868bc4ea6380.webp",
-          "url": "https://assets.loc.digital/media/assets/photos/phu-yen/phu-yen-05.768w.868bc4ea6380.webp",
-          "bytes": 141030
+          "key": "media/assets/photos/phu-yen/phu-yen-05.768w.e8842e1ca956.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/phu-yen/phu-yen-05.768w.e8842e1ca956.webp",
+          "bytes": 139390
         },
         {
           "width": 1200,
           "height": 1800,
           "format": "webp",
-          "key": "media/assets/photos/phu-yen/phu-yen-05.1200w.62d491096f96.webp",
-          "url": "https://assets.loc.digital/media/assets/photos/phu-yen/phu-yen-05.1200w.62d491096f96.webp",
-          "bytes": 302762
+          "key": "media/assets/photos/phu-yen/phu-yen-05.1200w.4cf596e2ccf0.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/phu-yen/phu-yen-05.1200w.4cf596e2ccf0.webp",
+          "bytes": 298464
         },
         {
           "width": 1707,
           "height": 2560,
           "format": "webp",
-          "key": "media/assets/photos/phu-yen/phu-yen-05.1707w.596becb40fc5.webp",
-          "url": "https://assets.loc.digital/media/assets/photos/phu-yen/phu-yen-05.1707w.596becb40fc5.webp",
-          "bytes": 617214
+          "key": "media/assets/photos/phu-yen/phu-yen-05.1707w.e5fc1e3fd606.webp",
+          "url": "https://assets.loc.digital/media/assets/photos/phu-yen/phu-yen-05.1707w.e5fc1e3fd606.webp",
+          "bytes": 579298
         }
       ],
-      "verifiedAt": "2026-12-20T07:05:46.698Z"
+      "verifiedAt": "2026-12-24T17:17:19.454Z"
     },
     "/assets/photos/phu-yen/phu-yen-06.webp": {
       "sourcePath": "/assets/photos/phu-yen/phu-yen-06.webp",
