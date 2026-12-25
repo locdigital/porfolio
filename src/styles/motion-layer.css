@@ -85,12 +85,6 @@ html[data-home-intro] .workspace-doc-main > section[data-motion-reveal] .home-ex
   animation: none;
 }
 
-/* A shared-element flight lands on the album title: keep its header still meanwhile. */
-#main-content[data-motion-shared] .page-header,
-#main-content[data-motion-shared] .page-header * {
-  animation: none;
-}
-
 /* ── 01 · Sliding navigation indicator ───────────────────────────────────────
    The host and layer are inert at rest (the layer is hidden); the item overrides
    below only exist while the layer travels. */
@@ -244,15 +238,6 @@ html[data-home-intro] .workspace-doc-main > section[data-motion-reveal] .home-ex
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.motion-shared-text {
-  position: fixed;
-  z-index: var(--z-motion-preview);
-  margin: 0;
-  white-space: nowrap;
-  pointer-events: none;
-  transform-origin: 0 0;
 }
 
 /* ── 06 · Command palette ────────────────────────────────────────────────────

@@ -9,7 +9,6 @@ import { personalityMessages } from "../../lib/motion/config";
 import { notify } from "../../lib/notify";
 import { attachActiveIndicator } from "./nav-indicator";
 import { attachFloatingPreview } from "./floating-preview";
-import { initSharedTitles } from "./shared-title";
 
 const root = document.documentElement;
 
@@ -59,7 +58,6 @@ onPageLoad((signal) => {
   if (main) attachFloatingPreview(main, signal);
 });
 
-initSharedTitles();
 
 // Optional, off by default (lib/motion/config.ts → personalityMessages.enabled).
 if (personalityMessages.enabled && window.self === window.top) {

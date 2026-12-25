@@ -233,7 +233,7 @@ const scriptI18n = {
             {enhancedLocations.map((loc, __key: number) => (
               <A key={__key} className="glass-folder-item" href={`${photosBasePath}/${loc.slug}`} data-region={loc.region} data-search={normalizeSearchServer(`${loc.displayName} ${loc.region} ${loc.displayRegion} ${loc.displayCountry} ${loc.displayHeadline} ${loc.slug}`)} data-href={`${photosBasePath}/${loc.slug}`} data-scope-jzwtrvud="">
                 <FinderFolderIcon className="glass-folder-icon" />
-                <span className="finder-folder-name" data-motion-share={`album-${loc.slug}`} data-scope-jzwtrvud="">{loc.displayName}</span>
+                <span className="finder-folder-name" data-scope-jzwtrvud="">{loc.displayName}</span>
                 <span className="finder-folder-row-meta" data-scope-jzwtrvud="">
                   <span className="finder-folder-count" data-scope-jzwtrvud="">{loc.photoCount} {loc.photoCount === 1 ? "photo" : "photos"}</span>
                   {loc.updatedTimestamp > 0 && <span className="finder-folder-date" data-scope-jzwtrvud="">{folderDate.format(new Date(loc.updatedTimestamp))}</span>}

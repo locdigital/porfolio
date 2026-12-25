@@ -199,7 +199,7 @@ const relatedDestinations = [...explicitRelated, ...siblingRelated].slice(0, 6);
   
   <header className="page-header photo-introduction" data-scope-rtn5n72f="">
     <div style={{"marginBottom":"4px"} as React.CSSProperties} data-scope-rtn5n72f="">
-      <h1 className="page-title" style={{"margin":"0"} as React.CSSProperties} data-scope-rtn5n72f=""><span data-motion-share={`album-${location.slug}`} data-scope-rtn5n72f="">{locationTitle}</span></h1>
+      <h1 className="page-title" style={{"margin":"0"} as React.CSSProperties} data-scope-rtn5n72f=""><span data-scope-rtn5n72f="">{locationTitle}</span></h1>
     </div>
 
     <p className="page-lead" style={{"marginBottom":"var(--space-2)"} as React.CSSProperties} data-scope-rtn5n72f="">{location.headline}</p>
@@ -287,7 +287,7 @@ const relatedDestinations = [...explicitRelated, ...siblingRelated].slice(0, 6);
         {relatedDestinations.map(({ target }, __key: number) => (
           <A key={__key} href={`${photosBasePath}/${target.slug}`} className="related-destination-card" data-scope-rtn5n72f="">
             <FinderFolderIcon className="related-destination-icon" />
-            <span className="related-destination-name" data-motion-share={`album-${target.slug}`} data-scope-rtn5n72f="">
+            <span className="related-destination-name" data-scope-rtn5n72f="">
               {target.name}
             </span>
           </A>
