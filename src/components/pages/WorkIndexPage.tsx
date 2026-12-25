@@ -74,7 +74,7 @@ const workSchema = collectionPageSchema({
         <h2 className="item-title project-card-title" data-scope-nwze6xmz="">
           <A href={p.href} className="project-card-title-link" data-scope-nwze6xmz="">
             <span className="project-card-hit" aria-hidden="true" data-scope-nwze6xmz="" />
-            <span className="project-card-title-text" data-motion-share={`work-${p.slug}`} data-scope-nwze6xmz="">{p.brandName}</span>
+            <span className="project-card-title-text" data-scope-nwze6xmz="">{p.brandName}</span>
           </A>
         </h2>
 

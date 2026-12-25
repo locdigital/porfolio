@@ -108,7 +108,7 @@ const caseSchema = articleSchema({
     { label: project.title },
   ]} maxWidthVariant="default" schema={caseSchema}>
   <header className="page-header" data-scope-tlsdybhy="">
-    <h1 className="page-title" data-scope-tlsdybhy=""><span data-motion-share={`work-${project.slug}`} data-scope-tlsdybhy="">{project.title}</span></h1>
+    <h1 className="page-title" data-scope-tlsdybhy=""><span data-scope-tlsdybhy="">{project.title}</span></h1>
     <p className="page-lead project-summary" data-scope-tlsdybhy="">{project.summary}</p>
 
     <div className="project-properties" role="list" aria-label="Project properties" data-scope-tlsdybhy="">
