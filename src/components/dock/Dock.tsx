@@ -220,9 +220,9 @@ export function Dock({
       >
         <div
           className={`macos-dock macos-dock--${effectivePosition}`}
-          onPointerEnter={handlePointerEnter}
-          onPointerMove={handlePointerMove}
-          onPointerLeave={handlePointerLeave}
+          onPointerEnter={DEFAULT_DOCK_MOTION.maxScale > 1 ? handlePointerEnter : undefined}
+          onPointerMove={DEFAULT_DOCK_MOTION.maxScale > 1 ? handlePointerMove : undefined}
+          onPointerLeave={DEFAULT_DOCK_MOTION.maxScale > 1 ? handlePointerLeave : undefined}
         >
           {visibleApps.map((app) => (
             <DockItem

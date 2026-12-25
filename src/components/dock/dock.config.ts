@@ -34,7 +34,7 @@ export const DEFAULT_DOCK_MOTION: DockMotionConfig = {
   stiffness: 320,
   damping: 26,
   mass: 0.75,
-  maxScale: 1.32,
+  maxScale: 1,
   influenceRadius: 96,
 };
 
